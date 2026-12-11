@@ -1,0 +1,4 @@
+.capability-warning{position:relative;z-index:1000;padding:9px 16px;background:#fff1d4;color:#745522;text-align:center;font-size:12px}
+.feature-disabled{min-height:65vh;padding-top:90px;padding-bottom:90px;display:grid;align-content:center;justify-items:start;gap:12px}
+.feature-disabled h1{max-width:650px;margin:0;color:#31151c;font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);font-weight:500}
+.feature-disabled p{margin:0 0 8px;color:#766b66;font-size:14px}

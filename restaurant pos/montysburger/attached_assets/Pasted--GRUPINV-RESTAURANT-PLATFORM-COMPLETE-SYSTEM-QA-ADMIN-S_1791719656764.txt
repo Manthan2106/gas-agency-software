@@ -1,0 +1,1656 @@
+# GRUPINV RESTAURANT PLATFORM — COMPLETE SYSTEM QA, ADMIN SECURITY & FEATURE INDEPENDENCE AUDIT
+
+## YOUR ROLE
+
+Act as a Senior QA Automation Engineer, Software Architect, Security Tester, Full-Stack Engineer and Release Auditor.
+
+You are testing the existing GRUPINV modular restaurant platform, originally developed from the Monty's Burger project.
+
+This is a comprehensive verification and stabilization task.
+
+**Do not redesign the website or rebuild working features.**
+
+Your objective is to inspect, execute, test, identify defects, fix verified issues, and prove that the entire platform continues to function when individual optional features are enabled or disabled through the GRUPINV Super Admin Panel.
+
+A successful build alone is NOT sufficient.
+
+A successful unit test suite alone is NOT sufficient.
+
+You must test the **actual rendered application, real buttons, authentication, API authorization, shared order state, dashboard updates, financial calculations, feature controls and cross-module dependencies**.
+
+---
+
+# 1. PRIMARY OBJECTIVES
+
+Verify five major areas:
+
+**A. COMPLETE RESTAURANT ORDER PIPELINE**
+
+Customer → Cart → Checkout → Manager → Kitchen → Order Ready → Customer Notification → Manager Completion → Owner Reporting.
+
+**B. BUSINESS MANAGEMENT PIPELINE**
+
+Completed Order → Inventory/Recipe Consumption → COGS → Revenue → Expenses → Estimated Profit → ROI → Invoice.
+
+**C. GRUPINV SUPER ADMIN PIPELINE**
+
+Secure Login → Feature Control → Preview Changes → Save → Configuration Persistence → Feature Activation/Deactivation → Audit History.
+
+**D. FEATURE MODULARITY**
+
+Every optional feature should be tested in disabled and re-enabled states.
+
+Disabling a feature must not break unrelated features.
+
+**E. REUSABILITY AND INTEGRITY**
+
+The Monty's client remains functional, the generic platform remains reusable, and no client-specific customization has broken shared services.
+
+---
+
+# 2. TEST SAFETY AND ENVIRONMENT
+
+Before doing anything:
+
+1. Identify the current Git revision.
+2. Create a safe test checkpoint or backup.
+3. Identify the running app, API and database.
+4. Determine whether the environment is demo, staging or production.
+5. Inspect all existing automated tests.
+6. Identify test credentials without exposing passwords.
+7. Identify supported data reset and isolation mechanisms.
+8. Identify the authoritative feature configuration store.
+
+Run destructive tests ONLY against isolated demo/test data.
+
+Do NOT:
+
+- Reset real restaurant orders.
+- Delete real financial records.
+- Modify real customer data.
+- Trigger live payments.
+- Send real external messages.
+- Book live delivery services.
+- Print physical bills automatically.
+- Change live restaurant settings without explicit authorization.
+
+If the supplied environment is production-only, create a safe test environment before running destructive or mutation-heavy scenarios.
+
+Record the original feature configuration and restore it after testing.
+
+---
+
+# 3. DISCOVER THE ACTUAL SYSTEM BEFORE TESTING
+
+Inspect the actual current repository.
+
+Do not assume the previous structure is unchanged.
+
+Identify:
+
+- Storefront routes
+- Customer ordering
+- Cart
+- Menu/catalog
+- Coupons
+- Offers
+- AI chatbot
+- WhatsApp
+- Order tracking
+- Manager Dashboard (MDS)
+- Kitchen Display System (KDS)
+- Owner Dashboard (ODS)
+- GRUPINV Super Admin
+- Feature Registry
+- Feature dependency validator
+- Feature configuration persistence
+- Authentication/authorization
+- Inventory
+- Recipes/BOM
+- Purchases
+- Wastage
+- Suppliers
+- Expenses
+- Finance
+- ROI
+- Analytics
+- Invoice/PDF/printing
+- Notifications
+- Existing integrations
+- Storage mechanisms
+- API routes
+- Cross-tab/live update mechanisms
+
+Create:
+
+`reports/FULL_PLATFORM_FEATURE_INVENTORY.md`
+
+For every feature record:
+
+```text
+Feature ID
+Display Name
+Module
+Frontend Location
+API/Service
+Required Dependencies
+Optional Dependencies
+Default State
+Super Admin Controllable
+Existing Tests
+Test Status
+```
+
+This inventory must be generated from actual source inspection.
+
+Do not invent missing features.
+
+---
+
+# 4. ESTABLISH BASELINE
+
+Run all currently available tests.
+
+Examples, only if those scripts exist:
+
+```bash
+npm test
+npm run build
+npx vitest run
+```
+
+Also run existing Playwright/browser E2E scripts.
+
+Record:
+
+- Total tests
+- Passed
+- Failed
+- Skipped
+- Build errors
+- TypeScript errors
+- Console errors
+- Server errors
+
+Historical Monty's QA previously reported successful order-pipeline, regression and browser checks.
+
+Treat those as historical baselines only.
+
+Do not claim they still pass unless rerun successfully against this refactored project.
+
+---
+
+# 5. COMPLETE CUSTOMER ORDER PIPELINE
+
+Use real browser automation such as Playwright.
+
+Open the actual rendered application.
+
+Test:
+
+1. Customer opens the homepage.
+2. Homepage renders correctly.
+3. Navigation works.
+4. Customer opens Menu.
+5. Menu loads valid data.
+6. Product details render.
+7. Available product can be selected.
+8. Product can be added to cart.
+9. Cart count updates.
+10. Cart opens.
+11. Quantity increases.
+12. Quantity decreases.
+13. Product removal works.
+14. Cart subtotal recalculates.
+15. Checkout opens.
+16. Checkout accepts valid details.
+17. Invalid checkout is rejected.
+18. Customer places a demo order.
+19. Order ID is generated.
+20. Token number is generated.
+21. Trusted menu prices are retained.
+22. Customer tracking page opens.
+23. Initial status is PLACED.
+
+Check that order creation happens exactly once.
+
+Double-clicking or retrying a submission must not create accidental duplicate orders.
+
+Test both Pickup and Dine-in if supported by the current configuration.
+
+---
+
+# 6. CUSTOMER → MANAGER
+
+Keep the customer order open.
+
+Open Manager Dashboard in another browser tab/session.
+
+Verify:
+
+- New order appears without manual refresh when live synchronization is supported.
+- Correct order ID.
+- Correct token.
+- Correct products.
+- Correct quantities.
+- Correct amount.
+- Correct source.
+- Correct order type.
+- Correct customer notes where authorized.
+
+Click:
+
+ACCEPT ORDER
+
+Verify:
+
+```text
+PLACED → ACCEPTED
+```
+
+Ensure:
+
+- Customer receives status update.
+- Manager displays updated status.
+- Activity history records acceptance.
+- Kitchen receives the order only after acceptance.
+
+Test duplicate acceptance attempts and invalid transitions.
+
+---
+
+# 7. MANAGER → KITCHEN
+
+Open KDS.
+
+Verify accepted order appears.
+
+Click:
+
+START PREPARATION
+
+Expected:
+
+```text
+ACCEPTED → PREPARING
+```
+
+Verify:
+
+- KDS updates.
+- MDS updates.
+- Customer tracking updates.
+- Preparation timestamp is recorded.
+
+Next click:
+
+MARK READY
+
+Expected:
+
+```text
+PREPARING → READY
+```
+
+Verify:
+
+- Kitchen status updates.
+- Manager READY queue updates.
+- Customer tracking shows READY.
+- Customer receives visible in-app READY notification.
+
+Do not claim external push/SMS/WhatsApp notifications unless an actual supported integration is being tested.
+
+---
+
+# 8. MANAGER COMPLETES ORDER
+
+In MDS:
+
+Open the READY order.
+
+Click:
+
+COMPLETE ORDER
+
+Expected:
+
+```text
+READY → COMPLETED
+```
+
+Verify:
+
+- Manager removes order from active queue.
+- Kitchen no longer treats it as active.
+- Customer sees completed status.
+- Owner order history receives completed order.
+- Owner completed-order metrics update.
+- Activity history records final completion.
+
+Refresh the pages.
+
+Verify state persists.
+
+Repeated completion attempts must not post revenue, inventory consumption or events twice.
+
+---
+
+# 9. OWNER DASHBOARD STRUCTURE
+
+Open ODS.
+
+Verify its homepage contains three major areas:
+
+```text
+DASHBOARD
+
+STORE MANAGEMENT
+
+STORE ANALYSIS
+```
+
+Each must navigate correctly.
+
+## Dashboard
+
+Verify executive summary:
+
+- Revenue
+- Orders
+- Active Orders
+- Business Health
+- Key Performance Metrics
+- Alerts
+- Important Insights
+
+Only enabled widgets should appear.
+
+## Store Management
+
+Verify appropriate enabled sections:
+
+- Inventory
+- Recipes
+- Purchases
+- Stock Movements
+- Wastage
+- Suppliers
+- Expenses
+- Investment
+- Profitability
+- Invoices
+- Operations
+
+## Store Analysis
+
+Verify enabled analytical sections:
+
+- Customer Analytics
+- Visitor Analytics
+- Product Engagement
+- Conversion Funnel
+- Cart Abandonment
+- Sales Performance
+- Traffic Sources
+- Marketing Analytics
+- Operational Analytics
+- Finance Analysis
+
+Do not require a metric that has not actually been implemented.
+
+Record unsupported capabilities explicitly.
+
+---
+
+# 10. INVENTORY & RECIPE PIPELINE
+
+This test is mandatory if Inventory and Recipes are enabled.
+
+Before the order:
+
+Record stock levels.
+
+Example:
+
+```text
+Smash Patty: 50
+Burger Bun: 40
+Cheese Slice: 90
+```
+
+Use an actual configured menu recipe.
+
+Place an order for the corresponding product.
+
+Example:
+
+2 × Double Smash.
+
+Complete the entire order pipeline.
+
+Then verify inventory changed according to the configured recipe.
+
+For each ingredient:
+
+```text
+Consumed Quantity =
+Ordered Quantity × Recipe Quantity
+```
+
+Verify:
+
+- Correct stock deduction.
+- Correct units.
+- Correct stock-movement records.
+- Correct order reference.
+- Correct cost snapshots.
+- Correct inventory valuation.
+- Correct low-stock status when threshold reached.
+- No duplicate deductions.
+- No negative stock unless the explicitly configured policy permits it.
+- No deductions for merely adding products to cart.
+
+Use actual recipe quantities from the repository, not arbitrary assumptions.
+
+---
+
+# 11. PURCHASES AND INVESTMENT
+
+Open Store Management → Purchases.
+
+Record an isolated demo purchase.
+
+Verify:
+
+1. Purchase form opens.
+2. Item can be selected.
+3. Quantity validates.
+4. Price validates.
+5. Supplier can be selected.
+6. Purchase saves.
+7. Ledger receives the purchase.
+8. Stock increases.
+9. Inventory value updates.
+10. Weighted average cost updates correctly.
+11. Purchase spending updates.
+12. Investment/cash-spend figures reflect the purchase according to documented definitions.
+
+Test editing/correction workflows only if supported.
+
+Test invalid values and duplicate submissions.
+
+---
+
+# 12. EXPENSES AND PROFITABILITY
+
+Create test expenses where the module is enabled.
+
+Examples:
+
+- Delivery
+- Hosting
+- API Usage
+- Marketing
+- Maintenance
+
+Verify:
+
+- Expense saves.
+- Expense appears in correct category.
+- Expense date is respected.
+- Recurring expense is not duplicated.
+- Estimated operating profit recalculates.
+- Date filters work.
+
+Check formulas:
+
+```text
+Revenue - COGS = Gross Profit
+```
+
+```text
+Gross Profit
+- Applicable Operating Expenses
+- Separately Recognized Wastage
+= Estimated Operating Profit
+```
+
+Avoid double-counting wastage already included in COGS or another expense category.
+
+Check the project's actual accounting treatment before asserting the expected calculation.
+
+Verify the displayed ROI formula and investment basis are clearly documented.
+
+Do not report accounting-grade net profit if the data does not support it.
+
+---
+
+# 13. COMPLETE INVOICE PIPELINE
+
+Using the completed order:
+
+Open Invoice Preview.
+
+Verify:
+
+- Invoice number.
+- Order ID.
+- Token.
+- Date/time.
+- Restaurant identity.
+- Order items.
+- Quantity.
+- Unit price.
+- Subtotal.
+- Discounts where applicable.
+- Configured taxes.
+- Charges.
+- Grand total.
+
+Invoice total must match the original order's trusted amount.
+
+Test:
+
+A4 Invoice
+
+80mm Receipt
+
+58mm Receipt
+
+PDF Download
+
+Print Preview
+
+Reprint
+
+Invoice History
+
+Invoice persistence after refresh
+
+Change the current menu price.
+
+Old invoices must preserve the original transaction prices.
+
+Test PDF output by inspecting the generated document and verifying its content.
+
+For printing, verify print CSS and browser print invocation using browser tooling.
+
+Do not claim a physical printer was successfully tested unless actual hardware was available.
+
+---
+
+# 14. FULL SUPER ADMIN PIPELINE
+
+Now test the GRUPINV Super Admin.
+
+Route should be discovered from the actual project, expected conceptually as:
+
+```text
+/platform-admin
+```
+
+Test:
+
+1. Open Admin login.
+2. Try unauthenticated access.
+3. Verify access denied.
+4. Try invalid login.
+5. Verify rejection.
+6. Log in with authorized test credentials.
+7. Verify secure authenticated session.
+8. Open Admin Overview.
+9. Open Feature Control.
+10. Read feature registry.
+11. Verify feature categories.
+12. Open restaurant configuration.
+13. Preview configuration changes.
+14. Save a valid change.
+15. Verify persistence.
+16. Verify admin audit log.
+17. Verify affected frontend/backoffice updates.
+18. Restore previous feature configuration.
+19. Verify restoration.
+20. Logout.
+21. Verify admin endpoints are inaccessible after logout.
+
+Do not expose test passwords, tokens or session cookies in reports.
+
+---
+
+# 15. SUPER ADMIN SECURITY TESTING
+
+Perform authorized security tests in the isolated test environment.
+
+Verify:
+
+- Unauthenticated admin API access fails.
+- Owner cannot access Super Admin.
+- Manager cannot access Super Admin.
+- Kitchen cannot access Super Admin.
+- Customer cannot access Super Admin.
+- Invalid login fails.
+- Valid login works.
+- Sessions expire.
+- Logout invalidates the session.
+- Unauthorized feature modification fails.
+- Admin password is never embedded in frontend JavaScript.
+- Sensitive secrets are not stored in public configuration.
+- CSRF protections operate correctly for session-based mutations.
+- Rate-limiting/login protections exist where required.
+- Restaurant/client scope is enforced for configuration changes.
+- Direct API calls cannot bypass feature entitlements or role permissions.
+
+Also test that simply modifying a browser variable or localStorage value cannot grant unauthorized Super Admin privileges.
+
+Do not perform destructive intrusion techniques.
+
+---
+
+# 16. MOST IMPORTANT — FEATURE OFF/ON TESTING
+
+We now need to test that every optional feature can be disabled independently.
+
+**Do not test only three or four selected modules.**
+
+Read the actual Feature Registry and generate test cases for ALL registered, Admin-controllable features.
+
+For every feature:
+
+1. Record original state.
+2. Verify feature works when enabled.
+3. Turn it OFF from the actual Admin UI.
+4. Save configuration.
+5. Verify the save succeeds.
+6. Verify effective configuration changes.
+7. Verify associated navigation disappears or shows a legitimate unavailable state.
+8. Verify the related UI/controls become unavailable.
+9. Verify relevant server API permissions/capability restrictions.
+10. Verify unrelated functionality continues working.
+11. Check browser console.
+12. Check server errors.
+13. Refresh affected pages.
+14. Verify disabled state persists.
+15. Re-enable feature.
+16. Verify it returns.
+17. Verify historical data is retained.
+18. Run the relevant functional smoke test.
+19. Restore original configuration.
+
+Track each feature independently.
+
+An OFF/ON cycle is only PASS if both deactivation and successful recovery work.
+
+---
+
+# 17. FEATURE TOGGLE MATRIX
+
+Test every feature actually registered in the application, including relevant examples below.
+
+| Feature | What must remain working when OFF |
+|---|---|
+| AI Chatbot | Website, menu, ordering, dashboards |
+| WhatsApp | Website checkout and online ordering |
+| Offers | Homepage, menu and checkout |
+| Coupons | Normal checkout |
+| Gallery | Homepage and navigation |
+| Website Ordering | Public browsing and menu |
+| Customer Tracking | Other supported operational functions |
+| KDS | Supported Manager-led fulfillment |
+| MDS | Supported Owner-led/alternative fulfillment |
+| ODS | Customer ordering and permitted staff operations |
+| Inventory | Order placement and completion |
+| Recipes | Manual inventory management where supported |
+| Purchases | Other inventory operations |
+| Wastage | Stock and order operations |
+| Suppliers | Ordering and core inventory |
+| Finance | Ordering and stock operations |
+| Invoice Printing | Order completion and revenue |
+| Invoice History | Ordering and operations |
+| Visitor Analytics | Order management and other analytics |
+| Conversion Analytics | Other analytical widgets |
+| Product Engagement | Orders and sales analytics |
+| AI Analytics | Non-AI analytics |
+| Sales Analytics | Other permitted owner features |
+| Operational Analytics | Manager and Kitchen functionality |
+| Store Management | Dashboard and supported Store Analysis |
+| Store Analysis | Dashboard and Store Management |
+
+Adapt this list to the actual registry.
+
+Do not claim a missing feature is testable.
+
+If a feature cannot safely be switched off because it is mandatory for the configured workflow, verify that the Admin UI blocks the change with a clear dependency message.
+
+That is acceptable behavior.
+
+Silent corruption or broken workflows are not acceptable.
+
+---
+
+# 18. TEST FEATURE COMBINATIONS
+
+Individual feature tests are not enough.
+
+Also test combinations.
+
+## Test A — All Enabled
+
+All supported Monty's modules ON.
+
+Expected:
+
+Complete pipeline works.
+
+## Test B — No AI
+
+Disable AI and AI Analytics.
+
+Expected:
+
+Menu, checkout and dashboards continue.
+
+## Test C — No Inventory
+
+Disable Inventory and Recipes.
+
+Expected:
+
+Order processing continues.
+
+No inventory posting occurs.
+
+No crashes in finance.
+
+## Test D — No Kitchen
+
+Disable KDS.
+
+Expected:
+
+Configured Manager-led order completion works.
+
+No order becomes stuck.
+
+## Test E — No Manager
+
+Disable MDS.
+
+Expected:
+
+Configured Owner-led fulfillment works, or configuration is rejected if no valid authorized workflow exists.
+
+## Test F — No Finance
+
+Disable Finance and profitability widgets.
+
+Expected:
+
+Orders, Manager, Kitchen and Inventory continue.
+
+## Test G — No Analytics
+
+Disable optional analytics presentation and tracking.
+
+Expected:
+
+Core order operations continue.
+
+Mandatory operational/audit data is retained.
+
+## Test H — No Invoice
+
+Disable Invoice module.
+
+Expected:
+
+Order completion and owner revenue records continue.
+
+## Test I — No Offers or Coupons
+
+Expected:
+
+Public ordering continues without promotional features.
+
+## Test J — Minimal Restaurant
+
+Only catalog, essential ordering and a valid fulfillment workflow enabled.
+
+Expected:
+
+All required functions work without missing dependencies.
+
+## Test K — Menu-only Restaurant
+
+Ordering and backoffice capabilities disabled where supported.
+
+Expected:
+
+Public menu works and unavailable actions do not appear.
+
+## Test L — Multiple Analytical Widgets Disabled
+
+Expected:
+
+ODS dashboard automatically reflows.
+
+## Test M — Store Management Disabled
+
+Expected:
+
+Enabled Dashboard/Analysis areas still work, with unavailable dependent metrics handled honestly.
+
+## Test N — Store Analysis Disabled
+
+Expected:
+
+Dashboard and Store Management still work.
+
+## Test O — ODS Disabled
+
+Expected:
+
+Owner UI is inaccessible.
+
+Admin remains accessible.
+
+Other permitted systems continue.
+
+## Test P — Invalid Combination
+
+Attempt to disable a mandatory dependency without fallback.
+
+Expected:
+
+Admin must block the configuration and explain why.
+
+In addition, generate pairwise combinations based on the actual registry, prioritizing features sharing dependencies and business data.
+
+Do not attempt an impractical exhaustive 2^N combination sweep if the platform has many features.
+
+Test every single feature and use dependency-driven/pairwise coverage for multi-feature combinations.
+
+---
+
+# 19. ACTIVE ORDER FEATURE DISABLE TEST
+
+This is a high-risk scenario.
+
+Create a test order and move it to:
+
+```text
+PREPARING
+```
+
+Now log into Super Admin.
+
+Attempt to disable KDS.
+
+Expected:
+
+Either:
+
+- System prevents disabling KDS while the order requires it.
+
+OR
+
+- System safely moves the order into a supported authorized fallback workflow.
+
+Never:
+
+- Delete the order.
+- Lose the status.
+- Strand the order.
+- Reset the order.
+- Silently complete it.
+- Allow unauthorized staff actions.
+
+Repeat relevant cases for MDS and other workflow-dependent modules.
+
+---
+
+# 20. VERIFY FEATURE DATA IS PRESERVED
+
+Create test records.
+
+Examples:
+
+- Purchase record.
+- Invoice.
+- Inventory movement.
+- Analytics record.
+- Completed order.
+- Expense.
+
+Disable the corresponding optional module.
+
+Re-enable it.
+
+Verify records still exist and are unchanged.
+
+**Turning OFF must not mean deleting data.**
+
+Also ensure disabled modules do not continue performing optional side effects when they should be inactive.
+
+Historical data retention and ongoing processing are separate concerns.
+
+---
+
+# 21. OWNER DASHBOARD DYNAMIC LAYOUT
+
+Test that ODS automatically manages its space.
+
+When Admin disables a dashboard feature:
+
+- Hide its card.
+- Remove related navigation.
+- Remove empty headings.
+- Remove empty chart containers.
+- Remove unnecessary filters.
+- Reflow the remaining cards.
+- Maintain responsive spacing.
+
+Test example:
+
+Initially:
+
+```text
+Revenue | Orders | Inventory | Profit
+```
+
+Disable Inventory:
+
+```text
+Revenue | Orders | Profit
+```
+
+No empty fourth card.
+
+Disable Profit:
+
+```text
+Revenue | Orders
+```
+
+Remaining cards should use the available space appropriately.
+
+Test on:
+
+- Desktop 1440px
+- Tablet 768px
+- Mobile 390px
+
+Also check any other breakpoints already supported.
+
+Verify no horizontal overflow, overlapping components or missing navigation.
+
+---
+
+# 22. GRANULAR STORE ANALYSIS SWITCHES
+
+Do not test analytics only at parent-module level.
+
+Individually disable:
+
+- Visitors
+- Conversion Rate
+- Cart Abandonment
+- Product Engagement
+- Product Likes where implemented
+- Revenue by Source
+- Sales Trends
+- AI Analytics
+- Marketing Analytics
+- Operational Analytics
+
+Verify each affected visualization disappears independently.
+
+Other enabled charts must continue working.
+
+Re-enable the feature and verify its historical data remains available.
+
+Also verify event counts, denominators and date filters where measurable.
+
+Do not substitute seeded synthetic numbers for actual newly recorded events without labeling the source.
+
+---
+
+# 23. CROSS-TAB AND CROSS-SESSION SYNCHRONIZATION
+
+Test the existing supported demo workflow with four open tabs:
+
+Customer
+
+Manager
+
+Kitchen
+
+Owner
+
+Also open Admin separately.
+
+Test synchronization for:
+
+- New order.
+- Acceptance.
+- Preparing.
+- Ready.
+- Completion.
+- Availability change.
+- Inventory update.
+- Admin feature configuration.
+
+If the project uses browser-local storage, verify the actual supported synchronization scope.
+
+Do not claim that separate devices share state unless server-backed synchronization is implemented and tested.
+
+For production-capable server-backed flows, test separate authenticated browser contexts/devices where feasible.
+
+---
+
+# 24. REFRESH, RECOVERY AND PERSISTENCE
+
+During different workflow stages:
+
+Refresh the page.
+
+Verify state persists.
+
+Test:
+
+- After PLACED.
+- After ACCEPTED.
+- During PREPARING.
+- After READY.
+- After COMPLETED.
+
+Also test:
+
+- Admin configuration persistence.
+- Inventory persistence.
+- Expense persistence.
+- Invoice persistence.
+- Feature re-enabling.
+- Browser navigation/back-forward where relevant.
+
+Verify no duplicate transactions are posted after refresh.
+
+---
+
+# 25. CANCELLATION WORKFLOW
+
+Test:
+
+Kitchen requests cancellation.
+
+Manager approves.
+
+Expected:
+
+Order transitions correctly to cancelled.
+
+Customer state updates.
+
+Owner completed/revenue figures are not falsely inflated.
+
+Inventory handling follows configured preparation/wastage rules.
+
+Then:
+
+Kitchen requests cancellation.
+
+Manager denies.
+
+Expected:
+
+Order returns to the correct supported operational flow.
+
+Also test unauthorized cancellation and invalid state transitions.
+
+---
+
+# 26. MENU AND AVAILABILITY
+
+Test:
+
+- Product available.
+- Product unavailable.
+- Product added to cart then made unavailable.
+- Checkout availability revalidation.
+- Manager updates availability.
+- Storefront reflects changes.
+- Menu changes do not modify historical order snapshots.
+- Existing invoices retain historical prices.
+
+If inventory-driven availability is enabled, test stock/recipe calculations.
+
+If inventory is disabled, manual menu availability must continue where supported.
+
+---
+
+# 27. ANALYTICS ACCURACY
+
+Verify analytics are derived from appropriate actual events and business records.
+
+Check:
+
+- Visits.
+- Product views.
+- Add-to-cart.
+- Checkout.
+- Placed orders.
+- Completed orders.
+- Revenue.
+- Conversion rate.
+- Cart abandonment.
+- Product performance.
+- Source attribution.
+- Cancellation rate.
+- Prep time.
+- Fulfillment time.
+
+Verify metrics don't double-count:
+
+- Refreshes as orders.
+- Invoice generation as revenue.
+- Synthetic seed data as live website orders.
+- Failed checkout as completed sale.
+- WhatsApp handoff as a paid order.
+
+Check that optional analytics being OFF does not destroy mandatory audit records.
+
+---
+
+# 28. ROLE PERMISSIONS
+
+Create a role-by-feature verification matrix.
+
+Test:
+
+Customer
+
+Owner
+
+Manager
+
+Kitchen
+
+Super Admin
+
+Verify:
+
+- Customer cannot access staff data.
+- Kitchen cannot view owner financial records unless expressly permitted.
+- Manager cannot control GRUPINV feature entitlements.
+- Owner cannot modify paid feature entitlements.
+- Super Admin can control authorized configuration.
+- Disabled routes cannot be bypassed through direct URLs.
+- API endpoints independently enforce permissions.
+
+Test both UI restrictions and direct authorized/unauthorized API requests.
+
+---
+
+# 29. STOREFRONT REGRESSION
+
+Ensure the public Monty's website still works.
+
+Verify:
+
+- Homepage.
+- Hero.
+- Navigation.
+- Scroll effects.
+- Gallery.
+- Menu.
+- Product pages.
+- Offers.
+- Locations.
+- Contact.
+- Mobile responsiveness.
+- Cart.
+- Checkout.
+- Footer.
+- SEO metadata.
+- Internal navigation.
+
+Do not disable or delete existing cinematic effects simply to make tests pass.
+
+Capture screenshots for important public pages at desktop and mobile widths.
+
+Compare against existing approved visual references or baseline screenshots where available.
+
+---
+
+# 30. REUSABILITY TEST
+
+The platform is supposed to work for different restaurants.
+
+Test at least two isolated client configurations:
+
+**Client A: Monty's Burger**
+
+Existing branding, menu and enabled modules.
+
+**Client B: Generic Test Café**
+
+Synthetic café configuration with different:
+
+- Name.
+- Logo.
+- Colors.
+- Menu categories.
+- Products.
+- Contact details.
+- Enabled feature package.
+
+Verify:
+
+- Same core ordering engine.
+- Same reusable MDS/ODS/KDS where enabled.
+- Client-specific content renders correctly.
+- No Monty's names or assets leak into generic client screens.
+- Financial and operational records remain isolated between deployments.
+- Disabling features for one client does not change the other client's configuration or data.
+
+If the platform is currently designed as separate single-client deployments, perform this test through two isolated instances rather than assuming a central multi-tenant service exists.
+
+---
+
+# 31. ERROR AND EDGE CASE TESTING
+
+Test:
+
+- Empty cart.
+- Invalid quantity.
+- Unavailable product.
+- Duplicate order submission.
+- Duplicate Manager acceptance.
+- Duplicate Kitchen completion.
+- Missing recipe.
+- Missing inventory item.
+- Missing supplier.
+- Missing AI configuration.
+- Missing WhatsApp number.
+- Missing printer.
+- Missing financial data.
+- Disabled analytics dependency.
+- Feature configuration save failure.
+- Invalid Admin session.
+- Expired Admin session.
+- Browser refresh during a transaction.
+- Invalid/incompatible configuration.
+- Slow or failing API responses.
+- Corrupted demo storage.
+
+The app should fail gracefully and communicate the problem clearly.
+
+Do not silently convert failed actions into apparent successes.
+
+---
+
+# 32. PERFORMANCE AND STABILITY
+
+Check:
+
+- Startup.
+- Production build.
+- Bundle warnings.
+- Large JavaScript chunks.
+- Unnecessary optional-module loading.
+- Browser console.
+- Network errors.
+- Memory leaks where detectable.
+- Event listener cleanup.
+- Slow dashboard rendering.
+- Duplicate subscriptions.
+- Excessive re-renders.
+- Mobile performance.
+- Inactive animation cleanup.
+
+Disabling a heavy optional feature should not require that feature's full UI/code to execute unnecessarily.
+
+Report performance issues separately from functional failures.
+
+Do not treat non-blocking warnings as functional PASS without noting them.
+
+---
+
+# 33. AUTOMATED TEST IMPLEMENTATION
+
+Use the repository's existing testing stack wherever possible.
+
+Preferred:
+
+- Vitest or existing unit/integration framework.
+- Playwright for real browser workflows.
+- API-level authorization tests.
+- Configuration dependency tests.
+
+Create test suites organized by responsibility.
+
+Suggested:
+
+```text
+tests/
+  platform/
+    admin-auth.spec.ts
+    feature-registry.spec.ts
+    feature-toggle.spec.ts
+    feature-dependencies.spec.ts
+    feature-persistence.spec.ts
+    role-permissions.spec.ts
+
+  ordering/
+    customer-checkout.spec.ts
+    manager-flow.spec.ts
+    kitchen-flow.spec.ts
+    customer-tracking.spec.ts
+    full-order-pipeline.spec.ts
+
+  business/
+    inventory.spec.ts
+    recipes.spec.ts
+    finance.spec.ts
+    purchases.spec.ts
+    expenses.spec.ts
+    invoices.spec.ts
+
+  analytics/
+    conversion.spec.ts
+    owner-metrics.spec.ts
+    feature-analytics.spec.ts
+
+  integration/
+    cross-tab.spec.ts
+    disabled-modules.spec.ts
+    active-order-toggle.spec.ts
+    client-isolation.spec.ts
+
+  visual/
+    storefront.spec.ts
+    owner-layout.spec.ts
+```
+
+Adapt these to the actual repository.
+
+Do not create duplicate tests if existing coverage is sufficient.
+
+---
+
+# 34. DEFECT REPAIR PROCESS
+
+When something fails:
+
+1. Record actual failing behavior.
+2. Capture screenshot/trace/error.
+3. Identify root cause.
+4. Explain whether it is code, configuration, environment or unsupported functionality.
+5. Apply the smallest appropriate fix.
+6. Add a regression test for the defect.
+7. Rerun the relevant test.
+8. Rerun affected integration tests.
+9. Rerun the full suite when all fixes are complete.
+
+Do not introduce broad rewrites solely to resolve narrow defects.
+
+Do not weaken tests or remove assertions to turn a failure into PASS.
+
+Do not silently skip failing scenarios.
+
+---
+
+# 35. REPORT FORMAT
+
+Create:
+
+```text
+reports/
+  FINAL_PLATFORM_QA_REPORT.md
+  ADMIN_SECURITY_QA.md
+  COMPLETE_PIPELINE_QA.md
+  FEATURE_TOGGLE_MATRIX.md
+  FEATURE_COMBINATION_RESULTS.md
+  BUSINESS_LOGIC_QA.md
+  OWNER_LAYOUT_QA.md
+  CLIENT_REUSABILITY_QA.md
+  DEFECTS_AND_FIXES.md
+  RELEASE_READINESS.md
+```
+
+Attach test evidence where feasible:
+
+- Screenshots.
+- Playwright traces.
+- Test output logs.
+- Relevant build logs.
+- Browser console checks.
+- Config snapshots with secrets redacted.
+
+Use actual results only.
+
+---
+
+# 36. FEATURE TOGGLE REPORT TABLE
+
+Produce a complete report like:
+
+| Feature | Disable | Dependencies | Other Systems | Re-enable | Result |
+|---|---|---|---|---|---|
+| AI Chatbot | PASS | PASS | PASS | PASS | PASS |
+| Inventory | PASS | PASS | PASS | PASS | PASS |
+| KDS | PASS | PASS | PASS | PASS | PASS |
+| Offers | PASS | PASS | PASS | PASS | PASS |
+
+Populate it dynamically from the actual registry.
+
+For every feature, capture whether its switch was successfully tested through the Admin UI.
+
+Do not write PASS for unexecuted tests.
+
+Use:
+
+PASS
+FAIL
+BLOCKED
+NOT IMPLEMENTED
+NOT APPLICABLE
+
+Include the reason for non-PASS results.
+
+---
+
+# 37. OVERALL PIPELINE REPORT
+
+Report:
+
+```text
+CUSTOMER WEBSITE
+PASS / FAIL
+
+CART
+PASS / FAIL
+
+CHECKOUT
+PASS / FAIL
+
+MANAGER
+PASS / FAIL
+
+KITCHEN
+PASS / FAIL
+
+CUSTOMER STATUS
+PASS / FAIL
+
+OWNER DASHBOARD
+PASS / FAIL
+
+INVENTORY
+PASS / FAIL
+
+RECIPES
+PASS / FAIL
+
+FINANCE
+PASS / FAIL
+
+INVOICES
+PASS / FAIL
+
+ANALYTICS
+PASS / FAIL
+
+ADMIN LOGIN
+PASS / FAIL
+
+ADMIN FEATURE CONTROL
+PASS / FAIL
+
+FEATURE INDEPENDENCE
+PASS / FAIL
+
+DYNAMIC OWNER LAYOUT
+PASS / FAIL
+
+ROLE PERMISSIONS
+PASS / FAIL
+
+CLIENT REUSABILITY
+PASS / FAIL
+
+OVERALL RELEASE STATUS
+PASS / FAIL / BLOCKED
+```
+
+Include counts and reasons.
+
+---
+
+# 38. FINAL RELEASE GATE
+
+Do not declare the platform ready unless:
+
+1. Current production build passes.
+2. Existing regression tests pass.
+3. Complete customer order pipeline passes.
+4. Super Admin authentication passes.
+5. Admin permissions are enforced server-side.
+6. Feature configuration saves and restores correctly.
+7. Every registered Admin-controllable feature has been tested individually or explicitly reported as blocked.
+8. Valid feature combinations work.
+9. Invalid feature combinations are safely rejected.
+10. Disabling modules doesn't break unrelated modules.
+11. Active orders are protected during disruptive feature changes.
+12. ODS has the three required sections.
+13. ODS automatically rearranges cards when features are disabled.
+14. Inventory/finance/invoice calculations remain consistent.
+15. Re-enabling modules restores retained data and functionality.
+16. Cross-client configuration isolation is verified.
+17. There are no unresolved critical or high-severity defects.
+18. No sensitive credentials are exposed.
+19. Test configuration is restored to its initial values.
+20. Remaining production limitations are documented honestly.
+
+---
+
+# 39. FINAL RESPONSE TO ME
+
+After completing execution and repairs, provide this concise summary:
+
+## 1. Overall Status
+
+PASS / FAIL / BLOCKED
+
+## 2. Automated Tests
+
+Total executed:
+Passed:
+Failed:
+Blocked:
+Skipped:
+
+## 3. Complete Order Pipeline
+
+PASS / FAIL
+
+## 4. Super Admin Security
+
+PASS / FAIL
+
+## 5. Feature Toggle Testing
+
+Number of features found:
+Number individually tested:
+Number passed:
+Number failed:
+Number blocked:
+
+## 6. Feature Combination Testing
+
+Combinations executed:
+Passed:
+Failed:
+
+## 7. Owner Dashboard Restructuring
+
+Dashboard:
+Store Management:
+Store Analysis:
+Dynamic Layout:
+
+## 8. Finance & Inventory
+
+Stock deduction:
+COGS:
+Purchases:
+Expenses:
+Profit:
+ROI:
+Invoices:
+
+## 9. Problems Discovered and Fixed
+
+List actual issues and changes.
+
+## 10. Remaining Limitations
+
+Describe unresolved issues and whether they prevent release.
+
+## 11. Final Files
+
+Link the generated QA reports and test evidence.
+
+---
+
+# FINAL INSTRUCTION
+
+**I do not want a report based on assumptions. I want the actual complete platform tested.**
+
+Do not stop after generating a test plan.
+
+Execute the tests.
+
+Run the real application.
+
+Click through the real UI.
+
+Switch registered optional features OFF and ON through Super Admin.
+
+Test dependent workflows.
+
+Test unauthorized access.
+
+Test all Owner Dashboard sections.
+
+Test data preservation.
+
+Fix verified problems.
+
+Rerun failed tests.
+
+Verify that all working Monty's Burger functionality remains intact.
+
+Finally, provide evidence-backed PASS/FAIL results.
+
+The goal is to prove that GRUPINV can confidently reuse this restaurant platform for future clients and configure different feature packages without the entire system breaking.

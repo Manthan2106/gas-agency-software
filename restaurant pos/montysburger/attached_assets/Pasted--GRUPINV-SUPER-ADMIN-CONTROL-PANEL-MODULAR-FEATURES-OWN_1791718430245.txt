@@ -1,0 +1,2072 @@
+# GRUPINV — SUPER ADMIN CONTROL PANEL, MODULAR FEATURES & OWNER DASHBOARD RESTRUCTURING
+
+## IMPORTANT: EXTENSION TO THE PREVIOUS ARCHITECTURE PROMPT
+
+Continue from the previously defined GRUPINV Reusable Restaurant Platform architecture.
+
+This specification adds two major requirements:
+
+1. A password-protected GRUPINV Super Admin Panel that controls all available restaurant features.
+2. A redesigned, modular Owner Dashboard divided into three main areas:
+   - Dashboard
+   - Store Management
+   - Store Analysis
+
+Do not discard the earlier requirements for reusable storefronts, modular business services, feature independence, exportable ZIP packages, and configurable restaurant clients.
+
+Do not rebuild the existing Monty's Burger website from scratch.
+
+Audit the current code first, then implement these changes incrementally.
+
+---
+
+# PART 1 — SYSTEM ACCESS HIERARCHY
+
+Create four distinct administrative/operational roles:
+
+```text
+GRUPINV SUPER ADMIN
+        │
+        ├── Feature Configuration
+        ├── Restaurant Configuration
+        ├── Platform Settings
+        └── Module Access Control
+
+RESTAURANT OWNER (ODS)
+        │
+        ├── Dashboard
+        ├── Store Management
+        └── Store Analysis
+
+RESTAURANT MANAGER (MDS)
+        │
+        └── Operational Management
+
+KITCHEN STAFF (KDS)
+        │
+        └── Kitchen Operations
+```
+
+The Super Admin must be separate from the Owner.
+
+A restaurant owner must not be able to activate premium modules or features disabled by GRUPINV.
+
+A manager must not be able to change the feature package.
+
+Kitchen staff must have access only to authorized kitchen operations.
+
+Permissions must be enforced on the server, not simply by hiding frontend buttons.
+
+---
+
+# PART 2 — PASSWORD-PROTECTED SUPER ADMIN
+
+Create a dedicated route:
+
+```text
+/platform-admin
+```
+
+This is the GRUPINV configuration console.
+
+It must not be publicly accessible.
+
+Required behavior:
+
+- Display a dedicated secure login page.
+- Require Super Admin authentication.
+- Protect all administration API endpoints.
+- Prevent Owner, Manager, Kitchen and Customer roles from accessing it.
+- Support logout.
+- Support session expiration.
+- Log security-relevant administrative actions.
+- Prevent unauthenticated access through direct URL navigation.
+
+### Authentication security
+
+Use the existing server authentication architecture if suitable.
+
+Otherwise implement secure server-side authentication.
+
+Requirements:
+
+- Never hardcode an admin password.
+- Never store plaintext passwords.
+- Use Argon2id or another appropriate password hashing system.
+- Bootstrap the admin credential through environment/server configuration.
+- Use secure HTTP-only session cookies.
+- Use appropriate CSRF protections, login rate limits and session controls.
+- Never put admin credentials in frontend bundles, localStorage, public configuration, or ZIP exports.
+
+If a secure authentication implementation cannot be supported by the current deployment, report the limitation rather than replacing it with an insecure client-side password check.
+
+This panel is an actual privileged administration surface, not a fake password-protected demo screen.
+
+---
+
+# PART 3 — GRUPINV ADMIN HOMEPAGE
+
+After successful login, show:
+
+**GRUPINV PLATFORM CONTROL**
+
+Main sections:
+
+```text
+1. OVERVIEW
+
+2. FEATURE CONTROL
+
+3. RESTAURANT CONFIGURATION
+
+4. MODULE DEPENDENCIES
+
+5. ACCESS & PERMISSIONS
+
+6. FEATURE CHANGE HISTORY
+
+7. PLATFORM HEALTH
+
+8. EXPORT / HANDOFF
+```
+
+For now, administer the current restaurant deployment.
+
+In the future, this structure should support multiple client configurations without mixing their data.
+
+### Admin Overview
+
+Show:
+
+- Restaurant name
+- Restaurant configuration ID
+- Active module count
+- Disabled module count
+- Current feature package
+- Application health
+- Configuration version
+- Most recent configuration update
+
+Do not expose private business financial data unnecessarily in the platform configuration overview.
+
+---
+
+# PART 4 — COMPLETE FEATURE CONTROL SYSTEM
+
+Create a centralized, server-backed Feature Registry.
+
+The registry must cover every actual feature found in the project.
+
+Do not limit it to only the examples below.
+
+Audit all current frontend pages, dashboards, services, routes and analytics widgets.
+
+Organize them into categories.
+
+## A. CUSTOMER WEBSITE FEATURES
+
+Allow Admin to enable/disable:
+
+- Public menu
+- Product details
+- Cart
+- Website ordering
+- Checkout
+- Customer order tracking
+- Offers section
+- Coupons
+- Coupon verification
+- AI chatbot
+- WhatsApp ordering/handoff
+- Gallery
+- FAQ
+- Locations
+- Contact section
+- Public reviews/testimonials, if implemented
+- Any other optional customer-facing functionality found in the codebase
+
+The homepage's branding and visual sections should also be configurable individually where they are designed as optional sections.
+
+Do not remove essential accessibility, safety, legal, or security behavior through feature toggles.
+
+## B. OPERATIONS FEATURES
+
+Allow Admin to enable/disable:
+
+- Owner Dashboard (ODS)
+- Manager Dashboard (MDS)
+- Kitchen Display System (KDS)
+- Website order handling
+- Order tracking
+- Manager order acceptance
+- Order cancellation requests
+- Stock availability controls
+- Customer status notifications
+- Kitchen ticket printing, if implemented
+- Invoice management
+- Invoice preview
+- Invoice PDF download
+- Invoice printing
+
+Keep the core order engine protected from unsafe module removals.
+
+## C. STORE MANAGEMENT FEATURES
+
+Allow Admin to enable/disable:
+
+- Inventory management
+- Stock purchase ledger
+- Stock adjustments
+- Recipe/BOM management
+- Ingredient consumption tracking
+- Wastage management
+- Supplier management
+- Low-stock alerts
+- Available serving estimates
+- Store expenses
+- Recurring expenses
+- Investment tracking
+- Product costing
+- Profitability calculations
+- Finance reporting
+
+## D. STORE ANALYSIS FEATURES
+
+Allow Admin to enable/disable individual analytics capabilities.
+
+Examples:
+
+- Website visitors
+- Unique visitors
+- Sessions
+- Product views
+- Menu interactions
+- Add-to-cart analytics
+- Cart abandonment
+- Checkout starts
+- Checkout completion
+- Website conversion rate
+- Offers engagement
+- Coupon conversion
+- Product likes/favorites, if supported
+- Most-viewed products
+- Most-ordered products
+- Search interactions
+- WhatsApp handoffs
+- AI chatbot usage
+- AI-assisted conversion attribution where measurable
+- Traffic sources
+- Revenue by source
+- Product sales performance
+- Order completion rate
+- Cancellation rate
+- Preparation time
+- Fulfillment time
+- Revenue trends
+- Finance/profit analysis
+- Other existing Owner Dashboard analytics
+
+Do not fabricate functionality that is not implemented.
+
+When an analytics capability is not currently supported, identify it as unavailable rather than silently inventing tracking data.
+
+---
+
+# PART 5 — FEATURE CONTROL SHOULD BE GRANULAR
+
+Do not create only one master toggle called:
+
+"Analytics ON/OFF"
+
+The Super Admin must have both:
+
+### Module-level controls
+
+Example:
+
+```text
+STORE ANALYSIS         ENABLED
+```
+
+### Individual feature controls
+
+Example:
+
+```text
+Website Visitors       ON
+Conversion Rate        ON
+Cart Abandonment       ON
+Product Likes          OFF
+AI Analytics           OFF
+Traffic Sources        ON
+```
+
+A module-level OFF switch should suppress the module's relevant child capabilities.
+
+A parent ON switch should not automatically force every optional child feature ON.
+
+The same approach should work for:
+
+- Store Management
+- Owner dashboard widgets
+- AI functionality
+- Invoicing
+- Inventory
+- Homepage sections
+- Operational modules
+
+All effective permissions/capabilities should be computed from the validated configuration.
+
+---
+
+# PART 6 — SUPER ADMIN FEATURE CONTROL UI
+
+Create a professional control interface.
+
+Suggested layout:
+
+```text
+GRUPINV PLATFORM CONTROL
+
+Restaurant:
+Monty's Burger
+
+---------------------------------
+
+CUSTOMER EXPERIENCE
+
+[ON] Website Ordering
+[ON] Product Catalog
+[ON] Offers
+[ON] Coupons
+[ON] AI Chatbot
+[ON] WhatsApp
+[ON] Gallery
+
+---------------------------------
+
+OPERATIONS
+
+[ON] ODS
+[ON] MDS
+[ON] KDS
+[ON] Customer Tracking
+[ON] Invoice Printing
+
+---------------------------------
+
+STORE MANAGEMENT
+
+[ON] Inventory
+[ON] Recipes
+[ON] Purchases
+[ON] Suppliers
+[ON] Expenses
+[ON] Profitability
+
+---------------------------------
+
+STORE ANALYSIS
+
+[ON] Visitor Analytics
+[ON] Conversion Funnel
+[ON] Product Engagement
+[ON] Sales Analysis
+[ON] Operational Analysis
+[ON] AI Analytics
+
+---------------------------------
+
+[ PREVIEW CHANGES ]
+
+[ SAVE CONFIGURATION ]
+```
+
+Use clear switches, descriptions and dependency warnings.
+
+A switch should display whether the feature is:
+
+- Enabled
+- Disabled
+- Unavailable because of a dependency
+- Unavailable because it has not been implemented
+
+Use proper status explanations.
+
+---
+
+# PART 7 — FEATURE TOGGLES MUST ACTUALLY WORK
+
+A feature toggle is not merely a cosmetic switch.
+
+When the Super Admin disables a feature, the application must consistently update:
+
+1. Navigation
+2. Routes
+3. Page sections
+4. Dashboard cards
+5. Buttons
+6. Related forms
+7. Relevant service execution
+8. Optional API endpoints/access
+9. Notifications
+10. Derived analytics presentations
+
+Example:
+
+Super Admin disables:
+
+```text
+AI CHATBOT
+```
+
+Expected:
+
+- Customer chatbot button disappears.
+- Chat window cannot be opened.
+- AI requests are not sent.
+- Chatbot navigation/settings disappear where appropriate.
+- AI-specific dashboard widgets are hidden.
+- Menu, cart and ordering remain functional.
+- Historical AI analytics are preserved but not displayed while disabled.
+
+If the module is re-enabled, supported historical data remains available.
+
+---
+
+# PART 8 — FEATURE DEPENDENCIES AND SAFE FALLBACKS
+
+Do NOT assume every feature can be disabled independently without changing the workflow.
+
+Build a dependency validator.
+
+Examples:
+
+### If KDS is OFF
+
+The kitchen interface disappears.
+
+But orders must not become stuck.
+
+Use a configured manager-led order workflow.
+
+Do not silently bypass Monty's existing approval rules without an authorized configuration change.
+
+### If MDS is OFF
+
+The restaurant must have a valid alternate order acceptance and completion workflow.
+
+Possible solution:
+
+Owner-led order management.
+
+Reject configurations that leave active customer orders without an authorized operator.
+
+### If Inventory is OFF
+
+Orders still work.
+
+Disable automatic inventory deductions and hide inventory-related UI.
+
+Finance should show COGS as unavailable when costing data is missing, not assume cost is zero.
+
+### If Invoice is OFF
+
+Orders still work.
+
+Invoice actions disappear.
+
+Existing invoice records remain preserved.
+
+### If ODS is OFF
+
+Owner dashboard routes and owner dashboard navigation become unavailable to restaurant users.
+
+The GRUPINV Super Admin must remain operational.
+
+Do not disable underlying order processing or destroy business records.
+
+### If Offers is OFF
+
+Remove offers from public navigation and promotional widgets.
+
+Do not automatically invalidate historical orders that used legitimate offers.
+
+### If Conversion Analytics is OFF
+
+Other Store Analysis widgets remain available.
+
+### If All Store Analysis is OFF
+
+Remove the Store Analysis entry from ODS.
+
+Other ODS areas continue working.
+
+### If Store Management is OFF
+
+Remove its navigation and management screens.
+
+Keep operational order processing functional.
+
+### If ODS is OFF
+
+Disable the Owner presentation layer, not shared underlying services needed by other enabled modules.
+
+### Important
+
+For potentially disruptive feature changes, show warnings before applying them.
+
+If active orders would be stranded, either provide a tested migration/alternate workflow or reject the change.
+
+Feature changes must never silently discard orders, invoices, inventory records, or customer data.
+
+---
+
+# PART 9 — LIVE FEATURE CONFIGURATION
+
+The Admin should not need to open source code to change features.
+
+Use a persisted configuration service.
+
+Suggested structure:
+
+```text
+Feature Registry
+       ↓
+Feature Configuration Service
+       ↓
+Configuration Validation
+       ↓
+Server-side Persistence
+       ↓
+Public/Role-Specific Capability Projection
+       ↓
+Storefront + Backoffice
+```
+
+The service should expose only the capability information needed by each consumer.
+
+Do not expose security-sensitive settings or administrative information publicly.
+
+A configuration change should update affected views promptly.
+
+For browser-local demos, use the existing synchronization mechanism where appropriate.
+
+For multi-device production deployments, use a proper server-backed configuration refresh mechanism such as polling, SSE or WebSockets.
+
+Do not mistake same-browser localStorage synchronization for production multi-device synchronization.
+
+---
+
+# PART 10 — FEATURE CONFIGURATION DATA MODEL
+
+Design a strongly typed schema.
+
+Example:
+
+```ts
+type FeatureKey =
+  | "storefront.offers"
+  | "storefront.ai"
+  | "storefront.whatsapp"
+  | "storefront.ordering"
+  | "operations.ods"
+  | "operations.mds"
+  | "operations.kds"
+  | "operations.invoices"
+  | "management.inventory"
+  | "management.recipes"
+  | "management.expenses"
+  | "analysis.visitors"
+  | "analysis.conversions"
+  | "analysis.productEngagement"
+  | "analysis.sales"
+  | "analysis.ai";
+
+interface FeatureSetting {
+  enabled: boolean;
+}
+
+interface RestaurantFeatureConfiguration {
+  restaurantId: string;
+  version: number;
+  features: Record<string, FeatureSetting>;
+  updatedAt: string;
+  updatedBy: string;
+}
+```
+
+This is a simplified example.
+
+Expand the registry based on existing functionality.
+
+Validate keys, dependencies, types and permissions.
+
+Avoid uncontrolled arbitrary feature names at runtime.
+
+---
+
+# PART 11 — AUDIT LOG FOR ADMIN CHANGES
+
+Every feature configuration change should be recorded.
+
+Example:
+
+```text
+Date:
+09 Oct 2026
+
+Changed by:
+GRUPINV Admin
+
+Restaurant:
+Monty's Burger
+
+Feature:
+AI Chatbot
+
+Previous:
+Enabled
+
+New:
+Disabled
+```
+
+Record:
+
+- Change ID
+- Restaurant ID
+- Admin ID
+- Feature
+- Previous state
+- New state
+- Timestamp
+- Configuration version
+
+Do not store passwords or authentication secrets in logs.
+
+Provide a safe, authorized rollback of configuration changes.
+
+---
+
+# PART 12 — OWNER DASHBOARD MUST BE RESTRUCTURED
+
+Now redesign the information architecture of ODS.
+
+The current Owner Dashboard has multiple sections scattered throughout the application.
+
+Do not delete those features.
+
+Organize them into **three major areas**:
+
+```text
+OWNER DASHBOARD (ODS)
+         │
+         ├── 1. DASHBOARD
+         │
+         ├── 2. STORE MANAGEMENT
+         │
+         └── 3. STORE ANALYSIS
+```
+
+When the Owner opens ODS, the landing experience should clearly present these three areas.
+
+Do not make the Owner navigate through a long list of unrelated tools.
+
+Use the existing Monty's dashboard visual design as the foundation.
+
+---
+
+# PART 13 — ODS HOME SCREEN
+
+Create an executive-level ODS home screen.
+
+Show three main navigation cards:
+
+## DASHBOARD
+
+Subtitle:
+
+"Your business at a glance"
+
+## STORE MANAGEMENT
+
+Subtitle:
+
+"Manage stock, orders, expenses and operations"
+
+## STORE ANALYSIS
+
+Subtitle:
+
+"Understand customers, conversions and business performance"
+
+These should be large, clearly clickable cards.
+
+At the top, allow a compact business identity/header.
+
+If enabled, also show a small number of critical business indicators such as:
+
+- Today's revenue
+- Active orders
+- Low-stock alert
+- Current completed orders
+
+The home screen should remain clean.
+
+Do not show every chart from every module on the landing screen.
+
+If a major area has no enabled capabilities, hide its entry or show an appropriate unavailable state based on the authenticated owner's access.
+
+---
+
+# PART 14 — AREA 1: DASHBOARD
+
+The Dashboard should be an executive summary.
+
+It must summarize the business rather than duplicate every detailed report.
+
+Recommended areas:
+
+### A. Business Performance
+
+- Total Revenue
+- Completed Orders
+- Active Orders
+- Average Order Value
+- Estimated Profit, if enabled and supported
+- Today's Sales
+
+### B. Operational Status
+
+- New Orders
+- Preparing Orders
+- Ready Orders
+- Pending Manager Actions
+
+### C. Store Health
+
+- Low Stock
+- Out-of-stock Items
+- Inventory Alerts
+
+### D. Customer Performance
+
+- Visitors
+- Checkout Starts
+- Conversion Rate
+- Product Interest
+
+### E. Important Insights
+
+- Best Performing Product
+- Recent Revenue Trend
+- Important operational alerts
+
+Each widget must appear only when its respective capability is enabled.
+
+Do not expose metrics with missing data as fabricated zeros.
+
+Use "Not available" or a proper empty state when appropriate.
+
+---
+
+# PART 15 — DASHBOARD AUTO-ADJUSTING LAYOUT
+
+This is a mandatory requirement.
+
+When the Admin turns off a widget, the dashboard layout must rearrange automatically.
+
+Example:
+
+Before:
+
+```text
+REVENUE | ORDERS | INVENTORY | PROFIT
+```
+
+Admin turns off Inventory.
+
+After:
+
+```text
+REVENUE | ORDERS | PROFIT
+```
+
+The remaining cards should expand/reflow naturally.
+
+There must not be an empty placeholder where Inventory used to be.
+
+Another example:
+
+Before:
+
+```text
+Conversion Chart | AI Chart
+
+Product Chart    | Revenue Chart
+```
+
+AI Analytics OFF:
+
+```text
+Conversion Chart | Revenue Chart
+
+Product Chart
+```
+
+The layout should automatically reorganize.
+
+Use reusable responsive CSS Grid:
+
+```css
+grid-template-columns:
+  repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+```
+
+or another suitable responsive grid system.
+
+Do not hardcode positions assuming every feature is enabled.
+
+Apply the same rule to:
+
+- KPI cards
+- Charts
+- Sections
+- Navigation
+- Sub-navigation
+- Summary panels
+- Filter bars
+- Empty-state containers
+- Mobile layouts
+
+Disabled sections must not leave blank space, broken dividers or meaningless headings.
+
+---
+
+# PART 16 — AREA 2: STORE MANAGEMENT
+
+This area is for managing the actual restaurant business.
+
+Its purpose is:
+
+"What do I have, what have I bought, how much have I spent, and what is happening in the store?"
+
+Organize Store Management into sub-sections.
+
+## A. Operations
+
+- Orders Overview
+- Order History
+- Manager Activity
+- Kitchen Operations
+- Cancellation Management
+
+## B. Inventory
+
+- Current Stock
+- Stock Valuation
+- Stock Consumption
+- Low Stock
+- Wastage
+- Stock Adjustments
+
+## C. Recipes
+
+- Menu Item Recipes
+- Ingredients per Item
+- Recipe Costing
+- Automatic Ingredient Consumption
+- Available Servings
+
+## D. Purchases
+
+- Purchase Ledger
+- Purchased Items
+- Quantities
+- Suppliers
+- Purchase Cost
+- Stock Received
+- Purchase History
+
+## E. Money Spent
+
+- Inventory Purchases
+- Equipment / One-time Purchases
+- Staff Costs
+- Utilities
+- Delivery Costs
+- API Costs
+- Hosting
+- Maintenance
+- Marketing
+- Other Expenses
+
+## F. Finance
+
+- Total Investment
+- Revenue
+- Inventory Purchased Value
+- Current Stock Value
+- Cost of Goods Sold
+- Gross Profit
+- Operating Expenses
+- Estimated Operating Profit
+- ROI
+
+## G. Invoices
+
+- Invoice History
+- Invoice Preview
+- PDF Download
+- Print
+- Invoice Settings
+
+## H. Suppliers
+
+- Supplier Directory
+- Purchases by Supplier
+- Total Supplier Spend
+
+Only show subsections that have enabled capabilities.
+
+Avoid creating duplicate data sources.
+
+All finance and stock information must come from existing trusted domain services.
+
+---
+
+# PART 17 — STORE MANAGEMENT OVERVIEW
+
+When the Owner enters Store Management, show a compact overview.
+
+Suggested cards:
+
+```text
+TOTAL INVESTED
+
+TOTAL MONEY SPENT
+
+CURRENT STOCK VALUE
+
+LOW STOCK ALERTS
+
+COGS
+
+GROSS PROFIT
+
+ESTIMATED OPERATING PROFIT
+
+RECENT PURCHASES
+```
+
+Money spent and profitability must not be confused.
+
+Purchases, stock valuation, COGS and operating expenses must remain separate.
+
+Do not double-count inventory purchases as COGS.
+
+Clearly explain what each figure represents.
+
+---
+
+# PART 18 — AREA 3: STORE ANALYSIS
+
+This section is for understanding performance, customer behavior and growth opportunities.
+
+Its purpose is:
+
+"How are customers interacting with my restaurant, what is converting, and what can I improve?"
+
+Create analytical sub-sections.
+
+## A. Customer & Traffic Analytics
+
+- Visitors
+- Unique Visitors
+- Sessions
+- Traffic Sources
+- Returning Visitors, if reliably identifiable
+- Device Categories
+- Landing Page Performance
+
+## B. Conversion Analytics
+
+- Website Visits
+- Menu Views
+- Product Views
+- Add to Cart
+- Checkout Started
+- Orders Placed
+- Orders Completed
+- Conversion Rate
+- Cart Abandonment
+
+## C. Product Engagement
+
+- Most Viewed Products
+- Most Added to Cart
+- Product Likes / Favorites, if implemented
+- Product Interest
+- Best Converting Products
+- Offers Engagement
+
+## D. Sales Analytics
+
+- Revenue by Product
+- Revenue by Category
+- Revenue by Sales Source
+- Average Order Value
+- Order Frequency
+- Order Completion Rate
+
+## E. Marketing Analysis
+
+- Coupon Usage
+- Coupon Conversion
+- WhatsApp Handoff Analytics
+- AI Chatbot Interactions
+- AI-Assisted Conversions where measurable
+- Campaign Attribution when source tracking exists
+
+## F. Operational Analysis
+
+- Average Preparation Time
+- Average Fulfillment Time
+- Cancellation Trends
+- Order Volume by Hour
+- Operational Bottlenecks
+
+## G. Financial Performance Analysis
+
+- Revenue Trends
+- Gross Margin Trends
+- Product Profitability
+- Delivery-channel Contribution
+- Expense Trends
+
+Store Management should contain the financial records and actions.
+
+Store Analysis should present interpreted performance, trends and comparisons derived from those records.
+
+Avoid duplicating full operational tables in both areas.
+
+---
+
+# PART 19 — CONVERSION FUNNEL
+
+Build or reuse the existing conversion tracking system.
+
+Present a funnel such as:
+
+```text
+WEBSITE VISITORS
+       ↓
+MENU VIEWS
+       ↓
+PRODUCT VIEWS
+       ↓
+ADD TO CART
+       ↓
+CHECKOUT STARTED
+       ↓
+ORDERS PLACED
+       ↓
+COMPLETED ORDERS
+```
+
+Show relevant funnel conversion percentages and drop-offs.
+
+Example:
+
+```text
+Visitors: 1,000
+
+Menu Viewers: 650
+
+Product Viewers: 420
+
+Add to Cart: 180
+
+Checkout Started: 130
+
+Orders Placed: 105
+
+Completed Orders: 100
+```
+
+These are illustrative numbers only.
+
+Do not seed them as real Monty's business performance.
+
+Calculate rates consistently using clearly defined metrics.
+
+Do not mix sessions, unique visitors and orders within an undocumented denominator.
+
+---
+
+# PART 20 — PRODUCT LIKES AND CUSTOMER INTEREST
+
+The Owner wants to know:
+
+- Which product customers like
+- Which product attracts attention
+- Which product gets added to cart
+- Which product generates orders
+- Which product gets abandoned
+
+Audit whether actual product likes/favorites exist.
+
+If they do not exist:
+
+Do not invent like counts.
+
+Either:
+
+1. Implement a genuine optional like/favorite interaction and privacy-aware tracking, or
+2. Mark likes analytics as unsupported and leave the feature disabled.
+
+Distinguish:
+
+Product Viewed
+
+Product Liked
+
+Added to Cart
+
+Ordered
+
+Completed Sale
+
+These are not interchangeable.
+
+Also show product conversion when measurement is available.
+
+Example:
+
+```text
+Double Smash
+
+Product Views: 300
+
+Added to Cart: 95
+
+Orders: 72
+
+Completed: 68
+```
+
+If likes are enabled and actually recorded:
+
+```text
+Likes: 120
+```
+
+Use clearly defined event data.
+
+---
+
+# PART 21 — CUSTOMIZABLE ANALYTICS
+
+Admin must be able to control individual analytical features.
+
+Example:
+
+```text
+STORE ANALYSIS
+
+[ON] Website Visitors
+
+[ON] Conversion Funnel
+
+[ON] Product Performance
+
+[OFF] Product Likes
+
+[ON] Cart Abandonment
+
+[OFF] AI Analytics
+
+[ON] Sales by Source
+
+[ON] Prep Time Analysis
+
+[OFF] Coupon Analytics
+```
+
+If a chart is disabled:
+
+- Hide that chart.
+- Remove its related navigation when appropriate.
+- Reflow remaining charts.
+- Remove irrelevant filters.
+- Preserve historical data.
+- Do not affect unrelated analytics.
+
+Where data collection is disabled, stop collecting optional events governed by that feature, subject to required operational/audit records and privacy obligations.
+
+---
+
+# PART 22 — ANALYTICS SHOULD DRIVE REAL DECISIONS
+
+Do not fill Store Analysis with decorative charts.
+
+Every report should answer a business question.
+
+Examples:
+
+**Conversion Rate**
+
+"What percentage of website visitors place an order?"
+
+**Cart Abandonment**
+
+"How many customers start shopping but never complete checkout?"
+
+**Product Engagement**
+
+"Which products attract customers but fail to convert?"
+
+**Sales by Source**
+
+"Does website ordering or delivery generate more revenue?"
+
+**Preparation Time**
+
+"Which periods create kitchen bottlenecks?"
+
+**Product Profit**
+
+"Which products make the most money after ingredient costs?"
+
+Show insight cards only where actual data supports the conclusion.
+
+---
+
+# PART 23 — RESPONSIVE OWNER LAYOUT
+
+The three ODS areas must support:
+
+Desktop
+
+Tablet
+
+Mobile
+
+Desktop:
+
+A professional business dashboard with cards, charts and tables.
+
+Tablet:
+
+Condensed navigation and responsive grids.
+
+Mobile:
+
+Stacked cards, usable filters, readable charts and scrollable tables.
+
+Disabling any module should not cause layout overflow or visual gaps.
+
+The ODS homepage must remain usable even if only one or two modules are enabled.
+
+---
+
+# PART 24 — BACKOFFICE NAVIGATION GENERATION
+
+Generate navigation from the Feature Registry.
+
+Example:
+
+Restaurant A:
+
+```text
+DASHBOARD
+STORE MANAGEMENT
+STORE ANALYSIS
+```
+
+Restaurant B:
+
+```text
+DASHBOARD
+STORE MANAGEMENT
+```
+
+Restaurant C:
+
+```text
+DASHBOARD
+STORE ANALYSIS
+```
+
+If ODS itself is disabled, do not expose these routes to the restaurant owner.
+
+Do not display dead links or empty category tabs.
+
+Within Store Management:
+
+If Inventory is OFF, its navigation disappears.
+
+If Invoices are OFF, Invoice History and related controls disappear.
+
+Within Store Analysis:
+
+If AI Analytics is OFF, only that analytics feature disappears.
+
+Do not hide the entire Store Analysis section unless the entire section is disabled or has no available content.
+
+---
+
+# PART 25 — FEATURE CONFIGURATION PREVIEW
+
+Before saving significant changes, let the Super Admin preview their impact.
+
+Example:
+
+Admin disables:
+
+```text
+Inventory
+AI Chatbot
+Kitchen Display
+```
+
+Preview should show:
+
+```text
+CUSTOMER WEBSITE
+
+AI Chatbot:
+Hidden
+
+MANAGER DASHBOARD
+
+Inventory Controls:
+Hidden
+
+Kitchen Workflow:
+Manager-led fulfillment required
+
+OWNER DASHBOARD
+
+Inventory Cards:
+Hidden
+
+Kitchen Analysis:
+Adjusted
+
+Remaining Cards:
+Automatically rearranged
+```
+
+Provide dependency warnings.
+
+Preview must not execute or permanently save changes.
+
+---
+
+# PART 26 — APPLY FEATURE CHANGES SAFELY
+
+Provide:
+
+PREVIEW CHANGES
+
+SAVE CONFIGURATION
+
+CANCEL CHANGES
+
+RESTORE PREVIOUS VERSION
+
+Saving should:
+
+1. Validate permissions.
+2. Validate dependencies.
+3. Check affected active operations.
+4. Reject unsafe configurations.
+5. Persist changes atomically.
+6. Increment configuration version.
+7. Record audit history.
+8. Refresh affected client views.
+9. Recalculate available navigation/layout.
+10. Confirm the saved configuration.
+
+Do not present success if persistence failed.
+
+---
+
+# PART 27 — SPECIAL HANDLING FOR ACTIVE ORDERS
+
+Feature toggling must not corrupt an active order.
+
+Example:
+
+A restaurant has three active Kitchen orders.
+
+Admin attempts to disable KDS.
+
+The system must check whether those orders can be processed through a configured alternate workflow.
+
+If they cannot:
+
+Block the change or require a safe transition/migration.
+
+Do not just hide the Kitchen screen and strand orders.
+
+The same principle applies to other operational capabilities.
+
+---
+
+# PART 28 — STORE OWNERS CANNOT TURN ON PAID FEATURES
+
+The Owner can operate enabled features.
+
+But only GRUPINV Super Admin can enable or disable purchased platform capabilities.
+
+For example:
+
+Owner can:
+
+- Add inventory
+- Create recipes
+- View profit
+- Print invoices
+- Use analytics
+
+if enabled.
+
+Owner cannot:
+
+- Enable KDS
+- Unlock AI chatbot
+- Activate Inventory package
+- Unlock advanced analytics
+- Enable paid integrations
+
+unless GRUPINV has granted an explicit administrative capability.
+
+Business operational settings and platform entitlements must remain separate.
+
+---
+
+# PART 29 — MODULES MUST NOT BREAK WHEN DISABLED
+
+Refactor dependencies carefully.
+
+Examples:
+
+```text
+ORDER ENGINE
+  independent of:
+  - AI
+  - Inventory
+  - Finance
+  - Analytics UI
+  - Invoices
+```
+
+Optional modules should consume trusted order events/data.
+
+The base order workflow must not require them to exist.
+
+Separate:
+
+Core requirements
+
+Optional integrations
+
+Optional presentation modules
+
+Do not delete feature code when a switch is turned OFF.
+
+Do not delete feature data simply because a module is disabled.
+
+---
+
+# PART 30 — REUSABILITY FOR FUTURE RESTAURANTS
+
+Each GRUPINV restaurant deployment should have its own feature configuration.
+
+Example:
+
+```text
+Restaurant:
+Monty's Burger
+
+ODS: ON
+MDS: ON
+KDS: ON
+Inventory: ON
+AI: ON
+Invoices: ON
+```
+
+Another client:
+
+```text
+Restaurant:
+Example Café
+
+ODS: ON
+MDS: ON
+KDS: OFF
+Inventory: OFF
+AI: OFF
+Invoices: ON
+```
+
+Another:
+
+```text
+Restaurant:
+Example Cloud Kitchen
+
+ODS: ON
+MDS: ON
+KDS: ON
+Inventory: ON
+AI: OFF
+Invoices: ON
+```
+
+All should use the same reusable engine.
+
+No one should need to manually rewrite the core application to remove features.
+
+---
+
+# PART 31 — REUSABLE SOURCE STRUCTURE
+
+In the previously specified platform structure, add clearly separated admin and owner information architecture.
+
+Suggested:
+
+```text
+apps/
+  storefront/
+  backoffice/
+    src/
+      admin/
+        AdminLogin.tsx
+        AdminOverview.tsx
+        FeatureControl.tsx
+        FeaturePreview.tsx
+        ConfigurationHistory.tsx
+        AccessControl.tsx
+
+      owner/
+        OwnerHome.tsx
+
+        dashboard/
+          ExecutiveDashboard.tsx
+          DashboardWidgets.tsx
+
+        management/
+          ManagementHome.tsx
+          OrdersSection.tsx
+          InventorySection.tsx
+          PurchasesSection.tsx
+          RecipesSection.tsx
+          ExpensesSection.tsx
+          FinanceSection.tsx
+          InvoiceSection.tsx
+
+        analysis/
+          AnalysisHome.tsx
+          CustomerAnalytics.tsx
+          ConversionAnalytics.tsx
+          ProductAnalytics.tsx
+          SalesAnalytics.tsx
+          MarketingAnalytics.tsx
+          OperationsAnalytics.tsx
+
+      manager/
+      kitchen/
+
+packages/
+  core/
+    configuration/
+    permissions/
+    contracts/
+
+  feature-system/
+    registry.ts
+    dependency-validator.ts
+    capability-resolver.ts
+    feature-service.ts
+    configuration-types.ts
+
+  modules/
+    ordering/
+    inventory/
+    finance/
+    analytics/
+    invoices/
+    ai/
+    whatsapp/
+```
+
+This is a proposed separation.
+
+Adapt the paths if the existing codebase benefits from a simpler structure.
+
+Do not create duplicate dashboards or duplicate business logic.
+
+---
+
+# PART 32 — ADMIN CONFIGURATION PERSISTENCE
+
+Store authoritative configuration on the server.
+
+Use a versioned schema/table or existing persistence system.
+
+Recommended concepts:
+
+```text
+restaurant_feature_config
+
+feature_configuration_history
+
+admin_sessions / existing auth sessions
+
+admin_audit_events
+```
+
+The authoritative feature configuration must not be controlled by browser localStorage.
+
+The public frontend should only receive the allowed subset of feature flags.
+
+Administrative operations must require authenticated and authorized requests.
+
+---
+
+# PART 33 — TEST ADMIN SECURITY
+
+Test:
+
+- Unauthenticated access denied.
+- Wrong password rejected.
+- Valid login succeeds.
+- Owner cannot access admin.
+- Manager cannot access admin.
+- Kitchen cannot access admin.
+- Direct admin API access denied without authorization.
+- Session expiry works.
+- Logout invalidates session.
+- Unauthorized feature mutation is rejected.
+- Password/hash is not exposed in frontend.
+- No admin credentials appear in reusable ZIP exports.
+
+---
+
+# PART 34 — TEST ALL FEATURE SWITCHES
+
+Create a test matrix.
+
+Examples:
+
+AI OFF:
+Customer site and ordering still work.
+
+Inventory OFF:
+Orders complete without stock deduction.
+
+KDS OFF:
+Alternate configured workflow works.
+
+MDS OFF:
+Owner-led workflow works if configured.
+
+Invoices OFF:
+Orders complete without invoice module.
+
+Offers OFF:
+Public offers section disappears without a blank area.
+
+Conversion Analytics OFF:
+Other analytics remain visible.
+
+Product Likes OFF:
+Other engagement analytics still work.
+
+Finance OFF:
+Operational management continues.
+
+ODS OFF:
+Owner UI unavailable, Admin still functional.
+
+Store Analysis OFF:
+Dashboard and Store Management still work.
+
+Store Management OFF:
+Dashboard and Store Analysis still work where their dependencies are satisfied.
+
+All features ON:
+Existing Monty's functionality remains intact.
+
+---
+
+# PART 35 — TEST AUTO-ADJUSTING OWNER LAYOUT
+
+Use browser automation.
+
+Start with all relevant modules enabled.
+
+Verify:
+
+```text
+DASHBOARD
+
+Revenue
+Orders
+Inventory
+Profit
+Visitors
+Conversion
+```
+
+Disable Inventory.
+
+Expected:
+
+```text
+Revenue
+Orders
+Profit
+Visitors
+Conversion
+```
+
+The remaining cards must fill available space.
+
+Next disable:
+
+```text
+Conversion Analytics
+```
+
+Expected:
+
+```text
+Revenue
+Orders
+Profit
+Visitors
+```
+
+No blank charts.
+
+No dead navigation.
+
+No empty filter containers.
+
+No console errors.
+
+Re-enable Inventory.
+
+Verify it returns in the correct position with its previous data.
+
+Repeat on desktop, tablet and mobile.
+
+---
+
+# PART 36 — TEST OWNER INFORMATION ARCHITECTURE
+
+Verify ODS opens with the three main areas:
+
+```text
+Dashboard
+
+Store Management
+
+Store Analysis
+```
+
+Click Dashboard:
+
+Verify executive summary.
+
+Click Store Management:
+
+Verify inventory, purchases, finances, expenses and operational sections appropriate to enabled modules.
+
+Click Store Analysis:
+
+Verify customer engagement, conversion funnel, sales trends and operational analytics appropriate to enabled modules.
+
+Verify the same underlying metrics remain consistent across views.
+
+Do not create separate duplicated metric stores for each area.
+
+---
+
+# PART 37 — TEST LIVE CONFIGURATION CHANGES
+
+Open four browser sessions/tabs:
+
+1. Super Admin
+2. Customer
+3. Owner
+4. Manager
+
+Disable Offers from Admin.
+
+Verify customer offers disappear without manual frontend changes.
+
+Disable AI.
+
+Verify chatbot disappears and requests are unavailable.
+
+Disable an Owner analytics feature.
+
+Verify its chart disappears and dashboard spacing adjusts.
+
+Disable a Manager feature.
+
+Verify related controls disappear, while permitted operational actions remain usable.
+
+Save and reload.
+
+Configuration must persist.
+
+Attempt unauthorized toggle changes.
+
+They must be rejected.
+
+---
+
+# PART 38 — PRESERVE EXISTING MONTY'S QA
+
+Do not regress the existing:
+
+Customer → Manager → Kitchen → Owner pipeline.
+
+Preserve:
+
+- Cart
+- Checkout
+- Manager acceptance
+- Kitchen preparation
+- Ready notification
+- Order completion
+- Owner metrics
+- Inventory integration
+- Invoice handling
+- Cancellation controls
+- Browser-local demo synchronization
+
+Run the current automated and browser-level regression suites after migration.
+
+Do not assume historical results prove the refactored code works.
+
+---
+
+# PART 39 — CREATE ADMIN DOCUMENTATION
+
+Add:
+
+```text
+docs/SUPER_ADMIN.md
+
+docs/FEATURE_CONTROL.md
+
+docs/FEATURE_DEPENDENCIES.md
+
+docs/OWNER_INFORMATION_ARCHITECTURE.md
+
+docs/FEATURE_TOGGLE_QA.md
+```
+
+Explain:
+
+- How Super Admin authentication works
+- How GRUPINV initializes credentials
+- How to enable/disable a feature
+- How dependencies are validated
+- How to preview changes
+- How to restore previous configuration
+- How to add a new feature to the registry
+- How Owner navigation is generated
+- How the dashboard reflows automatically
+- How new clients receive feature packages
+
+Do not put passwords in documentation.
+
+---
+
+# PART 40 — UPDATE THE REUSABLE ZIP HANDOFF
+
+The GRUPINV reusable ZIP must include:
+
+- Super Admin frontend
+- Server-side admin authentication implementation
+- Feature Registry
+- Feature configuration service
+- Dependency validation
+- Owner three-area information architecture
+- Modular backoffice
+- Dashboard auto-layout components
+- Configuration templates
+- Admin QA tests
+- New restaurant setup instructions
+
+Exclude:
+
+- Admin credentials
+- Real customer data
+- Private restaurant financial records
+- Environment secrets
+- Production session data
+
+The handoff package must work with fresh environment configuration.
+
+---
+
+# PART 41 — IMPLEMENTATION ORDER
+
+Follow these stages:
+
+### Stage 1 — Audit
+
+Identify all existing pages, widgets, modules and feature dependencies.
+
+Produce a complete feature inventory.
+
+### Stage 2 — Extract Feature Registry
+
+Centralize capability names, defaults and dependencies.
+
+### Stage 3 — Secure Admin
+
+Implement server-side admin authentication and authorization.
+
+### Stage 4 — Feature Control UI
+
+Build module controls and granular feature toggles.
+
+### Stage 5 — Reorganize Owner Dashboard
+
+Create:
+
+Dashboard
+
+Store Management
+
+Store Analysis
+
+Reuse current components.
+
+### Stage 6 — Dynamic Layout
+
+Make navigation, cards, charts and sections capability-driven.
+
+### Stage 7 — Safe Workflow Fallbacks
+
+Test valid alternatives for disabled Manager/Kitchen/other dependent modules.
+
+### Stage 8 — Persistence & Synchronization
+
+Make administrative changes persistent and reflected by relevant applications.
+
+### Stage 9 — Browser QA
+
+Verify feature toggles and all existing operations.
+
+### Stage 10 — Reusable Handoff
+
+Update ZIP packages and documentation.
+
+Do not attempt every stage as a blind large rewrite.
+
+---
+
+# FINAL EXPECTED EXPERIENCE
+
+## GRUPINV ADMIN
+
+Logs in securely.
+
+Opens feature control.
+
+Selects the current restaurant.
+
+Sees all available features.
+
+Turns ON/OFF:
+
+KDS
+MDS
+ODS
+Inventory
+Recipes
+Finance
+Invoices
+AI chatbot
+Offers
+Coupons
+WhatsApp
+Analytics features
+and every other optional module found in the system.
+
+Previews changes.
+
+Saves configuration.
+
+The system safely activates or hides the associated functionality.
+
+## RESTAURANT OWNER
+
+Opens ODS.
+
+Sees three main areas:
+
+**1. DASHBOARD**
+
+A summary of revenue, orders, business health, key financial and customer metrics.
+
+**2. STORE MANAGEMENT**
+
+Stock, recipes, purchasing, suppliers, spending, finance, inventory, invoices and operations.
+
+**3. STORE ANALYSIS**
+
+Visitor behavior, conversion rates, product likes, product interest, cart abandonment, sales performance, marketing, customer engagement and business insights.
+
+Only enabled features appear.
+
+All available dashboard space is reorganized automatically.
+
+## MANAGER
+
+Sees only enabled operational tools.
+
+## KITCHEN
+
+Sees only enabled kitchen functionality.
+
+## CUSTOMER
+
+Sees only enabled public website features.
+
+---
+
+# MOST IMPORTANT ACCEPTANCE RULE
+
+GRUPINV must be able to take this complete restaurant platform, create a new restaurant, select the features that client purchased, build a completely new branded storefront, and reuse the existing business modules.
+
+Disabling optional features must not require deleting code or manually fixing unrelated systems.
+
+The Super Admin must remain separate and secure.
+
+The Owner Dashboard must remain logically organized around:
+
+DASHBOARD
+
+STORE MANAGEMENT
+
+STORE ANALYSIS
+
+All widgets, sections, routes and operations must respect the effective feature configuration.
+
+Preserve the working Monty's Burger implementation as the primary regression reference.
+
+**Start with a full feature inventory and architecture audit before implementing the Super Admin and ODS restructuring.**

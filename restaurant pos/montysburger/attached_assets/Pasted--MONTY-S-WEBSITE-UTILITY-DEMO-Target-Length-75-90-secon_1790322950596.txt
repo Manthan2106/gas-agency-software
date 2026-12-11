@@ -1,0 +1,264 @@
+# MONTY’S WEBSITE UTILITY DEMO
+
+## Target Length: 75–90 seconds
+
+---
+
+## 0:00–0:05 — OPENING
+
+### Screen
+
+Start directly on the Monty’s homepage.
+
+Show the hero for 2–3 seconds.
+
+Then scroll slightly.
+
+### On-screen text
+
+**More than a restaurant website.**
+
+### Narration
+
+“Here’s how the new Monty’s digital experience helps customers discover what they want — and helps the business understand what customers actually care about.”
+
+---
+
+# CUSTOMER SIDE
+
+## 0:05–0:15 — MENU DISCOVERY
+
+### Screen actions
+
+Scroll from hero into featured burgers.
+
+Open the Menu.
+
+Show:
+
+* categories
+* burger cards
+* pricing
+* product images
+* filters/search if implemented
+
+Click one burger.
+
+### Narration
+
+“Customers can quickly explore the menu, compare products, discover featured items, and move directly from browsing to a specific burger.”
+
+---
+
+## 0:15–0:28 — AI MENU ASSISTANT
+
+### Screen actions
+
+Open AI assistant.
+
+Type:
+
+**“I want something cheesy and filling. What should I order?”**
+
+Speed up typing slightly.
+
+Let AI answer.
+
+Show recommended burger card.
+
+### Narration
+
+“If they’re not sure what to order, the built-in AI assistant uses the actual menu to understand what they’re looking for and recommend relevant options.”
+
+---
+
+## 0:28–0:38 — AI → PRODUCT
+
+### Screen actions
+
+Click the recommended product.
+
+Show:
+
+* burger
+* description
+* price
+* relevant options
+
+### Narration
+
+“The recommendation isn't just a chatbot response. Customers can immediately open the suggested item and continue their journey.”
+
+---
+
+## 0:38–0:48 — WHATSAPP CONVERSION
+
+### Screen actions
+
+Click:
+
+**Order / Continue on WhatsApp**
+
+Show the generated structured message.
+
+Example:
+
+“Hi Monty’s, I’m interested in the Double Smash Burger…”
+
+Do not actually send the message.
+
+### Narration
+
+“When the customer is ready, the website converts that interest into a structured WhatsApp handoff, reducing the number of steps between discovery and ordering.”
+
+---
+
+## 0:48–0:55 — OFFERS + LOCATIONS
+
+### Screen actions
+
+Quickly show:
+
+* active offers
+* location section
+* map/directions
+* social/gallery if useful
+
+### Narration
+
+“Customers can also discover current offers, locations and the information they need without leaving the experience.”
+
+---
+
+# BUSINESS SIDE
+
+## 0:55–1:00 — TRANSITION
+
+### Screen
+
+Switch from customer website to owner dashboard.
+
+### On-screen text
+
+**And every interaction creates useful business intelligence.**
+
+### Narration
+
+“But the customer experience is only one side of the system.”
+
+---
+
+## 1:00–1:10 — OVERVIEW
+
+### Screen actions
+
+Show dashboard overview.
+
+Highlight:
+
+* Website Sessions
+* Menu Views
+* Product Views
+* AI Conversations
+* WhatsApp Handoffs
+
+### Narration
+
+“On the business side, Monty’s can see how customers are actually using the website instead of relying only on basic page views.”
+
+---
+
+## 1:10–1:20 — MENU INTELLIGENCE
+
+### Screen actions
+
+Open Menu Performance.
+
+Show:
+
+* most viewed burger
+* most AI-recommended burger
+* most clicked product
+* WhatsApp conversions
+* category trends
+
+### Narration
+
+“This makes it possible to understand which products attract attention, which recommendations customers respond to, and which menu items are actually driving action.”
+
+---
+
+## 1:20–1:30 — AI CUSTOMER INSIGHTS
+
+### Screen actions
+
+Open AI Insights.
+
+Show examples:
+
+**Common Requests**
+
+* Cheesy burgers
+* Spicy options
+* Meals for two
+* ₹250–₹350 budget
+
+Show:
+
+**Unanswered Questions**
+
+### Narration
+
+“The AI also becomes a source of customer intelligence — showing what people are asking for, their common budgets, preferences and even questions that the current menu or website cannot answer.”
+
+---
+
+## 1:30–1:38 — LIVE ACTIVITY
+
+### Screen actions
+
+Open Activity.
+
+Show the interaction performed earlier:
+
+**AI Query**
+↓
+**Product Recommended**
+↓
+**Product Viewed**
+↓
+**WhatsApp Handoff**
+
+### Narration
+
+“And individual interactions can be connected into a complete journey — from a customer's question to a recommendation and finally to WhatsApp.”
+
+---
+
+## 1:38–1:45 — END
+
+### Screen
+
+Return to Monty’s homepage or show split screen:
+
+Customer website | Owner dashboard
+
+### On-screen text
+
+**Customer Experience**
++
+**AI Assistance**
++
+**Conversion**
++
+**Business Intelligence**
+
+Then:
+
+**Monty’s × GRUPINV**
+
+### Narration
+
+“So the result isn't just a better-looking website. It's a digital system designed to help Monty’s attract customers, help them decide, improve conversion and learn from customer behaviour.”
+
+Fade out.

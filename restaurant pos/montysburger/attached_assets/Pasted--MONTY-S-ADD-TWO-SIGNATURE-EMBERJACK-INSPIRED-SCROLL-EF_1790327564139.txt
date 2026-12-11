@@ -1,0 +1,1335 @@
+# MONTY’S — ADD TWO SIGNATURE EMBERJACK-INSPIRED SCROLL EFFECTS
+
+Continue from the CURRENT Monty’s website.
+
+Do **not** redesign the existing homepage.
+
+The current visual direction is already approved:
+
+* burgundy/red patterned background
+* cream editorial typography
+* amber/yellow accent
+* large food photography
+* Monty’s navigation
+* existing hero:
+
+  * `PERFECTLY`
+  * `SMASHED.`
+* existing product section:
+
+  * `THE ONES`
+  * `YOU COME BACK FOR.`
+* Ask Monty floating button
+* Order Now floating button
+* current menu/product imagery
+
+We now want to add **two premium scroll interactions inspired by EMBERJACK**:
+
+1. **HUNGRY kinetic typography interaction**
+2. **Scroll-to-Blast / Produce Blast interaction**
+
+Primary experience reference:
+
+`https://tasty-spinach-226445.framer.app/`
+
+Do not clone the reference pixel-for-pixel.
+
+Reproduce the **interaction mechanics and feeling** using Monty’s design, copy and existing media.
+
+---
+
+# 1. IMPORTANT — DO NOT REBUILD CURRENT DESIGN
+
+Preserve:
+
+* hero layout
+* navigation
+* Monty’s colors
+* existing typography direction
+* current food images
+* menu cards
+* Ask Monty
+* Order Now
+* existing public routes
+* owner/manager/kitchen functionality
+* analytics
+* existing mobile behavior
+
+These effects are enhancements to the homepage.
+
+Do not replace the current site with another template.
+
+---
+
+# 2. NEW HOMEPAGE FLOW
+
+Current flow should become approximately:
+
+```text
+NAVIGATION
+
+↓
+
+CURRENT HERO
+PERFECTLY
+SMASHED.
+
+↓
+
+NEW — HUNGRY KINETIC TYPOGRAPHY
+
+↓
+
+NEW — SCROLL TO BLAST
+
+↓
+
+EXISTING FEATURED PRODUCTS
+THE ONES
+YOU COME BACK FOR.
+
+↓
+
+rest of existing homepage
+```
+
+The transition between these sections must feel continuous.
+
+---
+
+# 3. EFFECT ONE — HUNGRY
+
+Create a new component:
+
+```text
+HungryKineticSection
+```
+
+This should be a full-width cinematic typography section.
+
+The main word is:
+
+```text
+HUNGRY?
+```
+
+Do not replace this with generic marketing copy.
+
+The word itself is the experience.
+
+---
+
+# 4. HUNGRY SECTION VISUAL
+
+Use the existing Monty’s palette.
+
+Background:
+
+* deep burgundy / dark brown
+* maintain existing texture/pattern if appropriate
+
+Typography:
+
+* use the same large editorial serif family/style already used by:
+
+  * PERFECTLY
+  * SMASHED
+  * THE ONES YOU COME BACK FOR
+
+`HUNGRY?` should be enormous.
+
+Desktop target:
+
+```text
+font-size approximately 18vw–24vw
+```
+
+The letters may extend beyond the viewport.
+
+Overflow should be intentionally clipped.
+
+It should feel more like:
+
+```text
+H U N G R Y ?
+```
+
+as a visual object than a normal heading.
+
+---
+
+# 5. HUNGRY — SCROLL-LINKED KINETIC MOTION
+
+Do not make this a simple fade-in animation.
+
+The typography must react continuously to scroll.
+
+Use:
+
+```text
+GSAP
+ScrollTrigger
+scrub
+```
+
+Suggested sequence:
+
+### ENTRY — 0% → 20%
+
+The word begins slightly oversized and partially outside the viewport.
+
+Example:
+
+```text
+scale: 1.12
+opacity: 0.2 → 1
+letterSpacing: slightly compressed → normal
+```
+
+---
+
+### MOTION — 20% → 70%
+
+As the user scrolls:
+
+split the word into either:
+
+```text
+individual characters
+```
+
+or:
+
+```text
+2–3 typography groups
+```
+
+Example:
+
+```text
+H U N
+moves slightly left
+
+G R Y ?
+moves slightly right
+```
+
+Additionally:
+
+* alternate letters move vertically by small amounts
+* slight scale differences
+* subtle rotation, maximum approximately 1–2 degrees
+* movement follows scroll continuously
+
+Do NOT make the letters fly randomly.
+
+It should feel editorial and controlled.
+
+---
+
+# 6. SCROLL VELOCITY RESPONSE
+
+Add subtle velocity response.
+
+When user scrolls quickly:
+
+* word shifts slightly faster
+* letter spacing can momentarily expand
+* horizontal translation increases slightly
+
+When scrolling slows:
+
+* typography settles
+
+Keep this subtle.
+
+Do NOT create unstable or jittery text.
+
+This should feel like:
+
+> oversized typography physically reacting to the page movement.
+
+---
+
+# 7. HUNGRY FOOD REVEAL
+
+Behind or through the typography, reveal existing Monty’s food media.
+
+Use images already available in the project.
+
+Priority:
+
+```text
+Double Smash Burger
+Chicken Smash Burger
+Paneer Burger
+fries
+dip/sauce imagery
+food close-ups
+```
+
+Do NOT source unrelated new imagery unless absolutely necessary.
+
+Possible treatment:
+
+```text
+HUNGRY?
+```
+
+acts like a foreground layer.
+
+Food images move behind it at a different parallax rate.
+
+For example:
+
+```text
+background media: 0.6x scroll speed
+text: 1x
+foreground accent: 1.15x
+```
+
+This creates depth.
+
+---
+
+# 8. OPTIONAL MASKED FOOD EFFECT
+
+If technically appropriate, experiment with:
+
+```text
+HUNGRY?
+```
+
+acting as an image/video mask for part of the sequence.
+
+Example:
+
+inside the giant letters we briefly see:
+
+* burger texture
+* melting cheese
+* grill
+* sauce
+
+Then return to solid cream/amber typography.
+
+Only use this if it looks polished.
+
+Do not force it.
+
+---
+
+# 9. HUNGRY ENDING
+
+Near the end of the section:
+
+the word should transition from:
+
+```text
+HUNGRY?
+```
+
+to a smaller supporting line such as:
+
+```text
+GOOD.
+```
+
+or:
+
+```text
+LET'S FIX THAT.
+```
+
+Use whichever works best visually.
+
+Do not let this secondary copy overpower the main word.
+
+Then immediately transition into:
+
+# SCROLL TO BLAST
+
+---
+
+# 10. EFFECT TWO — SCROLL TO BLAST
+
+Create:
+
+```text
+ScrollBlastSection
+```
+
+This section should recreate the conceptual behavior of EMBERJACK's:
+
+```text
+Produce Blast
+```
+
+but using Monty’s food media.
+
+The visual idea is:
+
+```text
+dense central food composition
+
+↓
+
+scroll
+
+↓
+
+images/products explode outward
+
+↓
+
+user moves through a layered food composition
+
+↓
+
+elements resolve into next section
+```
+
+---
+
+# 11. USE EXISTING MONTY’S MEDIA
+
+Use the strongest existing media assets already supplied/generated for the website.
+
+Prioritize:
+
+```text
+Double Smash
+Chicken Smash
+Paneer Burger
+Fries
+Sauce / Dip
+Burger close-up
+Hand-held burger
+Grill / cooking media
+Packaging if available
+```
+
+Do NOT use random decorative rectangles.
+
+Every major floating object should preferably be actual food/media.
+
+---
+
+# 12. BLAST INITIAL STATE
+
+Create a pinned section.
+
+Desktop scroll length:
+
+approximately:
+
+```text
+220vh – 300vh
+```
+
+Adjust based on feel.
+
+At entry:
+
+the visual composition should be relatively dense around the center.
+
+Example:
+
+```text
+            fries
+
+ chicken    DOUBLE SMASH    paneer
+
+       sauce        burger detail
+```
+
+The Double Smash can be the primary central object because it is visually strongest.
+
+---
+
+# 13. CENTRAL PRODUCT
+
+Main image:
+
+```text
+Double Smash Burger
+```
+
+should initially dominate.
+
+It may occupy approximately:
+
+```text
+35–50vw
+```
+
+depending on viewport.
+
+Give it:
+
+* slight scale movement
+* parallax
+* subtle rotation
+* subtle depth
+
+Do not make it spin.
+
+---
+
+# 14. SCROLL BLAST TIMELINE
+
+Use one normalized timeline.
+
+Example:
+
+```text
+progress = 0 → 1
+```
+
+---
+
+## 0.00 → 0.15
+
+Everything is concentrated.
+
+Slight camera push.
+
+Example:
+
+```text
+central burger scale:
+0.92 → 1.0
+```
+
+Supporting assets begin appearing.
+
+---
+
+## 0.15 → 0.45 — BLAST
+
+Individual food assets begin moving away from the center.
+
+Each asset should have its own designed trajectory.
+
+Example:
+
+```text
+Chicken Smash:
+x: -35vw
+y: -18vh
+rotation: -6deg
+
+Paneer Burger:
+x: +34vw
+y: -12vh
+rotation: +5deg
+
+Fries:
+x: -28vw
+y: +28vh
+rotation: -8deg
+
+Dip:
+x: +26vw
+y: +30vh
+rotation: +7deg
+```
+
+These are examples.
+
+Tune visually.
+
+---
+
+# 15. DEPTH
+
+Different elements should move at different rates.
+
+Simulate depth using:
+
+```text
+scale
+translation
+blur very sparingly
+z-index
+```
+
+Example:
+
+Foreground:
+
+```text
+scale 1.15
+larger movement
+```
+
+Midground:
+
+```text
+scale 1
+medium movement
+```
+
+Background:
+
+```text
+scale 0.75
+smaller movement
+```
+
+This is extremely important.
+
+The effect should not look like flat cards moving apart.
+
+---
+
+# 16. ROTATION
+
+Use subtle rotations.
+
+Recommended range:
+
+```text
+-8deg → +8deg
+```
+
+Avoid excessive spinning.
+
+Food must remain appetizing and recognizable.
+
+---
+
+# 17. PARALLAX
+
+While the section is pinned:
+
+each visual moves at a slightly different scroll rate.
+
+This should create:
+
+> a camera moving through a cloud of Monty’s food.
+
+Not:
+
+> random images flying around.
+
+---
+
+# 18. TYPOGRAPHY DURING BLAST
+
+Introduce short oversized words behind or between food layers.
+
+Possible sequence:
+
+```text
+SMASHED.
+```
+
+then:
+
+```text
+SEARED.
+```
+
+then:
+
+```text
+STACKED.
+```
+
+Use existing Monty’s typography.
+
+These words should be huge and partly obscured by the food.
+
+Layering example:
+
+```text
+BACKGROUND TYPE
+↓
+FOOD
+↓
+foreground small details
+```
+
+This creates visual depth.
+
+---
+
+# 19. BLAST COPY
+
+Avoid paragraphs.
+
+Only short words/phrases.
+
+Potential:
+
+```text
+SMASHED.
+
+SEARED.
+
+STACKED.
+```
+
+or:
+
+```text
+CRISPY.
+
+CHEESY.
+
+MESSY.
+```
+
+Choose one system.
+
+My preference:
+
+```text
+SMASHED.
+SEARED.
+STACKED.
+```
+
+because it fits the Monty’s concept.
+
+---
+
+# 20. OPTIONAL SMALL PARTICLES
+
+If performance permits, use subtle:
+
+* sesame seeds
+* crumbs
+* sauce droplets
+* small spice particles
+
+Do NOT make these dominant.
+
+They should add physicality.
+
+Prefer CSS/DOM/lightweight assets over heavy WebGL.
+
+---
+
+# 21. BLAST EXIT
+
+This is extremely important.
+
+Do NOT simply end the pinned section and suddenly show the next page section.
+
+Instead:
+
+around:
+
+```text
+progress 0.75 → 1
+```
+
+start moving three main products toward positions resembling the next section.
+
+Use:
+
+```text
+Chicken Smash
+Double Smash
+Paneer Burger
+```
+
+The blast should visually resolve toward the existing:
+
+```text
+THE ONES
+YOU COME BACK FOR.
+```
+
+product section.
+
+---
+
+# 22. SEAMLESS TRANSITION INTO CURRENT PRODUCT SECTION
+
+The user should experience:
+
+```text
+blast
+
+↓
+
+three burgers move into relative positions
+
+↓
+
+pin releases
+
+↓
+
+THE ONES YOU COME BACK FOR
+```
+
+This should feel like one continuous sequence.
+
+Avoid:
+
+```text
+animation ends
+blank gap
+next section appears
+```
+
+---
+
+# 23. EXISTING PRODUCT CARDS
+
+Do NOT redesign the current cards unless a minor adjustment is necessary for the transition.
+
+Current cards already work well:
+
+```text
+Chicken Smash
+Double Smash
+Paneer Burger
+```
+
+Preserve:
+
+* image proportions
+* numbering
+* prices
+* description
+* Add to order
+* current typography
+
+The blast animation should feed into this section.
+
+---
+
+# 24. HERO CONNECTION
+
+The current hero already says:
+
+```text
+PERFECTLY
+SMASHED.
+```
+
+and includes:
+
+```text
+SCROLL TO GET H...
+```
+
+Use this existing scroll cue to introduce the new sequence.
+
+Change/complete that microcopy if appropriate to:
+
+```text
+SCROLL TO GET HUNGRY
+```
+
+This gives the user a narrative:
+
+```text
+PERFECTLY SMASHED
+↓
+SCROLL TO GET HUNGRY
+↓
+HUNGRY?
+↓
+PRODUCT BLAST
+↓
+THE ONES YOU COME BACK FOR
+```
+
+This is much more coherent.
+
+---
+
+# 25. IMPORTANT — DO NOT OVERDO THE EFFECTS
+
+We want:
+
+```text
+premium
+editorial
+food-focused
+controlled
+smooth
+cinematic
+```
+
+We do NOT want:
+
+```text
+gaming UI
+crazy 3D
+random rotations
+extreme zooming
+constant motion
+particles everywhere
+gimmicks
+```
+
+The burger should remain the star.
+
+---
+
+# 26. GSAP IMPLEMENTATION
+
+Prefer:
+
+```text
+GSAP
+ScrollTrigger
+```
+
+Use:
+
+```text
+scrub
+pin
+timeline
+```
+
+Example architecture:
+
+```text
+HeroSection
+
+HungryKineticSection
+
+ScrollBlastSection
+
+FeaturedProductsSection
+```
+
+Each should remain independently maintainable.
+
+---
+
+# 27. REACT IMPLEMENTATION QUALITY
+
+Use:
+
+```text
+gsap.context()
+```
+
+within components.
+
+Clean up all ScrollTriggers on unmount.
+
+Do not leave global listeners.
+
+Avoid animation state through React rerenders on every scroll frame.
+
+Let GSAP own transforms.
+
+---
+
+# 28. PERFORMANCE
+
+Animate primarily:
+
+```text
+transform
+opacity
+```
+
+Avoid continuously animating:
+
+```text
+top
+left
+width
+height
+```
+
+because these trigger layout work.
+
+Use:
+
+```css
+transform: translate3d(...)
+```
+
+where useful.
+
+---
+
+# 29. IMAGE OPTIMIZATION
+
+For blast media:
+
+* use WebP/AVIF where possible
+* preload only critical images
+* lazy-load below-the-fold media appropriately
+* use correct responsive sizes
+* prevent layout shift
+
+Do not load original 6K images directly when a 1200–1600px version is sufficient.
+
+---
+
+# 30. RESPONSIVE BEHAVIOR
+
+These two effects are primarily designed for desktop/tablet.
+
+## Desktop
+
+Full experience.
+
+---
+
+## Tablet
+
+Reduce:
+
+* explosion distance
+* number of simultaneous assets
+* typography size
+* scroll duration
+
+---
+
+## Mobile
+
+Do NOT force the desktop pinned blast onto small devices.
+
+Create a simplified mobile experience.
+
+### HUNGRY mobile
+
+Large:
+
+```text
+HUNGRY?
+```
+
+with:
+
+* subtle horizontal movement
+* fade
+* small scale
+* food image parallax
+
+### Blast mobile
+
+Use approximately 3 primary images:
+
+```text
+Chicken
+Double Smash
+Paneer
+```
+
+with simple stagger/parallax.
+
+No huge pinned 300vh section.
+
+---
+
+# 31. REDUCED MOTION
+
+For:
+
+```css
+@media (prefers-reduced-motion: reduce)
+```
+
+remove:
+
+* pinning
+* large parallax
+* velocity effect
+* blast movement
+
+Instead show:
+
+```text
+HUNGRY?
+```
+
+followed by a static food composition.
+
+Then show products normally.
+
+All content remains accessible.
+
+---
+
+# 32. FLOATING BUTTONS
+
+Current:
+
+```text
+ASK MONTY
+ORDER NOW
+```
+
+must remain usable.
+
+However, during highly visual pinned sections, they must not obscure important content.
+
+If necessary:
+
+* reduce their opacity slightly
+* move them inward
+* temporarily minimize them
+* restore them immediately afterward
+
+Do NOT completely remove core conversion controls.
+
+---
+
+# 33. NAVIGATION
+
+Existing sticky navigation should remain functional.
+
+Ensure it stays above animation layers.
+
+Set appropriate:
+
+```text
+z-index
+```
+
+and ensure food media does not accidentally cover navigation.
+
+---
+
+# 34. VISUAL LAYERING
+
+Use a deliberate layer system.
+
+Example:
+
+```text
+0 background
+
+10 giant typography
+
+20 secondary food media
+
+30 primary food media
+
+40 foreground particles
+
+80 floating CTA
+
+100 navigation
+```
+
+Adjust implementation as appropriate.
+
+Avoid arbitrary z-index values throughout the project.
+
+---
+
+# 35. NO EXTERNAL TEMPLATE DEPENDENCY
+
+Do NOT purchase or embed the Framer EMBERJACK template.
+
+Do NOT use an iframe.
+
+Do NOT copy proprietary code.
+
+Implement the interaction ourselves using:
+
+```text
+React
+GSAP
+ScrollTrigger
+existing Monty’s media
+```
+
+The reference is for interaction/design inspiration.
+
+---
+
+# 36. FIRST BUILD A PROTOTYPE
+
+Before integrating completely:
+
+create the two effects using existing media.
+
+Check:
+
+```text
+HUNGRY animation
+blast motion
+scroll length
+transitions
+performance
+```
+
+Then refine.
+
+Do not make dozens of unrelated changes to the homepage while implementing this.
+
+---
+
+# 37. QUALITY TEST — HUNGRY
+
+The finished HUNGRY section should pass:
+
+### Test 1
+
+Does `HUNGRY?` immediately dominate the viewport?
+
+### Test 2
+
+Does it react to scroll rather than simply playing once?
+
+### Test 3
+
+Does fast scrolling subtly affect it?
+
+### Test 4
+
+Does food imagery create depth around/behind it?
+
+### Test 5
+
+Does it still look like Monty’s?
+
+If any answer is no, refine.
+
+---
+
+# 38. QUALITY TEST — BLAST
+
+The blast should pass:
+
+### Test 1
+
+Does the composition start visually dense?
+
+### Test 2
+
+Do elements move along intentionally designed paths?
+
+### Test 3
+
+Is there obvious foreground/midground/background depth?
+
+### Test 4
+
+Does scrolling upward reverse everything smoothly?
+
+### Test 5
+
+Do the burgers remain visually attractive?
+
+### Test 6
+
+Does the sequence lead naturally into the existing product section?
+
+If not, refine.
+
+---
+
+# 39. BROWSER TESTING
+
+Test:
+
+```text
+1920×1080
+1440×900
+1366×768
+1024px tablet
+768px tablet
+430px mobile
+390px mobile
+```
+
+Check:
+
+* no horizontal overflow
+* no clipping mistakes
+* no image flashes
+* no animation snapping
+* no giant blank gaps
+* no stuck pin
+* no overlap with navigation
+* no overlap with Ask Monty
+* no overlap with Order Now
+
+---
+
+# 40. PERFORMANCE TEST
+
+Target smooth animation on a normal modern laptop.
+
+Do not sacrifice the website for an animation.
+
+If performance is poor:
+
+reduce in this order:
+
+```text
+particles
+number of secondary images
+blur
+image resolution
+animation complexity
+```
+
+Keep the core:
+
+```text
+HUNGRY
++
+food blast
+```
+
+---
+
+# 41. FINAL EXPERIENCE
+
+The beginning of the homepage should now tell this visual story:
+
+```text
+MONTY'S
+↓
+
+PERFECTLY
+SMASHED.
+
+↓
+
+SCROLL TO GET HUNGRY
+
+↓
+
+HUNGRY?
+
+↓
+
+food begins appearing
+
+↓
+
+Monty’s food BLASTS outward through scroll
+
+↓
+
+SMASHED.
+SEARED.
+STACKED.
+
+↓
+
+three hero products resolve
+
+↓
+
+THE ONES
+YOU COME BACK FOR.
+```
+
+This should become the signature visual sequence of the Monty’s homepage.
+
+Do not redesign the rest of the website.
+
+Build these two effects, integrate them smoothly into the existing page, test them thoroughly, and only then continue with any other work.

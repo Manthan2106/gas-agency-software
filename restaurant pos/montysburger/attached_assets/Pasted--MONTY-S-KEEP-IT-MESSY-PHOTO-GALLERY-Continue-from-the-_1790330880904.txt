@@ -1,0 +1,926 @@
+# MONTY’S — “KEEP IT MESSY” PHOTO GALLERY
+
+Continue from the existing Monty’s homepage.
+
+We have been given an existing React component:
+
+```text
+MasonryGallery
+```
+
+It is a GSAP-powered responsive masonry gallery with:
+
+* staggered item entrances
+* blur-to-focus reveal
+* variable image heights
+* responsive column counts
+* directional entrances
+* hover scaling
+* optional color-shift overlays
+
+Use this component as the foundation for a new Monty’s homepage section:
+
+# KEEP IT MESSY.
+
+Do NOT use the component as a generic portfolio/gallery demo.
+
+Adapt it fully into the Monty’s visual language.
+
+---
+
+# 1. PURPOSE OF THIS SECTION
+
+This section should feel like:
+
+> a wall of messy, indulgent, close-up Monty’s food moments.
+
+It should communicate:
+
+* sauce
+* cheese
+* smashed patties
+* fries
+* grill
+* burger hands
+* packaging
+* close-ups
+* eating
+* cooking
+* drips
+* crumbs
+* heat
+* restaurant atmosphere
+
+This is not a clean product catalogue.
+
+The earlier product section already does that.
+
+This section is:
+
+> **the messy, emotional, social side of the brand.**
+
+---
+
+# 2. SECTION TITLE
+
+Use:
+
+```text
+KEEP IT
+MESSY.
+```
+
+Make:
+
+```text
+KEEP IT
+```
+
+cream/off-white.
+
+Make:
+
+```text
+MESSY.
+```
+
+Monty’s amber/yellow.
+
+Use the same large editorial serif direction already present in:
+
+```text
+PERFECTLY SMASHED.
+THE ONES YOU COME BACK FOR.
+```
+
+---
+
+# 3. OPTIONAL MICROCOPY
+
+Below or beside the title use one short line.
+
+Preferred:
+
+```text
+The good stuff was never meant to stay clean.
+```
+
+Alternative:
+
+```text
+Sauce on your hands. Cheese everywhere. That's the point.
+```
+
+Do not add a paragraph.
+
+---
+
+# 4. SECTION POSITION
+
+Place this section later in the homepage after the major product storytelling.
+
+Recommended flow:
+
+```text
+Hero
+↓
+HUNGRY portal
+↓
+Scroll Blast
+↓
+THE ONES YOU COME BACK FOR
+↓
+SMASHED / SEARED / STACKED
+↓
+THE GRILL / THE GOOD STUFF
+↓
+KEEP IT MESSY
+↓
+Offers / Locations / Final CTA
+```
+
+This lets KEEP IT MESSY become a release of visual energy after the more controlled product storytelling.
+
+---
+
+# 5. VISUAL COMPOSITION
+
+Use a full-width section.
+
+Background:
+
+```text
+deep Monty’s brown / burgundy
+```
+
+Do not put the gallery inside a small centered card.
+
+The masonry composition should feel expansive.
+
+Desktop content width can reach approximately:
+
+```text
+90–94vw
+```
+
+with comfortable edge padding.
+
+---
+
+# 6. MASONRY STYLE
+
+The reference component automatically creates masonry based on different image heights.
+
+Preserve that.
+
+Do NOT force all images into the same aspect ratio.
+
+We specifically want a mixture of:
+
+```text
+portrait
+landscape
+near-square
+tall crop
+short wide crop
+```
+
+This creates the intentional “messy” visual character.
+
+---
+
+# 7. PHOTO DATASET
+
+Use approximately:
+
+```text
+10–16 images
+```
+
+for desktop.
+
+Prioritize existing Monty’s/demo media.
+
+Suggested asset mix:
+
+```text
+KEEP_MESSY_01
+Double Smash close-up
+
+KEEP_MESSY_02
+Chicken Smash close-up
+
+KEEP_MESSY_03
+Paneer Burger
+
+KEEP_MESSY_04
+Cheese pull
+
+KEEP_MESSY_05
+Sauce drip
+
+KEEP_MESSY_06
+Crinkle fries
+
+KEEP_MESSY_07
+Dip close-up
+
+KEEP_MESSY_08
+Burger held in hands
+
+KEEP_MESSY_09
+Patty on grill
+
+KEEP_MESSY_10
+Burger assembly
+
+KEEP_MESSY_11
+Packaging / takeaway
+
+KEEP_MESSY_12
+Restaurant atmosphere
+
+KEEP_MESSY_13
+Another burger crop
+
+KEEP_MESSY_14
+Fries being dipped
+
+KEEP_MESSY_15
+Cheese melting
+
+KEEP_MESSY_16
+Close macro texture
+```
+
+Prefer real Monty’s media when available.
+
+Otherwise use the approved demo media already in the project.
+
+---
+
+# 8. DO NOT REPEAT IDENTICAL CROPS
+
+The same burger image may be reused only if it is treated differently enough to feel intentional.
+
+For example:
+
+```text
+full burger
+macro cheese crop
+crispy patty crop
+sauce crop
+```
+
+Do not simply duplicate the same image three times.
+
+---
+
+# 9. IMAGE HEIGHT SYSTEM
+
+Take advantage of the MasonryGallery item's:
+
+```ts
+height
+```
+
+property.
+
+Create deliberate variation.
+
+Example:
+
+```ts
+const messyGallery = [
+  { id: 'messy-01', img: asset1, height: 520 },
+  { id: 'messy-02', img: asset2, height: 320 },
+  { id: 'messy-03', img: asset3, height: 440 },
+  { id: 'messy-04', img: asset4, height: 270 },
+  { id: 'messy-05', img: asset5, height: 600 },
+  { id: 'messy-06', img: asset6, height: 360 },
+];
+```
+
+Do not randomize heights at runtime.
+
+Art-direct them once.
+
+The section should be stable between visits.
+
+---
+
+# 10. ENTRANCE ANIMATION
+
+The supplied MasonryGallery supports:
+
+```text
+animateFrom
+blurToFocus
+stagger
+```
+
+For Monty’s use:
+
+```text
+animateFrom="bottom"
+blurToFocus={true}
+stagger={0.06–0.09}
+```
+
+The gallery should enter progressively as the section becomes visible.
+
+However, the provided component currently runs its primary animation at mount.
+
+Modify this behavior so the animation begins when the KEEP IT MESSY gallery enters the viewport.
+
+Use:
+
+```text
+GSAP ScrollTrigger
+```
+
+or IntersectionObserver + GSAP.
+
+Preferred:
+
+```text
+ScrollTrigger
+```
+
+because the rest of the site already uses GSAP.
+
+---
+
+# 11. ENTRANCE BEHAVIOR
+
+Images should appear like memories/photos falling into a wall.
+
+Start roughly with:
+
+```text
+opacity: 0
+y: +80 to +160px
+filter: blur(14px–20px)
+scale: 0.97
+```
+
+Then settle to:
+
+```text
+opacity: 1
+y: 0
+filter: blur(0)
+scale: 1
+```
+
+Use stagger.
+
+Do not have all photos arrive simultaneously.
+
+---
+
+# 12. STAGGER DIRECTION
+
+Do NOT animate in perfect left-to-right spreadsheet order.
+
+Create a visually natural stagger.
+
+Preferred:
+
+```text
+from: "random"
+```
+
+IF the randomness is seeded/deterministic.
+
+Otherwise manually define an order.
+
+The effect should feel:
+
+> messy but art-directed.
+
+Not:
+
+> random every page reload.
+
+---
+
+# 13. HOVER
+
+The provided component supports hover scale.
+
+The default example scales downward.
+
+For Monty’s, experiment with a subtle photographic push instead.
+
+Preferred behavior:
+
+```text
+container scale:
+1 → 0.985
+
+internal image scale:
+1 → 1.04
+```
+
+This creates depth:
+
+frame settles slightly while photo pushes toward the user.
+
+If modifying the component becomes unnecessary/complex, use:
+
+```text
+hoverScale ≈ 0.98
+```
+
+as provided.
+
+Keep hover smooth.
+
+---
+
+# 14. IMAGE OVERLAY
+
+On hover add a very subtle warm Monty’s gradient.
+
+For example:
+
+```text
+burgundy
+→ amber
+```
+
+at approximately:
+
+```text
+8–15% opacity
+```
+
+Do NOT put a heavy color filter over the food.
+
+The food must remain appetizing.
+
+---
+
+# 15. OPTIONAL PHOTO LABELS
+
+Most gallery images should have NO text.
+
+This is primarily visual.
+
+For approximately 3–4 images, optionally include tiny editorial labels such as:
+
+```text
+CRISPY EDGES.
+
+EXTRA SAUCE.
+
+NO NAPKINS.
+
+THE GOOD STUFF.
+
+HOT OFF THE GRILL.
+```
+
+Use very small uppercase typography.
+
+Do not label every image.
+
+---
+
+# 16. NO PRODUCT PRICES HERE
+
+Do NOT show:
+
+* prices
+* Add to Order
+* descriptions
+* menu metadata
+
+This section is brand/gallery content.
+
+The product catalogue already exists elsewhere.
+
+---
+
+# 17. PHOTO EDGES
+
+Unlike a SaaS masonry component, avoid overly rounded cards.
+
+The reference component currently uses rounded corners.
+
+For Monty’s:
+
+preferred:
+
+```text
+border-radius: 0–4px
+```
+
+or completely square.
+
+This better matches the editorial photography direction.
+
+Do not use:
+
+```text
+rounded-3xl
+```
+
+for this section.
+
+---
+
+# 18. SHADOWS
+
+Avoid large floating SaaS shadows.
+
+Use:
+
+```text
+very subtle dark shadow
+```
+
+or no shadow.
+
+Let contrast between photography and background do the work.
+
+---
+
+# 19. SECTION HEADING COMPOSITION
+
+Do NOT simply put:
+
+```text
+KEEP IT MESSY.
+```
+
+centered above the grid.
+
+Make the heading part of the composition.
+
+Preferred desktop layout:
+
+```text
+KEEP IT
+MESSY.               [photo] [photo]
+
+      [photo] [photo] [photo]
+
+[photo] [photo]       [photo]
+
+      [photo] [photo] [photo]
+```
+
+The title can occupy the left side/top area before the masonry becomes dense.
+
+Alternatively create an intentionally oversized heading immediately above the gallery with very little visual gap.
+
+---
+
+# 20. LARGE EDITORIAL MOMENT
+
+Consider placing:
+
+```text
+MESSY.
+```
+
+partially behind the first gallery row.
+
+Example layer system:
+
+```text
+background
+↓
+giant MESSY typography
+↓
+gallery photos
+```
+
+Only do this if readability and performance remain good.
+
+The images can overlap portions of the giant letters.
+
+This will tie the gallery back into the editorial Monty’s identity.
+
+---
+
+# 21. GALLERY END
+
+At the bottom, do not just let the masonry stop abruptly.
+
+Add a simple closing line:
+
+```text
+STILL HUNGRY?
+```
+
+with CTA:
+
+```text
+EXPLORE THE MENU →
+```
+
+or:
+
+```text
+ORDER ON WHATSAPP →
+```
+
+Choose based on the surrounding homepage flow.
+
+---
+
+# 22. OPTIONAL INSTAGRAM CONNECTION
+
+If the real Monty’s Instagram content later becomes available:
+
+this component should be designed so gallery data can easily swap from demo assets to approved Monty’s images/reels.
+
+Potential future CTA:
+
+```text
+FOLLOW @MONTYSINDIA
+```
+
+Do not create a live Instagram claim unless the account/link is properly configured.
+
+---
+
+# 23. RESPONSIVE COLUMNS
+
+The supplied component already changes its column count based on viewport width.
+
+Tune for Monty’s:
+
+```text
+≥1500px → 5 columns
+1000–1499 → 4 columns
+600–999 → 3 columns
+400–599 → 2 columns
+<400 → 1 column
+```
+
+This existing behavior is appropriate.
+
+---
+
+# 24. MOBILE
+
+On mobile:
+
+keep the masonry.
+
+Do NOT turn it into a carousel.
+
+Use:
+
+```text
+2 columns
+```
+
+where there is enough width.
+
+Small phones:
+
+```text
+1–2 columns based on testing
+```
+
+Reduce:
+
+* blur
+* entrance distance
+* number of simultaneously animating items
+
+---
+
+# 25. MOBILE TITLE
+
+Mobile can use:
+
+```text
+KEEP IT
+MESSY.
+```
+
+stacked over two lines.
+
+The title should occupy substantial screen width.
+
+Do not shrink it into a conventional small section heading.
+
+---
+
+# 26. REDUCED MOTION
+
+For:
+
+```text
+prefers-reduced-motion: reduce
+```
+
+do not use:
+
+* staggered flying entrances
+* large translations
+* blur animation
+
+Render the masonry immediately or with very subtle opacity reveal.
+
+---
+
+# 27. IMAGE LOADING
+
+The supplied component preloads the gallery images before calculating its entrance/layout. Preserve that principle because it avoids broken masonry calculations.
+
+Additionally:
+
+* use WebP/AVIF
+* generate appropriate sizes
+* avoid loading full-resolution originals where unnecessary
+* lazy-load where safe
+* preserve dimensions to avoid layout shift
+
+---
+
+# 28. COMPONENT INTEGRATION
+
+Create:
+
+```text
+KeepItMessySection
+```
+
+Structure:
+
+```text
+KeepItMessySection
+├── EditorialHeading
+├── OptionalIntroCopy
+├── MasonryGallery
+└── ClosingCTA
+```
+
+Do not pollute the generic MasonryGallery component with Monty’s-specific copy.
+
+Keep brand/content logic in:
+
+```text
+KeepItMessySection
+```
+
+and gallery-layout logic inside:
+
+```text
+MasonryGallery
+```
+
+---
+
+# 29. REMOVE DEMO COMPONENT BEHAVIOR
+
+The source demo contains a “Re-animate Gallery” refresh button.
+
+DO NOT include this in Monty’s.
+
+Remove all demo-only UI such as:
+
+```text
+Refresh
+Replay
+component showcase title
+```
+
+This is a real website section.
+
+---
+
+# 30. DO NOT OPEN IMAGES IN NEW TABS
+
+The original generic component supports an optional `url`.
+
+For this section:
+
+do not make every gallery item open an external tab.
+
+Photos are primarily atmospheric.
+
+If future lightbox behavior is desired, implement a proper internal gallery/lightbox.
+
+For now, no click action is necessary.
+
+---
+
+# 31. POSSIBLE LIGHTBOX
+
+Optional enhancement:
+
+clicking a gallery image can open a clean full-screen lightbox.
+
+Only implement if it feels polished.
+
+Lightbox should support:
+
+```text
+previous
+next
+close
+keyboard Escape
+swipe on mobile
+```
+
+Do not prioritize it above the section itself.
+
+---
+
+# 32. PERFORMANCE
+
+The provided component uses absolute positioning and GSAP for transitions.
+
+Keep animation limited primarily to:
+
+```text
+transform
+opacity
+filter
+```
+
+Avoid triggering full masonry re-layout continuously during scrolling.
+
+Layout should calculate when needed:
+
+* first load
+* breakpoint change
+* actual item update
+
+Not on every scroll frame.
+
+---
+
+# 33. FINAL VISUAL STORY
+
+The section should communicate:
+
+```text
+KEEP IT
+MESSY.
+
+↓
+
+burger close-up
+fries
+sauce
+hands
+grill
+cheese
+packaging
+more burgers
+
+↓
+
+STILL HUNGRY?
+
+EXPLORE THE MENU →
+```
+
+It should feel like someone dropped a stack of extremely good food photographs onto the Monty’s website and then carefully art-directed the chaos.
+
+---
+
+# 34. QUALITY TEST
+
+Before completion ask:
+
+### Does it feel messy without looking poorly designed?
+
+### Does every image look appetizing?
+
+### Do the different aspect ratios create rhythm?
+
+### Does the stagger feel cinematic rather than gimmicky?
+
+### Does the gallery feel like Monty’s rather than a generic component?
+
+### Is the heading integrated into the composition?
+
+### Does mobile remain easy to scroll?
+
+### Is performance still smooth?
+
+If any answer is no, refine it.
+
+---
+
+# FINAL INTENT
+
+`KEEP IT MESSY.` should be the homepage's **visual/social gallery moment**.
+
+Do not turn it into another menu.
+
+Do not turn it into another heavy scroll effect.
+
+After the highly choreographed HUNGRY and product sections, this should feel freer and more spontaneous:
+
+> **a wall of burgers, sauce, fries, grill shots and indulgent food moments — messy by design.**

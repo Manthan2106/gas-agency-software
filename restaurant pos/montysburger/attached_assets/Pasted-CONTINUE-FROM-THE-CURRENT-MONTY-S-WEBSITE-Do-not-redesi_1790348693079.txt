@@ -1,0 +1,685 @@
+CONTINUE FROM THE CURRENT MONTY’S WEBSITE.
+
+Do not redesign the homepage.
+
+Do not replace the current KEEP IT MESSY content.
+
+We already have a section titled:
+
+KEEP IT
+MESSY.
+
+and it already contains the approved food/gallery photographs.
+
+I want you to MODIFY ONLY THE PHOTO-GALLERY EXPERIENCE inside this section using the supplied CircularGallery component/design as the interaction reference.
+
+The supplied component is an OGL/WebGL horizontal circular gallery with:
+- curved/bent image positioning
+- smooth inertia
+- drag interaction
+- wheel interaction
+- continuous/infinite looping
+- subtle speed-based image deformation
+- image labels
+- responsive rendering
+
+Do not treat it as a generic component demo.
+
+Adapt the interaction completely to the existing Monty’s design.
+
+--------------------------------------------------
+1. DO NOT CHANGE THE CONTENT
+--------------------------------------------------
+
+KEEP the current KEEP IT MESSY photos.
+
+Do not source replacement photos.
+
+Do not change the heading.
+
+Do not turn this into a menu/product catalogue.
+
+The existing food media should simply be remapped into:
+
+CircularGallery items
+
+using the current gallery assets.
+
+Example conceptually:
+
+[
+  { image: existingPhoto1, text: "DOUBLE SMASH" },
+  { image: existingPhoto2, text: "HOT OFF THE GRILL" },
+  { image: existingPhoto3, text: "EXTRA SAUCE" },
+  { image: existingPhoto4, text: "CRINKLE CUT" },
+  { image: existingPhoto5, text: "KEEP IT MESSY" }
+]
+
+The actual labels should correspond naturally to the existing imagery.
+
+Do not invent factual product information.
+
+Labels can also be omitted on images where text would hurt the composition.
+
+--------------------------------------------------
+2. SECTION PURPOSE
+--------------------------------------------------
+
+KEEP IT MESSY should now feel like an interactive collection of Monty’s food moments.
+
+Think:
+
+burger campaign photographs arranged along a curved visual track.
+
+The customer should be able to move through:
+
+burgers
+→ grill shots
+→ sauce
+→ fries
+→ close-ups
+→ hands holding food
+→ packaging
+→ more burger imagery
+
+with the photographs bending through space.
+
+The section should feel:
+
+editorial
+premium
+playful
+tactile
+food-focused
+slightly chaotic
+
+but still carefully art-directed.
+
+It must NOT feel like:
+
+a 3D tech demo
+an NFT gallery
+an image-slider plugin
+a generic portfolio carousel
+
+--------------------------------------------------
+3. EXISTING HEADING
+--------------------------------------------------
+
+Keep:
+
+KEEP IT
+MESSY.
+
+Use the current Monty’s typography and current color hierarchy.
+
+Do not replace the heading with the CircularGallery demo title.
+
+Do not show:
+
+Circular Gallery
+Reset Animation
+WebGL Gallery
+or any component-demo language.
+
+The user should never know this originated as a reusable component.
+
+--------------------------------------------------
+4. DESKTOP COMPOSITION
+--------------------------------------------------
+
+Make the section approximately:
+
+85–100vh
+
+depending on the existing homepage proportions.
+
+Recommended visual composition:
+
+        KEEP IT
+        MESSY.
+
+  [PHOTO] [PHOTO] [PHOTO]
+      \      |      /
+       curved gallery
+      /      |      \
+ [PHOTO] [PHOTO] [PHOTO]
+
+The images should form a broad horizontal arc.
+
+The center image should feel closest to the viewer.
+
+Images toward either side should gradually:
+
+move vertically according to the curve
+rotate slightly
+move farther into perspective
+become slightly less visually dominant
+
+This should create a physical photo-wall feeling.
+
+--------------------------------------------------
+5. CIRCULAR BEND
+--------------------------------------------------
+
+Use the supplied CircularGallery bending behavior.
+
+Start around:
+
+bend = 2.5–3.5
+
+Then tune visually.
+
+The curve should be obvious enough to feel intentional but not so extreme that food photographs become difficult to inspect.
+
+The center image should remain mostly frontal.
+
+Images toward the left/right edges can naturally rotate with the curve.
+
+Keep photographs appetizing.
+
+Do not excessively distort faces, food or packaging.
+
+--------------------------------------------------
+6. IMAGE SIZE
+--------------------------------------------------
+
+Make the images larger than the original generic component demo.
+
+The center photograph should feel substantial.
+
+Aim approximately for:
+
+desktop:
+430–560px visual width for the center image
+
+depending on viewport.
+
+We want food photography to dominate.
+
+Do not make this a row of tiny thumbnails.
+
+--------------------------------------------------
+7. IMAGE SHAPE
+--------------------------------------------------
+
+Use the actual image proportions where technically reasonable.
+
+If the CircularGallery implementation requires consistent planes, crop with:
+
+object-fit: cover
+
+but art-direct the crop carefully.
+
+Keep border radius very low.
+
+Preferred:
+
+borderRadius ≈ 0.01–0.035
+
+or visually around:
+
+2–8px
+
+Do not use large SaaS-style rounded cards.
+
+--------------------------------------------------
+8. INTERACTION
+--------------------------------------------------
+
+Users should be able to move through the gallery using:
+
+mouse wheel
+trackpad
+mouse drag
+touch drag
+
+Movement must have smooth inertia.
+
+When interaction stops, allow the closest image to settle naturally into the primary position.
+
+Do not make snapping harsh.
+
+It should feel:
+
+drag
+→ glide
+→ slow down
+→ settle
+
+rather than:
+
+drag
+→ hard snap.
+
+--------------------------------------------------
+9. IMPORTANT — DO NOT HIJACK THE WEBSITE SCROLL
+--------------------------------------------------
+
+The supplied component currently listens to global wheel/touch events.
+
+DO NOT leave that behavior global.
+
+This is extremely important.
+
+Scope gallery interaction to the KEEP IT MESSY section/container.
+
+The gallery must NOT react when the customer is scrolling elsewhere on the homepage.
+
+Normal page scrolling must remain natural.
+
+Preferred behavior:
+
+when the pointer is over the gallery:
+wheel/trackpad movement contributes subtly to horizontal gallery movement while normal vertical page progression remains possible.
+
+Drag interaction should work directly on the gallery.
+
+Do not trap the customer inside this section.
+
+Do not require excessive scrolling just to escape the gallery.
+
+--------------------------------------------------
+10. SPEED-BASED DISTORTION
+--------------------------------------------------
+
+Preserve the strongest characteristic of the supplied implementation:
+
+images subtly deform according to interaction speed.
+
+The original shader introduces Z displacement based on speed.
+
+Use this lightly.
+
+When scrolling slowly:
+
+images should appear nearly flat and photographic.
+
+When the customer flicks/scrolls faster:
+
+allow a small organic wave/bend.
+
+Then settle immediately as inertia slows.
+
+This should create:
+
+physicality
+
+not:
+
+visible rubber-sheet distortion.
+
+Reduce the shader intensity from the generic demo if needed.
+
+--------------------------------------------------
+11. ACTIVE IMAGE
+--------------------------------------------------
+
+Give the image closest to the visual center subtle emphasis.
+
+Possible treatment:
+
+scale: 1
+opacity: 1
+sharpness: full
+
+Nearby images:
+
+scale: approximately 0.93–0.97
+opacity: approximately 0.75–0.9
+
+Farther edge images:
+
+slightly more subdued.
+
+Do not heavily blur the side photographs.
+
+Keep the gallery visually rich.
+
+--------------------------------------------------
+12. LABELS
+--------------------------------------------------
+
+The supplied component supports text below each photograph.
+
+Adapt this very carefully.
+
+Do NOT use generic filenames or long product descriptions.
+
+Possible labels:
+
+DOUBLE SMASH
+HOT OFF THE GRILL
+CHEESE, PLEASE.
+CRINKLE CUT
+SAUCE EVERYWHERE
+NO NAPKINS.
+GOOD STUFF.
+KEEP IT MESSY.
+
+Use Monty’s current display/supporting typography.
+
+Text color:
+
+cream/off-white
+
+with occasional amber accent where appropriate.
+
+Keep labels small compared with the KEEP IT MESSY headline.
+
+If a photograph doesn't need a label, allow its label to be empty.
+
+--------------------------------------------------
+13. TITLE POSITIONING
+--------------------------------------------------
+
+Do not simply center KEEP IT MESSY above the carousel like a component showcase.
+
+Integrate it into the composition.
+
+Preferred direction:
+
+KEEP IT
+MESSY.
+
+large and left aligned near the upper portion of the section.
+
+Allow the circular photo track to partially move behind/under the heading area if it looks polished.
+
+Another acceptable composition:
+
+giant MESSY.
+
+sitting partially behind the curved gallery.
+
+But food photography must remain readable.
+
+--------------------------------------------------
+14. BACKGROUND
+--------------------------------------------------
+
+Keep the existing Monty’s background treatment.
+
+Use the existing:
+
+deep burgundy
+brown
+cream
+amber
+
+system.
+
+Do not introduce the neutral gray/minimalist background from the original component demo.
+
+The component must inherit Monty’s environment.
+
+--------------------------------------------------
+15. VISUAL ENTRY
+--------------------------------------------------
+
+When the KEEP IT MESSY section first enters the viewport:
+
+do not immediately have the images flying wildly.
+
+Use a subtle initial reveal.
+
+For example:
+
+gallery opacity:
+0 → 1
+
+gallery Y:
+40px → 0
+
+central imagery scale:
+0.97 → 1
+
+while the heading reveals first or nearly simultaneously.
+
+Duration approximately:
+
+0.7–1.0 seconds
+
+using the existing GSAP system.
+
+After that, user interaction controls the gallery.
+
+--------------------------------------------------
+16. INFINITE LOOP
+--------------------------------------------------
+
+The supplied CircularGallery duplicates the item collection to produce continuous looping.
+
+Keep this behavior if it works smoothly with the existing food images.
+
+The user should be able to continue dragging left/right without reaching an obvious dead end.
+
+However:
+
+do not let duplicate imagery become obvious too quickly.
+
+If there are enough current photos, use the complete set before repetition.
+
+--------------------------------------------------
+17. CURSOR
+--------------------------------------------------
+
+Over the interactive gallery:
+
+cursor: grab
+
+while dragging:
+
+cursor: grabbing
+
+Optionally add an extremely subtle:
+
+DRAG
+
+or:
+
+DRAG TO EXPLORE
+
+hint near first entry.
+
+Do not leave instructions permanently if the interaction is obvious.
+
+--------------------------------------------------
+18. MOBILE
+--------------------------------------------------
+
+The mobile version must remain touch-friendly.
+
+Do not disable the gallery completely.
+
+Use:
+
+horizontal touch drag
+
+with a reduced bend.
+
+Recommended:
+
+bend ≈ 1.5–2.2
+
+Use larger cards relative to screen width.
+
+Approximately:
+
+70–80vw image width
+
+so one main image dominates while neighboring images remain partially visible.
+
+This naturally tells the user there is more content.
+
+Do not use desktop-scale distortion on mobile.
+
+--------------------------------------------------
+19. REDUCED MOTION
+--------------------------------------------------
+
+For:
+
+prefers-reduced-motion: reduce
+
+reduce or disable:
+
+speed deformation
+large bending changes
+inertia-heavy behavior
+
+Use a simpler horizontal draggable photo strip while retaining all photographs.
+
+--------------------------------------------------
+20. ACCESSIBILITY
+--------------------------------------------------
+
+The WebGL canvas cannot be the only representation of the images.
+
+Provide appropriate accessible equivalents or metadata.
+
+Each meaningful image should have an accessible label/alt representation.
+
+Do not make critical information available only inside WebGL.
+
+This is primarily a decorative/social gallery, so semantic fallback can remain lightweight.
+
+--------------------------------------------------
+21. PERFORMANCE
+--------------------------------------------------
+
+The gallery uses OGL/WebGL.
+
+Keep DPR capped:
+
+Math.min(devicePixelRatio, 2)
+
+as in the supplied implementation.
+
+Optimize the current gallery images before passing them into WebGL.
+
+Prefer:
+
+WebP
+or AVIF
+
+at appropriate dimensions.
+
+Do not pass huge original photography directly to every WebGL texture.
+
+Target smooth interaction on normal laptops.
+
+--------------------------------------------------
+22. LIFECYCLE / CLEANUP
+--------------------------------------------------
+
+Preserve proper component cleanup.
+
+When KEEP IT MESSY unmounts:
+
+cancel animation frame
+remove listeners
+destroy relevant gallery instance
+remove canvas if needed
+
+No duplicate listeners should appear after route changes.
+
+--------------------------------------------------
+23. DO NOT USE GLOBAL INPUT LISTENERS
+--------------------------------------------------
+
+Modify the supplied implementation where necessary.
+
+Avoid:
+
+window.addEventListener('wheel', ...)
+
+for gallery movement across the entire website.
+
+Prefer listeners scoped to:
+
+gallery container
+
+unless a global resize listener is specifically required.
+
+Resize listener may remain global with proper cleanup.
+
+--------------------------------------------------
+24. DO NOT MODIFY OTHER HOMEPAGE SECTIONS
+--------------------------------------------------
+
+Do not change:
+
+Hero
+HUNGRY
+Scroll Blast
+product cards
+SMASHED / SEARED / STACKED
+THE GRILL / THE GOOD STUFF
+offers
+locations
+Ask Monty
+Order Now
+footer
+
+This task is specifically:
+
+REBUILD THE CURRENT PHOTO GALLERY INSIDE KEEP IT MESSY USING THE CIRCULAR GALLERY INTERACTION.
+
+--------------------------------------------------
+25. FINAL VISUAL EXPERIENCE
+--------------------------------------------------
+
+The finished section should feel like this:
+
+KEEP IT
+MESSY.
+
+           [burger]
+     [fries]     [grill]
+ [sauce]             [burger]
+       curved photographic track
+
+          ← DRAG →
+
+As the customer drags:
+
+images move horizontally
+↓
+the track bends through space
+↓
+center photo becomes dominant
+↓
+side photographs rotate naturally around the curve
+↓
+fast interaction produces subtle organic distortion
+↓
+motion eases smoothly into the next photograph
+
+The user should feel as if they are physically browsing a curved wall of Monty’s food photography.
+
+--------------------------------------------------
+26. QUALITY BAR
+--------------------------------------------------
+
+Before completion verify:
+
+- Current KEEP IT MESSY photographs are preserved.
+- No generic placeholder photographs remain.
+- Monty’s heading/design is preserved.
+- Gallery movement is smooth.
+- Bending looks premium rather than exaggerated.
+- Food isn't excessively distorted.
+- Drag works.
+- Touch works.
+- Wheel interaction does not hijack the whole page.
+- Infinite looping is seamless.
+- Mobile remains usable.
+- Reduced-motion fallback works.
+- No duplicate event listeners exist.
+- No WebGL console errors exist.
+- The gallery integrates naturally into the existing homepage.
+
+The result should feel like a custom Monty’s interaction, not a pasted component.
+
+Implement and visually test this section at desktop, tablet and mobile breakpoints before modifying anything else.

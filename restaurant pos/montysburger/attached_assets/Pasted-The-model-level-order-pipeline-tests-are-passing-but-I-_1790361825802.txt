@@ -1,0 +1,157 @@
+The model-level order pipeline tests are passing, but I now need a FINAL BROWSER-LEVEL END-TO-END QA before we record the product video.
+
+Do not add new features unless something required by the flow is missing or broken.
+
+Use Playwright or the project's available browser/E2E tooling and test the ACTUAL rendered UI, not only stores/services/selectors.
+
+Test this exact scenario:
+
+1. Reset demo state.
+
+2. Open the customer website in Browser/Tab A.
+
+3. Navigate to an actual menu item from menu.json.
+
+4. Click Add to Order.
+
+5. Verify cart count visibly updates.
+
+6. Open cart.
+
+7. Change quantity.
+   Verify:
+   - item quantity changes
+   - subtotal changes
+   - total is correct
+
+8. Proceed to website checkout.
+
+9. Place a PICKUP order.
+
+10. Verify customer is taken to the actual order-tracking UI.
+
+11. Capture:
+   - generated order ID
+   - token number
+
+12. Verify visible customer status is PLACED / ORDER RECEIVED.
+
+13. Open /manager-demo?demo=1 in Tab B.
+
+14. WITHOUT refreshing manually, verify the exact same order becomes visible in the Manager NEW queue.
+
+15. Verify:
+   - same token
+   - same items
+   - same quantities
+   - same total
+   - source = Website
+
+16. Click ACCEPT ORDER in the rendered Manager UI.
+
+17. Verify the order visibly changes to ACCEPTED.
+
+18. Return to customer Tab A.
+   Verify status automatically changes to ACCEPTED without manual refresh.
+
+19. Open /kitchen-demo?demo=1 in Tab C.
+
+20. Verify the accepted order automatically appears.
+
+21. Click START PREPARATION from the actual Kitchen UI.
+
+22. Verify Kitchen shows PREPARING.
+
+23. Verify Manager Tab B automatically shows PREPARING.
+
+24. Verify Customer Tab A automatically shows BEING PREPARED.
+
+25. In Kitchen click MARK READY.
+
+26. Verify Kitchen displays READY.
+
+27. Verify Manager displays the order in its READY queue.
+
+28. Verify customer tracking changes to ORDER READY automatically.
+
+29. Verify the customer receives the intended visible in-app READY notification/toast.
+
+30. In Manager click COMPLETE ORDER.
+
+31. Verify:
+   - Manager removes it from active queue
+   - Kitchen no longer treats it as active
+   - customer status becomes COMPLETED
+
+32. Open /owner-demo?demo=1 in Tab D.
+
+33. Record Owner metric values before completing another controlled test order if needed.
+
+34. Verify the completed website order appears in the Owner completed-order data.
+
+35. Verify rendered Owner metrics actually update:
+   - Completed Orders
+   - Website Orders
+   - Revenue/demo revenue
+   - Units Sold
+   - Product Performance
+   - Average Order Value where applicable
+   - Prep/Fulfillment timing where applicable
+
+36. Verify Owner Activity contains the same order lifecycle.
+
+37. Verify no synthetic seeded order is incorrectly counted as the newly created website order.
+
+38. Refresh all four tabs.
+   Verify the order state persists correctly.
+
+39. Check browser console on:
+   - Customer
+   - Manager
+   - Kitchen
+   - Owner
+
+There must be no state synchronization errors, React errors, duplicate-event errors or uncaught exceptions.
+
+ALSO TEST:
+
+A. unavailable item cannot be added/ordered
+B. Kitchen cannot bypass Manager acceptance
+C. Kitchen cancellation request → Manager approve
+D. Kitchen cancellation request → Manager deny
+E. WhatsApp handoff is still separate from a website order
+F. Demo Reset restores the expected initial state
+
+IMPORTANT:
+Test cross-tab synchronization specifically. The future demo video depends on showing Customer, Manager, Kitchen and Owner as one connected workflow without manual refreshes.
+
+When complete, return:
+
+## Browser E2E Result
+PASS / FAIL
+
+## Main Pipeline
+List every step and PASS / FAIL.
+
+## Live Cross-Tab Sync
+PASS / FAIL
+
+## Customer READY Notification
+PASS / FAIL
+
+## Owner Visible Analytics Update
+PASS / FAIL
+
+## Persistence After Refresh
+PASS / FAIL
+
+## Console Errors
+0 or list them.
+
+## Automated Browser Tests
+Number passed / failed.
+
+## Issues Fixed
+Only actual fixes made.
+
+Do not declare the system video-ready until the entire rendered browser workflow passes.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Juniper Café mark">
+  <rect width="96" height="96" rx="24" fill="#315e4e"/>
+  <path d="M49 66c-10-9-13-20-7-32 9 6 14 14 13 24 5-8 12-13 22-14-3 14-13 24-28 25Z" fill="#d5a747"/>
+  <path d="M47 71c2-13 8-23 18-31" fill="none" stroke="#fbf8ef" stroke-linecap="round" stroke-width="3"/>
+  <path d="M22 75h52" fill="none" stroke="#fbf8ef" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+</svg>

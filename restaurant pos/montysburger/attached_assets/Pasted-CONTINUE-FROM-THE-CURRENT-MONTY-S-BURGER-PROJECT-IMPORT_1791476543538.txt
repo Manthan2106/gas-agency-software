@@ -1,0 +1,1156 @@
+CONTINUE FROM THE CURRENT MONTY’S BURGER PROJECT.
+
+IMPORTANT:
+The existing order pipeline is already working:
+
+Customer
+→ Cart
+→ Website Order
+→ Manager
+→ Kitchen
+→ Ready
+→ Manager Completes
+→ Owner Analytics
+→ Inventory / Finance
+
+DO NOT BREAK THIS PIPELINE.
+
+We are now adding:
+
+INVOICE / BILL PREVIEW + DOWNLOAD + PRINT
+
+Every order should have a bill/invoice generated from the same trusted order data.
+
+The objective is:
+
+ORDER
+→ VIEW BILL
+→ PREVIEW BILL
+→ DOWNLOAD PDF
+→ PRINT BILL
+
+Later, when a thermal receipt printer is connected to the computer, the same bill should be printable through the browser/system print dialog.
+
+Do not require special printer hardware for the current demo.
+
+--------------------------------------------------
+1. WHERE THE INVOICE SHOULD BE AVAILABLE
+--------------------------------------------------
+
+Add invoice actions to:
+
+MANAGER DESK
+
+OWNER DASHBOARD / COMPLETED ORDERS
+
+ORDER DETAILS
+
+Optionally CUSTOMER ORDER COMPLETE screen
+
+For each order provide:
+
+VIEW BILL
+
+PRINT
+
+DOWNLOAD PDF
+
+The most important places are:
+
+Manager Order Details
+Owner Completed Orders
+
+--------------------------------------------------
+2. WHEN CAN AN INVOICE BE CREATED?
+--------------------------------------------------
+
+A bill should be available once the order exists.
+
+However clearly indicate its status:
+
+PLACED / ACCEPTED / PREPARING:
+ORDER RECEIPT
+
+COMPLETED:
+FINAL BILL
+
+Do not change financial totals after completion unless an authorized adjustment/refund workflow exists.
+
+--------------------------------------------------
+3. INVOICE DATA SOURCE
+--------------------------------------------------
+
+Do NOT manually create invoice prices.
+
+Generate the invoice directly from the trusted order snapshot.
+
+Use:
+
+order ID
+token number
+created date/time
+completion time if completed
+order source
+order type
+items
+quantity
+unit price
+line total
+subtotal
+tax if configured
+discount if configured
+delivery charge if configured
+other configured charges
+final total
+
+The invoice total must match the order total.
+
+--------------------------------------------------
+4. INVOICE NUMBER
+--------------------------------------------------
+
+Generate a separate readable invoice number.
+
+Example:
+
+INV-2026-0057
+
+or
+
+MB-2026-0057
+
+Keep:
+
+ORDER ID
+and
+INVOICE NUMBER
+
+as separate values.
+
+Example:
+
+Invoice:
+MB-2026-0057
+
+Order:
+ORD-DEMO-0057-B542CF
+
+Token:
+M057
+
+Invoice numbers must not randomly change after refresh.
+
+Persist them.
+
+--------------------------------------------------
+5. INVOICE PREVIEW
+--------------------------------------------------
+
+Create a proper invoice preview modal/page.
+
+Preferred:
+
+/invoice/[orderId]
+
+or a modal from Order Details.
+
+The preview should visually resemble a restaurant bill.
+
+Example:
+
+--------------------------------
+          MONTY'S BURGER
+
+       [restaurant details]
+
+Invoice: MB-2026-0057
+Order: M057
+Date: 08 Oct 2026
+Time: 08:42 PM
+
+--------------------------------
+
+ITEM              QTY      AMOUNT
+
+Chicken Smash      2       ₹640
+Crinkle Fries      1       ₹___
+
+--------------------------------
+
+Subtotal                    ₹___
+Discount                    -₹___
+Tax                          ₹___
+Delivery                     ₹___
+
+TOTAL                        ₹___
+
+--------------------------------
+
+Order Type:
+Pickup
+
+Payment:
+Demo / Not Recorded
+
+--------------------------------
+
+THANK YOU FOR ORDERING
+FROM MONTY'S
+--------------------------------
+
+Do not invent restaurant GST information or tax percentages.
+
+Use only configured/verified business information.
+
+--------------------------------------------------
+6. RESTAURANT DETAILS
+--------------------------------------------------
+
+Create invoice settings inside Owner Settings.
+
+Fields:
+
+Restaurant Name
+
+Legal Business Name optional
+
+Address
+
+Phone
+
+Email optional
+
+GSTIN optional
+
+FSSAI number optional
+
+Invoice Prefix
+
+Invoice Footer
+
+Tax Enabled
+
+Configured Tax Rates
+
+Logo
+
+Do NOT hardcode unverified legal information.
+
+If GSTIN/FSSAI are not configured, simply omit them from the printed invoice.
+
+--------------------------------------------------
+7. TAX
+--------------------------------------------------
+
+The invoice system must support tax but must NOT assume a tax rate.
+
+Create configuration.
+
+Example concept:
+
+Tax enabled:
+YES / NO
+
+Tax components configurable:
+
+CGST
+SGST
+IGST
+Other
+
+For demo mode these can remain disabled unless configured.
+
+Never invent a GST percentage.
+
+--------------------------------------------------
+8. DISCOUNTS
+--------------------------------------------------
+
+If the existing order includes discount information:
+
+show it.
+
+Example:
+
+Subtotal          ₹700
+Discount          -₹60
+Tax               ₹__
+Total             ₹640
+
+Do not calculate fake discount values.
+
+--------------------------------------------------
+9. DELIVERY CHARGES
+--------------------------------------------------
+
+If later Porter / Shadowfax / another delivery service provides an order delivery charge:
+
+invoice should support:
+
+Delivery Charge
+
+Example:
+
+Food subtotal       ₹640
+Delivery             ₹85
+Final total         ₹725
+
+Do not include delivery unless that order actually has one.
+
+--------------------------------------------------
+10. PAYMENT STATUS
+--------------------------------------------------
+
+Prepare invoice structure for:
+
+CASH
+
+UPI
+
+CARD
+
+ONLINE
+
+COD
+
+OTHER
+
+UNPAID
+
+DEMO
+
+For the current prototype, if payment integration does not exist:
+
+show:
+
+Payment Status:
+Not Recorded
+
+or:
+
+Demo Order
+
+Do not falsely show PAID.
+
+--------------------------------------------------
+11. PREVIEW ACTIONS
+--------------------------------------------------
+
+At top of invoice preview provide:
+
+← BACK
+
+PRINT
+
+DOWNLOAD PDF
+
+Optional:
+
+CLOSE
+
+The invoice itself should remain clean without dashboard controls when printed/downloaded.
+
+--------------------------------------------------
+12. DOWNLOAD PDF
+--------------------------------------------------
+
+DOWNLOAD PDF should generate a proper PDF file.
+
+Filename:
+
+Montys-Invoice-MB-2026-0057.pdf
+
+The PDF should:
+
+preserve typography
+preserve amounts
+preserve invoice number
+fit cleanly on the page
+not include dashboard navigation
+not include browser controls
+
+Do NOT generate screenshots and call them PDFs if avoidable.
+
+Use a proper HTML-to-PDF/browser print-compatible approach.
+
+--------------------------------------------------
+13. NORMAL PRINTING
+--------------------------------------------------
+
+PRINT should invoke:
+
+window.print()
+
+or an equivalent browser printing workflow.
+
+The browser/system printer dialog should then allow the user to choose:
+
+PDF
+normal printer
+thermal receipt printer
+
+This is important because when the client later connects a bill printer to the computer, Windows/macOS should expose it as a printer.
+
+The website should not need to know the printer model for basic printing.
+
+--------------------------------------------------
+14. THERMAL BILL PRINTER SUPPORT
+--------------------------------------------------
+
+Prepare dedicated print CSS for common receipt printers.
+
+Support:
+
+80mm receipt
+
+and preferably:
+
+58mm receipt
+
+Create print modes:
+
+A4 Invoice
+
+80mm Receipt
+
+58mm Receipt
+
+Default restaurant mode:
+
+80mm
+
+Allow Owner Settings to choose:
+
+Default Print Format
+
+A4
+80mm
+58mm
+
+--------------------------------------------------
+15. 80MM RECEIPT LAYOUT
+--------------------------------------------------
+
+For thermal print use approximately:
+
+@page {
+  size: 80mm auto;
+  margin: 2mm;
+}
+
+Keep content width approximately:
+
+72–76mm
+
+depending on printer margins.
+
+Use:
+
+black text
+white background
+no unnecessary colors
+no background graphics
+high contrast
+
+Keep typography legible.
+
+--------------------------------------------------
+16. 58MM RECEIPT
+--------------------------------------------------
+
+Use a more compact layout.
+
+Avoid long descriptions.
+
+Potential structure:
+
+ITEM
+QTY × RATE
+AMOUNT
+
+Use wrapping rather than shrinking text to unreadable sizes.
+
+--------------------------------------------------
+17. A4 VERSION
+--------------------------------------------------
+
+A4 version can be more detailed.
+
+Include:
+
+logo
+business information
+invoice information
+item table
+subtotal
+tax
+discount
+total
+payment information
+footer
+
+This can be used for:
+
+emailing
+accounting
+professional PDF download
+
+--------------------------------------------------
+18. PRINT CSS
+--------------------------------------------------
+
+Add:
+
+@media print
+
+Hide:
+
+navigation
+sidebars
+buttons
+modals
+background dashboard
+floating Ask Monty
+Order Now
+role switcher
+
+Only print:
+
+invoice/receipt content
+
+Ensure there is no:
+
+URL footer if browser allows configuration
+large empty margins
+page clipping
+horizontal scroll
+
+--------------------------------------------------
+19. INVOICE ITEM TABLE
+--------------------------------------------------
+
+Each line should include:
+
+Item
+
+Quantity
+
+Rate
+
+Amount
+
+Example:
+
+Double Smash
+2 × ₹399
+₹798
+
+If modifiers/add-ons later exist:
+
+show them below the product.
+
+Example:
+
+Double Smash ×1
++ Extra Cheese
++ Extra Sauce
+
+--------------------------------------------------
+20. ROUNDING
+--------------------------------------------------
+
+Keep all bill calculations consistent with the order engine.
+
+Do not independently round every component and create a mismatch.
+
+Invoice Total MUST equal:
+
+Order Total
+
+Add automated verification for this.
+
+--------------------------------------------------
+21. INVOICE SNAPSHOT
+--------------------------------------------------
+
+This is important.
+
+Once an invoice is finalized, preserve a snapshot of:
+
+item name
+quantity
+price
+discount
+tax
+charges
+total
+
+If the menu price changes later:
+
+OLD INVOICE MUST NOT CHANGE.
+
+Example:
+
+Customer bought Double Smash at ₹399.
+
+Tomorrow Owner changes menu price to ₹429.
+
+Old invoice must remain:
+
+₹399
+
+Use order/invoice price snapshots.
+
+--------------------------------------------------
+22. COMPLETED ORDER ACTIONS
+--------------------------------------------------
+
+Manager completed order card can show:
+
+VIEW BILL
+
+PRINT BILL
+
+Owner Completed Order table can show:
+
+VIEW
+PRINT
+DOWNLOAD
+
+Do not overload active Kitchen cards with billing controls.
+
+Kitchen does not need invoices.
+
+--------------------------------------------------
+23. CUSTOMER
+--------------------------------------------------
+
+After completion, customer order tracking can optionally show:
+
+VIEW RECEIPT
+
+Download Receipt
+
+Do not expose internal cost/profit/inventory information.
+
+Customer invoice includes only customer-facing financial information.
+
+--------------------------------------------------
+24. OWNER INVOICE HISTORY
+--------------------------------------------------
+
+Create:
+
+Finance & Inventory
+→ Sales
+→ Invoice History
+
+or equivalent.
+
+Table:
+
+Invoice
+Order
+Date
+Source
+Order Type
+Amount
+Status
+Actions
+
+Actions:
+
+VIEW
+
+PRINT
+
+DOWNLOAD
+
+Search:
+
+Invoice Number
+Order ID
+Token
+
+Filters:
+
+Today
+7 Days
+30 Days
+Custom Range
+
+--------------------------------------------------
+25. REPRINT
+--------------------------------------------------
+
+Allow authorized Manager/Owner to:
+
+REPRINT
+
+Reprinting should use the same invoice number.
+
+Do NOT generate another invoice simply because it was printed again.
+
+Optionally track:
+
+print count
+last printed time
+
+Example:
+
+Printed 2 times
+
+But this is optional for demo.
+
+--------------------------------------------------
+26. CANCELLED ORDERS
+--------------------------------------------------
+
+Do not issue a normal final sales invoice for an order cancelled before completion.
+
+Instead show:
+
+CANCELLED ORDER
+
+If a bill/receipt exists, clearly watermark/status it:
+
+CANCELLED
+
+Do not count it as revenue.
+
+--------------------------------------------------
+27. FINANCE INTEGRATION
+--------------------------------------------------
+
+Invoice generation must NOT create another sale.
+
+The order is already the source of revenue.
+
+Invoice is simply a financial document representing that sale.
+
+Avoid:
+
+Order Revenue
++
+Invoice Revenue
+
+That would double-count revenue.
+
+--------------------------------------------------
+28. DATA MODEL
+--------------------------------------------------
+
+Recommended model:
+
+type Invoice = {
+  id: string;
+  invoiceNumber: string;
+  orderId: string;
+
+  createdAt: string;
+  finalizedAt?: string;
+
+  status:
+    | "DRAFT"
+    | "FINAL"
+    | "CANCELLED";
+
+  businessSnapshot: {
+    name: string;
+    address?: string;
+    phone?: string;
+    gstin?: string;
+    fssai?: string;
+  };
+
+  items: {
+    menuItemId?: string;
+    name: string;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+  }[];
+
+  subtotal: number;
+
+  discount?: number;
+
+  taxLines?: {
+    name: string;
+    rate?: number;
+    amount: number;
+  }[];
+
+  deliveryCharge?: number;
+
+  otherCharges?: number;
+
+  grandTotal: number;
+
+  paymentMethod?: string;
+  paymentStatus?: string;
+};
+
+--------------------------------------------------
+29. SECURITY / ROLE ACCESS
+--------------------------------------------------
+
+Owner:
+
+view
+download
+print
+invoice settings
+
+Manager:
+
+view
+print
+download
+
+Kitchen:
+
+no invoice financial controls
+
+Customer:
+
+only their own order receipt in production architecture
+
+For current demo mode preserve existing role assumptions.
+
+--------------------------------------------------
+30. PRINT PREVIEW
+--------------------------------------------------
+
+Before printing, allow:
+
+PREVIEW
+
+The user should see exactly what is going to print.
+
+Options in preview:
+
+A4
+
+80MM
+
+58MM
+
+Then:
+
+PRINT
+
+or:
+
+DOWNLOAD PDF
+
+This is important because the client may use different printers.
+
+--------------------------------------------------
+31. PRINT FORMAT SELECTOR
+--------------------------------------------------
+
+Example:
+
+PRINT FORMAT
+
+● 80mm Receipt
+○ 58mm Receipt
+○ A4 Invoice
+
+Remember last selected format locally for convenience.
+
+--------------------------------------------------
+32. BILL PRINTER FUTURE SUPPORT
+--------------------------------------------------
+
+Design this so later we can connect to an actual thermal printer.
+
+For basic USB/Wi-Fi printers:
+
+browser → system print dialog → configured printer
+
+should already work.
+
+Do NOT add hardware-specific code yet.
+
+Later, if the client wants:
+
+one-click silent printing
+
+automatic Kitchen printing
+
+ESC/POS direct commands
+
+Bluetooth thermal printing
+
+network printer direct printing
+
+then build a dedicated printing bridge/service.
+
+For now:
+
+PREVIEW
+→ PRINT
+→ operating system printer
+
+is enough.
+
+--------------------------------------------------
+33. OPTIONAL AUTO-PRINT LATER
+--------------------------------------------------
+
+Do NOT enable automatic printing yet.
+
+But structure code so later we can configure:
+
+When Manager Accepts
+→ print Kitchen ticket
+
+When Order Completes
+→ print Customer bill
+
+This should be a future feature.
+
+Do not implement silent auto-print without user approval.
+
+--------------------------------------------------
+34. KITCHEN TICKET FUTURE SEPARATION
+--------------------------------------------------
+
+Keep architecture ready for TWO different print documents:
+
+CUSTOMER BILL
+
+and:
+
+KITCHEN ORDER TICKET / KOT
+
+They are different documents.
+
+Customer bill includes prices.
+
+Kitchen ticket should eventually include:
+
+token
+items
+quantities
+notes
+order type
+
+but no prices unless required.
+
+Do not mix these concepts.
+
+For this task implement the customer invoice/bill first.
+
+--------------------------------------------------
+35. TESTING
+--------------------------------------------------
+
+Add automated tests:
+
+Invoice generated from order
+
+Invoice total equals order total
+
+Invoice quantity matches order
+
+Invoice item prices use order snapshot
+
+Changing menu price does not change old invoice
+
+Final invoice number persists
+
+Reprint does not create new invoice number
+
+Cancelled order is not counted as revenue
+
+Invoice generation does not double-count revenue
+
+Optional tax calculates correctly when configured
+
+Discount renders correctly
+
+Delivery charge renders correctly
+
+--------------------------------------------------
+36. BROWSER QA
+--------------------------------------------------
+
+Run this test:
+
+1. Reset demo.
+
+2. Customer:
+place an order.
+
+3. Manager:
+accept it.
+
+4. Kitchen:
+prepare and mark ready.
+
+5. Manager:
+complete it.
+
+6. Manager:
+open completed order.
+
+7. Click:
+VIEW BILL.
+
+8. Verify invoice preview opens.
+
+9. Verify:
+order ID
+token
+items
+quantities
+unit prices
+subtotal
+total
+
+all match original order.
+
+10. Switch preview to:
+80mm.
+
+11. Verify layout fits receipt width.
+
+12. Switch:
+A4.
+
+13. Verify professional invoice layout.
+
+14. Click:
+DOWNLOAD PDF.
+
+15. Verify PDF is generated.
+
+16. Click:
+PRINT.
+
+17. Verify browser print dialog can be invoked.
+
+18. Owner:
+open Invoice History.
+
+19. Verify same invoice appears.
+
+20. Refresh.
+
+21. Verify invoice number and data persist.
+
+22. Change current menu price.
+
+23. Re-open old invoice.
+
+24. Verify old invoice price remains unchanged.
+
+25. Check console.
+
+Must have:
+0 uncaught errors.
+
+--------------------------------------------------
+37. UI DESIGN
+--------------------------------------------------
+
+Use existing Monty’s dashboard design.
+
+Invoice itself should be cleaner and more functional.
+
+For A4:
+
+Monty’s logo
+cream/white paper
+dark text
+small burgundy accents
+
+For thermal:
+
+pure white
+black
+minimal
+high contrast
+
+Do not waste thermal paper with huge branding graphics.
+
+--------------------------------------------------
+38. FINAL EXPERIENCE
+--------------------------------------------------
+
+Manager workflow:
+
+READY ORDER
+↓
+COMPLETE ORDER
+↓
+VIEW BILL
+↓
+invoice preview
+↓
+PRINT / DOWNLOAD
+
+
+Owner workflow:
+
+COMPLETED ORDERS
+↓
+select order
+↓
+VIEW INVOICE
+↓
+A4 / 80mm / 58mm
+↓
+PRINT
+or
+DOWNLOAD PDF
+
+
+Future physical setup:
+
+Monty’s Computer
+↓
+USB / Wi-Fi Thermal Printer installed in Windows
+↓
+Manager presses PRINT
+↓
+Browser print dialog
+↓
+Select receipt printer
+↓
+Physical bill prints
+
+--------------------------------------------------
+FINAL REQUIREMENT
+--------------------------------------------------
+
+Do not build only a “Download invoice” button.
+
+Build a reusable BILL / INVOICE SYSTEM that supports:
+
+PREVIEW
+
+A4 FORMAT
+
+80MM THERMAL FORMAT
+
+58MM THERMAL FORMAT
+
+PDF DOWNLOAD
+
+BROWSER PRINT
+
+INVOICE HISTORY
+
+REPRINT
+
+PERSISTENT INVOICE NUMBER
+
+ORDER PRICE SNAPSHOT
+
+and is ready for a physical bill printer later.
+
+Preserve all existing order, finance, inventory and analytics functionality.

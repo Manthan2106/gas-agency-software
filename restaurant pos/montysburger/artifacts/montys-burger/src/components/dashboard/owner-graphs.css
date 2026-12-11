@@ -1,0 +1,28 @@
+.owner-graphs { display: grid; gap: 14px; min-width: 0; }
+.owner-graph-insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.owner-graph-insights article { min-width: 0; display: grid; gap: 8px; border: 1px solid var(--dash-line); border-radius: 9px; padding: 17px; background: #f8faf9; }
+.owner-graph-insights span { color: #686d67; font-size: 10px; }
+.owner-graph-insights strong { color: #254951; font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+.owner-graph-insights small { color: #83867e; font-size: 10px; line-height: 1.5; }
+.owner-graph-chart { height: 265px; }
+.owner-graph-status { height: 285px; }
+.owner-graph-caption { margin: 12px 0 0; color: #777b72; font-size: 10px; line-height: 1.6; }
+.owner-graph-data { min-width: 0; padding: 12px 15px; border: 1px solid var(--dash-line); border-radius: 7px; color: #6e746d; background: white; font-size: 11px; }
+.owner-graph-data summary { cursor: pointer; font-weight: 600; }
+.owner-graph-data .dash-table-wrap { margin-top: 12px; }
+.owner-graph-data caption { text-align: left; padding: 8px 10px; color: #777b72; font-size: 10px; }
+.owner-graph-data ul { margin-bottom: 0; padding-left: 16px; line-height: 1.8; }
+.owner-graph-empty { display: grid; align-content: center; min-height: 240px; padding: 24px 10px; text-align: center; color: #85877d; }
+.owner-graph-empty strong { color: #62695f; font-size: 13px; }
+.owner-graph-empty p { font-size: 11px; line-height: 1.6; }
+.owner-graph-empty a { color: #1f74ad; font-size: 11px; }
+@media (max-width: 1100px) { .owner-graphs .dash-two-col { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .owner-graph-insights { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .owner-graph-insights article { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; padding: 13px 15px; align-items: center; }
+  .owner-graph-insights strong { grid-column: 2; grid-row: 1 / 3; font-size: 23px; }
+  .owner-graph-insights small { grid-column: 1; }
+  .owner-graph-chart { height: 250px; }
+  .owner-graph-data { padding: 11px; }
+  .owner-graph-status .recharts-cartesian-axis-tick-value { font-size: 10px; }
+}

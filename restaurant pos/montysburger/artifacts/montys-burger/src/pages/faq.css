@@ -1,0 +1,22 @@
+.faq-content { padding-block: 72px 100px; }
+.faq-list { max-width: 930px; margin-inline: auto; }
+.faq-item { border-bottom: 1px solid #c8b99f; }
+.faq-item:first-child { border-top: 1px solid #c8b99f; }
+.faq-item summary { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 4px; cursor: pointer; list-style: none; font: 800 clamp(17px, 2vw, 22px)/1.35 'Playfair Display', Georgia, serif; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary svg { flex: none; color: var(--maroon); transition: transform .2s ease; }
+.faq-item[open] summary svg { transform: rotate(180deg); }
+.faq-item p { max-width: 790px; margin: 0; padding: 0 40px 25px 4px; color: #5e5049; font-size: 14px; line-height: 1.7; }
+.faq-contact { display: flex; justify-content: space-between; align-items: center; gap: 35px; margin: 74px auto 0; padding: 36px 40px; max-width: 1080px; background: #e8dcc6; }
+.faq-contact .eyebrow { color: var(--maroon); }
+.faq-contact h2 { margin: 12px 0; font: 900 clamp(30px, 4vw, 48px)/1 'Anton', Impact, sans-serif; }
+.faq-contact p { max-width: 540px; margin: 0; color: #5e5049; line-height: 1.6; }
+.faq-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.faq-actions .text-arrow { color: var(--maroon); white-space: nowrap; }
+@media (max-width: 700px) {
+  .faq-content { padding-block: 45px 65px; }
+  .faq-item summary { min-height: 68px; gap: 15px; }
+  .faq-item p { padding-right: 10px; }
+  .faq-contact { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 48px; padding: 28px 24px; }
+  .faq-actions { gap: 12px 20px; }
+}

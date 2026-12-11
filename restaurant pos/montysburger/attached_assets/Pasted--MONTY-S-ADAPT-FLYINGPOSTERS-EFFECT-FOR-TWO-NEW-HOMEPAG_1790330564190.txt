@@ -1,0 +1,647 @@
+# MONTY’S — ADAPT FLYINGPOSTERS EFFECT FOR TWO NEW HOMEPAGE SECTIONS
+
+Continue from the current Monty’s website.
+
+We have an existing reference component called **FlyingPosters**.
+It is a WebGL / OGL-powered vertical flowing gallery with smooth distortion, depth, and scroll-linked movement.
+
+Do **not** drop it into the page unchanged as a generic poster demo.
+
+Instead, extract the **interaction idea** and adapt it into two Monty’s-specific branded content sections:
+
+1. `SmashedSearedStackedSection`
+2. `GrillGoodStuffSection`
+
+These must feel like natural parts of the current Monty’s homepage and design system.
+
+Preserve the current Monty’s direction:
+
+* burgundy / deep red background
+* cream serif display typography
+* amber accent
+* premium food photography
+* editorial / cinematic burger-brand tone
+
+Do not make the site look like a tech demo.
+
+---
+
+# 1. OVERALL GOAL
+
+Use the “flowing picture / flying poster” feel for:
+
+* depth
+* motion
+* premium transitions
+* poster-like food presentation
+* subtle distortion / layered movement
+
+But adapt it so it becomes:
+
+> **an editorial food storytelling section, not an abstract gallery widget**
+
+The movement should feel like:
+
+* posters / product photography gliding in space
+* smooth scroll-linked drift
+* slight distortion from movement
+* subtle cinematic depth
+
+Not:
+
+* random infinite art-wall behavior
+* disconnected cards floating with no purpose
+
+---
+
+# 2. SECTION A — SMASHED / SEARED / STACKED
+
+Create a homepage section called:
+
+```text
+SmashedSearedStackedSection
+```
+
+This section should sit after the HUNGRY / reveal / blast flow and before later homepage content.
+
+The visual story should be:
+
+```text
+burger image appears
+↓
+large word
+SMASHED.
+↓
+next burger image appears
+↓
+large word
+SEARED.
+↓
+next burger image appears
+↓
+large word
+STACKED.
+```
+
+This section is not a product list yet.
+
+It is a **brand statement / editorial rhythm section**.
+
+---
+
+# 3. SECTION A — LAYOUT LOGIC
+
+Build the sequence as 3 editorial beats:
+
+### Beat 1
+
+* strong burger photo
+* accompanying typography:
+  `SMASHED.`
+
+### Beat 2
+
+* another burger / grill / close-up visual
+* accompanying typography:
+  `SEARED.`
+
+### Beat 3
+
+* another burger / stacked product visual
+* accompanying typography:
+  `STACKED.`
+
+Each beat should feel like a large poster entering the scene.
+
+Use the FlyingPosters-inspired motion system so images feel like they are moving through depth rather than simply fading in.
+
+---
+
+# 4. SECTION A — VISUAL COMPOSITION
+
+Each beat may use one of these patterns:
+
+### Pattern Option A
+
+```text
+image first
+then oversized text
+```
+
+### Pattern Option B
+
+```text
+image and text overlap in the same frame
+```
+
+### Pattern Option C
+
+```text
+poster enters from depth
+text locks into place beside/behind it
+```
+
+Preferred direction:
+
+**Use image + text together in the same composition**, but still preserve a clear sequence.
+
+Example desktop rhythm:
+
+* full-width or large-offset food image
+* giant serif word partly overlapping
+* short supporting line if needed
+* transition into next beat
+
+---
+
+# 5. SECTION A — MOTION SYSTEM
+
+Use the FlyingPosters idea to create:
+
+* slight Z-depth feeling
+* vertical drift
+* subtle distortion based on scroll
+* smooth lerped movement
+* image planes that feel alive
+
+Do not make the user manually scroll an infinite gallery.
+
+Instead:
+
+### On scroll
+
+* image plane enters from below or above with depth
+* slight warp / distortion during movement
+* image settles
+* typography reveals / locks into place
+* next poster begins to enter
+
+This must be **scroll-linked**, not autoplay-only.
+
+---
+
+# 6. SECTION A — TYPOGRAPHY
+
+The words must be:
+
+```text
+SMASHED.
+SEARED.
+STACKED.
+```
+
+Typography should be:
+
+* very large
+* serif / editorial
+* cream and/or amber
+* high contrast
+* possibly partially clipped by the viewport
+* integrated with the image
+
+Do not make them look like ordinary section headings.
+
+They should feel like campaign words.
+
+---
+
+# 7. SECTION A — SUPPORT COPY
+
+Optional small copy can appear under or near each word, for example:
+
+### SMASHED.
+
+“Crispy-edged patties, pressed hard and cooked with intent.”
+
+### SEARED.
+
+“Deep flavor, high heat, and that unmistakable griddle finish.”
+
+### STACKED.
+
+“Layered with cheese, sauce, and everything worth coming back for.”
+
+This copy must remain short.
+
+Do not add long paragraphs.
+
+---
+
+# 8. SECTION A — MEDIA
+
+Use the strongest existing burger/media assets already in the project.
+
+Prioritize:
+
+* Double Smash burger
+* Chicken Smash burger
+* Paneer Burger
+* grill close-up
+* cheese pull / sauce detail
+* hand-held burger if useful
+
+If needed, one beat may use a close-up texture/grill shot rather than a full burger.
+
+Suggested pairing:
+
+```text
+SMASHED. → Double Smash hero product
+SEARED.  → grill / patty / heat / close-up
+STACKED. → another full burger / layered product
+```
+
+---
+
+# 9. SECTION A — TECHNICAL APPROACH
+
+You may either:
+
+### Option 1
+
+Use the existing OGL / FlyingPosters foundation and adapt it into a limited 3-beat sequence.
+
+### Option 2
+
+Recreate the visual behavior with DOM + GSAP if that is more stable in the current app.
+
+Choose the method that best balances:
+
+* visual quality
+* performance
+* maintainability
+* integration with current React app
+
+Do not force WebGL if it complicates the project too much.
+
+---
+
+# 10. SECTION B — THE GRILL / THE GOOD STUFF
+
+Create a second homepage section called:
+
+```text
+GrillGoodStuffSection
+```
+
+This section should feel like a more product-driven continuation.
+
+Here we want:
+
+* **three burgers**
+* **three text blocks**
+* a stronger relationship to actual product storytelling
+
+The section title can be either:
+
+```text
+THE GRILL
+```
+
+or:
+
+```text
+THE GOOD STUFF
+```
+
+You may also use both, with one as headline and one as subheading.
+
+Example:
+
+```text
+THE GRILL
+The good stuff, done properly.
+```
+
+---
+
+# 11. SECTION B — CONTENT STRUCTURE
+
+This section should present **three burger/product moments**, each paired with a short text.
+
+For example:
+
+### Card / Poster 1
+
+**Chicken Smash Burger**
+Short descriptive text
+
+### Card / Poster 2
+
+**Double Smash Burger**
+Short descriptive text
+
+### Card / Poster 3
+
+**Paneer Burger**
+Short descriptive text
+
+Each burger must have:
+
+* image
+* name
+* short line / mini story
+* optionally one product trait
+
+---
+
+# 12. SECTION B — COPY DIRECTION
+
+Example copy tone:
+
+### Chicken Smash Burger
+
+“Crispy, juicy and unapologetically satisfying.”
+
+### Double Smash Burger
+
+“Two patties, more sear, more cheese, more reason to come back.”
+
+### Paneer Burger
+
+“Bold, balanced and built for vegetarian cravings.”
+
+Optional trait labels:
+
+* Crispy edges
+* House sauce
+* Melty cheese
+* Griddle-seared
+* Big flavor
+
+Keep text compact.
+
+---
+
+# 13. SECTION B — VISUAL DIRECTION
+
+This section should use the FlyingPosters / flowing-poster energy more literally.
+
+Possible direction:
+
+* three burger posters in a vertical or staggered 3D arrangement
+* as the user scrolls, one poster comes into focus at a time
+* the related text block becomes active
+* next poster flows upward/downward into focus
+* slight perspective / distortion makes the section feel alive
+
+This is closer to a **controlled premium product gallery**.
+
+Not a free infinite art-scroller.
+
+---
+
+# 14. SECTION B — LAYOUT OPTIONS
+
+You can choose one of these:
+
+### Option A — 3 Staggered Posters
+
+Three posters visible at once in staggered positions, with one being dominant at a time.
+
+### Option B — Focus Shift Layout
+
+One primary centered poster, with secondary ones partly visible above/below.
+
+### Option C — Split Layout
+
+Left side = large flowing poster area
+Right side = active text block that changes with scroll focus
+
+Preferred direction:
+
+**Option C on desktop**:
+
+* left = flowing burger poster stack
+* right = active title/copy
+* as focus changes, the text updates
+
+This would feel premium and easy to read.
+
+---
+
+# 15. SECTION B — MOTION
+
+As user scrolls:
+
+* poster 1 settles into focus
+* text 1 activates
+* poster 2 rises / flows in
+* text 2 activates
+* poster 3 rises / flows in
+* text 3 activates
+
+Use:
+
+* smooth easing
+* slight distortion
+* subtle parallax
+* scale emphasis for active poster
+* opacity / blur reduction for inactive posters
+
+Do not make the motion too violent.
+
+---
+
+# 16. ACTIVE / INACTIVE STATES
+
+For Section B:
+
+### Active poster
+
+* largest
+* sharpest
+* highest opacity
+* slightly more frontal
+* strongest shadow
+
+### Inactive posters
+
+* slightly smaller
+* dimmer
+* less dominant
+* slightly more angled or displaced
+
+### Active text
+
+* full opacity
+* highlighted heading
+* clear accent marker if useful
+
+### Inactive text
+
+* hidden or partially dimmed
+
+---
+
+# 17. SECTION B — PRODUCT ORDER
+
+Recommended order:
+
+1. Chicken Smash Burger
+2. Double Smash Burger
+3. Paneer Burger
+
+OR
+
+1. Double Smash Burger
+2. Chicken Smash Burger
+3. Paneer Burger
+
+Choose the order that best matches the strongest imagery.
+
+If one burger image is clearly strongest, place it in the middle focus moment.
+
+---
+
+# 18. TRANSITION BETWEEN SECTION A AND SECTION B
+
+This transition matters.
+
+We want:
+
+```text
+SMASHED.
+↓
+SEARED.
+↓
+STACKED.
+↓
+THE GRILL / THE GOOD STUFF
+↓
+three burgers + three text blocks
+```
+
+This should feel like:
+
+* brand message first
+* product proof second
+
+Use continuity in color, depth, and typography.
+
+Do not create a hard reset.
+
+---
+
+# 19. INTERACTION QUALITY
+
+These sections must feel:
+
+* smooth
+* premium
+* editorial
+* burger-focused
+* cinematic
+
+Do NOT make them feel:
+
+* like a developer demo
+* like a random component showcase
+* overly abstract
+* disconnected from the rest of the homepage
+
+---
+
+# 20. PERFORMANCE
+
+If adapting the original FlyingPosters WebGL implementation causes performance or integration issues, simplify.
+
+Priority order:
+
+1. preserve the visual feeling
+2. preserve scroll-linked poster movement
+3. preserve product storytelling
+4. reduce complexity if needed
+
+The section does **not** need infinite looping.
+
+A finite, tightly directed sequence is better.
+
+---
+
+# 21. RESPONSIVE BEHAVIOR
+
+### Desktop
+
+Full premium version.
+
+### Tablet
+
+Reduce visible simultaneous posters and reduce distortion.
+
+### Mobile
+
+Do not force a complex WebGL gallery.
+
+Use a simplified stacked version:
+
+* one image at a time
+* reduced parallax
+* text below or beside
+* simpler transitions
+
+Maintain the storytelling.
+
+---
+
+# 22. REDUCED MOTION
+
+For users preferring reduced motion:
+
+* no large flowing distortion
+* no heavy parallax
+* no complex poster drift
+
+Show:
+
+* images
+* headings
+* text
+* simple fades / small vertical reveals
+
+---
+
+# 23. COMPONENT STRUCTURE
+
+Suggested component structure:
+
+```text
+SmashedSearedStackedSection
+├── EditorialBeat
+│   ├── MediaPlane
+│   ├── Headline
+│   └── SupportCopy
+├── EditorialBeat
+├── EditorialBeat
+
+GrillGoodStuffSection
+├── SectionHeading
+├── FlowingProductGallery
+│   ├── ProductPoster
+│   ├── ProductPoster
+│   └── ProductPoster
+└── ProductCopyPanel
+```
+
+---
+
+# 24. FINAL EXPERIENCE
+
+The user should experience:
+
+```text
+brand message through campaign words
+↓
+immersive burger imagery
+↓
+three highlighted product stories
+↓
+clear appetite and product understanding
+```
+
+The final result should feel like:
+
+> Monty’s product campaign integrated directly into the homepage
+
+—not like a stock gallery plugin.
+
+Build these two sections using the FlyingPosters concept as inspiration and motion language, while fully adapting the layout, copy, rhythm and visuals to Monty’s.

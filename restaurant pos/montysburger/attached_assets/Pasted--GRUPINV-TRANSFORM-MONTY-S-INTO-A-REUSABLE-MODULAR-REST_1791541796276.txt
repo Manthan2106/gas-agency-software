@@ -1,0 +1,1815 @@
+# GRUPINV — TRANSFORM MONTY'S INTO A REUSABLE MODULAR RESTAURANT PLATFORM
+
+## Your role
+
+Act as a Principal Software Architect, Senior Full-Stack Engineer, Product Architect, Refactoring Specialist, and QA Engineer.
+
+You are working on the existing Monty's Burger project.
+
+**This task is an architectural refactoring and modularization project, NOT a website redesign.**
+
+The existing Monty's website has working customer experiences, order processing, dashboards, inventory, finance, invoicing, analytics, and demo workflows.
+
+Your responsibility is to convert this application into a **reusable, configurable, modular restaurant platform** that GRUPINV can use for future restaurant, café, burger, cloud-kitchen, and similar food-business clients.
+
+The intended business model is:
+
+**One proven restaurant operations engine + individually designed client frontends + configurable business data + optional feature modules.**
+
+The final result must be exportable as a ZIP package that can be handed to a separate AI coding agent and customized for another restaurant without rewriting the underlying business engine.
+
+---
+
+# 1. MOST IMPORTANT OBJECTIVE
+
+Currently, Monty's has restaurant-specific frontend code and reusable business functionality spread throughout one project.
+
+We want to separate these into independent layers.
+
+### A. Restaurant-specific frontend
+
+Each restaurant can have a completely different:
+
+- homepage
+- navigation
+- design system
+- photography
+- animations
+- typography
+- layout
+- promotional sections
+- gallery
+- brand storytelling
+- public-facing content presentation
+
+For example:
+
+Monty's can retain its EMBERJACK-inspired animations, HUNGRY reveal, food blast, and circular gallery.
+
+Another café might use a minimal cream-colored website with cinematic coffee videos.
+
+A third restaurant might use a different navigation and menu presentation.
+
+**None of those visual differences should require rewriting order processing, inventory, manager operations, kitchen operations, invoice generation, or owner analytics.**
+
+### B. Reusable restaurant operations engine
+
+The same underlying system should support:
+
+- orders
+- cart and checkout
+- manager operations
+- kitchen operations
+- order status transitions
+- customer notifications
+- menu management
+- inventory
+- recipes/BOM
+- purchases
+- expenses
+- finance
+- profitability
+- analytics
+- invoices
+- print and PDF
+- AI integration
+- WhatsApp integration
+- coupons
+- authentication
+- authorization
+- audit logging
+
+These systems should be reusable across clients.
+
+### C. Modular feature selection
+
+Features must be individually configurable.
+
+If GRUPINV builds a website for a restaurant that only wants a public menu, there should be no need to deploy its kitchen or inventory UI.
+
+If another wants ordering + manager + kitchen but no AI, the core order pipeline must continue working.
+
+If another wants ordering without inventory, the ordering engine must not expect ingredient deduction to exist.
+
+---
+
+# 2. DO NOT BREAK THE CURRENT MONTY'S WEBSITE
+
+This is a strict requirement.
+
+Monty's is our existing working reference implementation.
+
+Preserve:
+
+- current public design
+- hero
+- HUNGRY portal
+- scroll effects
+- food blast
+- galleries
+- menu
+- product details
+- cart
+- website checkout
+- customer order tracking
+- Ask Monty
+- WhatsApp handoff
+- coupons
+- manager desk
+- kitchen desk
+- owner dashboard
+- inventory
+- financial analytics
+- recipe management
+- purchase ledger
+- invoice preview
+- PDF downloads
+- browser printing
+- SEO
+- current demo-video workflow
+
+Refactoring must not alter customer-visible behavior unless required to fix an identified bug.
+
+Do not attempt a full rewrite.
+
+Use incremental, testable migrations.
+
+---
+
+# 3. AUDIT THE EXISTING CODEBASE FIRST
+
+Inspect the actual repository.
+
+The current structure includes:
+
+```text
+src/
+  App.tsx
+  main.tsx
+  data.ts
+  catalog.tsx
+  catalog-types.ts
+  cart.tsx
+  analytics.tsx
+  analytics-attribution.ts
+  finance.ts
+  operations.tsx
+  operations-ui.tsx
+  invoices.ts
+  invoice-pdf.ts
+  ai.ts
+  whatsapp.ts
+  seo.ts
+
+src/components/
+  dashboard/
+  invoices/
+  home-messy/
+  home-scroll-effects/
+  Chat.tsx
+  CouponVerification.tsx
+  InventoryOperations.tsx
+  OrderReview.tsx
+  ProductMedia.tsx
+  ShowcaseGallery.tsx
+
+src/pages/
+  Dashboard.tsx
+  Manager.tsx
+  Kitchen.tsx
+  OrderFlow.tsx
+  Home.tsx
+  Menu.tsx
+  OwnerLive.tsx
+  CouponClaim.tsx
+  FAQ.tsx
+
+server/
+  index.mjs
+  app.mjs
+  auth.mjs
+  content.mjs
+  validation.mjs
+  schema.sql
+  middlewares/
+
+public/assets/
+  brand/
+  demo/
+  gallery/
+  hero/
+  location/
+  menu/
+  offers/
+  process/
+
+scripts/
+reports/
+handoff/
+video-showcase/
+
+menu.json
+content-dataset.json
+asset-manifest.json
+seo-pages.json
+```
+
+This is a starting inventory, not proof of each file's internal responsibility.
+
+Inspect imports, exports, state management, schemas, API routes, storage, dependencies, tests, and deployment behavior.
+
+Identify:
+
+1. Which components are truly restaurant-specific?
+2. Which components contain reusable business logic?
+3. Which components unnecessarily mix UI and domain logic?
+4. Which modules depend directly on Monty's data?
+5. Which modules depend on each other?
+6. Which features currently assume other optional features exist?
+7. Which data lives in browser storage?
+8. Which data lives on the server/database?
+9. Which components are reusable without modification?
+10. Which APIs or services must be abstracted?
+
+Before coding, generate:
+
+`ARCHITECTURE_AUDIT.md`
+
+Include a dependency map and proposed migration plan.
+
+---
+
+# 4. PROTECT THE EXISTING PROJECT
+
+Before refactoring:
+
+- establish a working baseline
+- record the current commit
+- back up any important data
+- run the existing test suite
+- run the production build
+- run current browser tests where available
+- create a reversible refactoring branch or equivalent snapshot
+
+Never overwrite existing customer/demo data without a migration or backup.
+
+Keep existing routes working throughout the migration.
+
+Prefer temporary compatibility re-exports over breaking all imports simultaneously.
+
+Do not remove old files until their replacements are verified.
+
+---
+
+# 5. TARGET ARCHITECTURE
+
+Use clear boundaries based on ownership and functionality.
+
+Suggested structure:
+
+```text
+restaurant-platform/
+│
+├── apps/
+│   ├── storefront/
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   ├── themes/
+│   │   │   ├── pages/
+│   │   │   └── components/
+│   │   └── package.json
+│   │
+│   ├── backoffice/
+│   │   ├── src/
+│   │   │   ├── owner/
+│   │   │   ├── manager/
+│   │   │   ├── kitchen/
+│   │   │   ├── shared/
+│   │   │   └── components/
+│   │   └── package.json
+│   │
+│   └── api/
+│       ├── src/
+│       └── package.json
+│
+├── packages/
+│   ├── core/
+│   │   ├── domain/
+│   │   ├── events/
+│   │   ├── permissions/
+│   │   ├── configuration/
+│   │   └── contracts/
+│   │
+│   ├── modules/
+│   │   ├── catalog/
+│   │   ├── cart/
+│   │   ├── ordering/
+│   │   ├── manager/
+│   │   ├── kitchen/
+│   │   ├── inventory/
+│   │   ├── recipes/
+│   │   ├── finance/
+│   │   ├── analytics/
+│   │   ├── invoices/
+│   │   ├── coupons/
+│   │   ├── ai/
+│   │   ├── whatsapp/
+│   │   └── notifications/
+│   │
+│   ├── integrations/
+│   │   ├── payments/
+│   │   ├── delivery/
+│   │   ├── messaging/
+│   │   ├── ai-providers/
+│   │   └── printing/
+│   │
+│   └── ui/
+│       ├── primitives/
+│       ├── dashboard/
+│       ├── forms/
+│       └── states/
+│
+├── clients/
+│   ├── montys/
+│   │   ├── restaurant.config.ts
+│   │   ├── features.config.ts
+│   │   ├── branding/
+│   │   ├── content/
+│   │   ├── menu/
+│   │   ├── media/
+│   │   ├── theme/
+│   │   └── custom/
+│   │
+│   └── _restaurant-template/
+│       ├── restaurant.config.ts
+│       ├── features.config.ts
+│       ├── branding/
+│       ├── content/
+│       ├── menu/
+│       ├── media/
+│       └── theme/
+│
+├── scripts/
+│   ├── create-restaurant/
+│   ├── validate-config/
+│   ├── export-template/
+│   ├── package-handoff/
+│   └── migrations/
+│
+├── tests/
+│   ├── contracts/
+│   ├── integrations/
+│   ├── feature-flags/
+│   ├── browser-e2e/
+│   └── regression/
+│
+├── docs/
+│
+├── handoff/
+│
+├── package.json
+└── README.md
+```
+
+This is a **proposed architecture**, not a requirement to immediately create dozens of empty packages.
+
+If a simpler modular-monolith structure is more appropriate for Replit, use it.
+
+Avoid unnecessary microservices, independent servers, or deployment complexity.
+
+The important requirements are:
+
+- clear module boundaries
+- reusable domain logic
+- independent client frontend customization
+- independent business configuration
+- testable optional features
+- shared contracts
+- clean packaging
+
+Use a workspace/monorepo only if it remains reliable in the existing Replit environment.
+
+---
+
+# 6. SINGLE-RESTAURANT DEPLOYMENT FIRST
+
+Do not turn this into a complicated SaaS multi-tenant platform immediately.
+
+GRUPINV's immediate requirement is:
+
+**One reusable codebase that can be deployed separately for different restaurant clients.**
+
+For example:
+
+```text
+Deployment 1:
+Monty's Burger
+
+Deployment 2:
+Another Café
+
+Deployment 3:
+Another Restaurant
+```
+
+Each deployment should have:
+
+- its own configuration
+- its own menu
+- its own branding
+- its own media
+- its own database/storage
+- its own credentials
+- its own enabled features
+
+The reusable platform code should remain mostly identical.
+
+Design interfaces with a future multi-tenant SaaS in mind, but do not introduce complex tenant-routing infrastructure before it is needed.
+
+---
+
+# 7. RESTAURANT CONFIGURATION
+
+Create a strongly typed and validated restaurant configuration system.
+
+Example:
+
+```ts
+export interface RestaurantConfig {
+  id: string;
+  name: string;
+  legalName?: string;
+
+  branding: {
+    logo: string;
+    primaryColor: string;
+    secondaryColor: string;
+    accentColor: string;
+    displayFont: string;
+    bodyFont: string;
+  };
+
+  currency: string;
+  timezone: string;
+  locale: string;
+
+  contact: {
+    phone?: string;
+    whatsapp?: string;
+    email?: string;
+  };
+
+  locations: RestaurantLocation[];
+
+  storefront: {
+    themeId: string;
+    enabledPages: string[];
+    homeSections: string[];
+  };
+}
+```
+
+Extend this based on actual requirements.
+
+Do not assume all restaurants:
+
+- use INR
+- have one location
+- use WhatsApp
+- sell burgers
+- have a kitchen dashboard
+- use the same menu categories
+- offer delivery
+- charge the same taxes
+
+Validate configurations at startup/build time.
+
+---
+
+# 8. SEPARATE RESTAURANT CONTENT
+
+Move Monty's-specific content out of shared modules.
+
+This includes:
+
+- menu product names
+- burger descriptions
+- photography
+- brand-specific headlines
+- slogans
+- location addresses
+- prices
+- offers
+- gallery images
+- brand-specific AI knowledge
+- social links
+- contact information
+
+The shared restaurant engine must not contain hardcoded:
+
+```text
+Monty's
+Double Smash
+Chicken Smash
+Paneer Burger
+KEEP IT MESSY
+HUNGRY
+```
+
+unless inside the Monty's client package or tests/fixtures.
+
+Example:
+
+```text
+clients/montys/menu/menu.json
+
+clients/montys/content/home.json
+
+clients/montys/media/asset-manifest.json
+
+clients/montys/branding/brand.json
+```
+
+Preserve Monty's original asset mappings.
+
+---
+
+# 9. PUBLIC FRONTEND MUST BE REPLACEABLE
+
+Create a storefront boundary so that a new restaurant can have its own frontend design.
+
+A storefront should consume the reusable engine through stable interfaces.
+
+Example:
+
+```text
+useRestaurantConfig()
+
+useMenu()
+
+useCart()
+
+useCheckout()
+
+useOrderTracking()
+
+useOffers()
+
+useLocations()
+
+useRestaurantAI()
+```
+
+These hooks are illustrative. Reuse existing implementations when appropriate.
+
+Do not expose internal repository or database details directly to presentation components.
+
+The storefront should request business actions through the platform API/services.
+
+---
+
+# 10. PUBLIC THEME SYSTEM
+
+Create a theme or frontend implementation contract.
+
+For example:
+
+```text
+MontysStorefront
+CafeStorefront
+MinimalRestaurantStorefront
+```
+
+All can share:
+
+- menu APIs
+- cart state
+- checkout service
+- ordering
+- customer notifications
+- optional AI
+- coupon rules
+
+They may have entirely different:
+
+- hero
+- layouts
+- page composition
+- motion
+- product cards
+- navigation
+- footer
+- typography
+- gallery
+
+Do not force every restaurant to use Monty's visual layout.
+
+Do not make the core depend on GSAP, OGL, or Monty's WebGL effects.
+
+Those belong to frontend themes.
+
+---
+
+# 11. SHARED BACKOFFICE
+
+Owner, Manager and Kitchen interfaces should remain reusable.
+
+Create a shared backoffice application or equivalent module boundary.
+
+Core design can remain broadly identical across restaurant clients:
+
+- navigation shell
+- orders board
+- manager workspace
+- kitchen display
+- finance dashboard
+- inventory tables
+- invoice history
+- analytics layout
+- settings
+
+Allow minor customization:
+
+- logo
+- color accents
+- business name
+- currency
+- locale
+- enabled sections
+- optional module navigation
+
+Do not redesign owner/manager/kitchen dashboards whenever a new restaurant is onboarded.
+
+---
+
+# 12. MODULAR FEATURE SYSTEM
+
+Create one central feature configuration.
+
+Example:
+
+```ts
+export const features = {
+  catalog: true,
+
+  cart: true,
+  websiteOrdering: true,
+
+  managerDesk: true,
+  kitchenDisplay: true,
+
+  inventory: true,
+  recipes: true,
+
+  finance: true,
+  invoices: true,
+
+  analytics: true,
+  aiAssistant: true,
+  whatsapp: true,
+
+  coupons: true,
+  notifications: true,
+
+  payments: false,
+  delivery: false
+};
+```
+
+This is only an illustrative configuration.
+
+Build a validated module/capability system appropriate for the real codebase.
+
+Do not scatter unrelated feature checks across hundreds of files.
+
+---
+
+# 13. CRITICAL FEATURE-INDEPENDENCE RULE
+
+A disabled feature must not cause:
+
+- application crash
+- undefined component errors
+- runtime import failures
+- blank dashboard
+- order-state corruption
+- invalid database access
+- missing route exceptions
+- duplicate operations
+- silent data loss
+
+Disabled modules must not initialize unnecessary external integrations or mount inactive UI.
+
+Use proper optional module interfaces, adapters, and guarded integrations.
+
+---
+
+# 14. FEATURE DEPENDENCIES MUST BE EXPLICIT
+
+Do not pretend every module has zero dependencies.
+
+Some combinations require rules.
+
+Examples:
+
+### AI disabled
+
+Menu, cart, ordering and dashboards must continue working.
+
+### WhatsApp disabled
+
+Website ordering must work without WhatsApp.
+
+### Inventory disabled
+
+Orders must still complete.
+
+No inventory deduction should be attempted.
+
+### Finance disabled
+
+Orders and inventory can continue without profitability screens.
+
+Do not remove trusted order totals.
+
+### Invoice disabled
+
+Orders must still complete.
+
+Bill preview/print actions should disappear safely.
+
+### Kitchen disabled
+
+Allow a configured manager-led fulfillment workflow rather than leaving orders stuck at ACCEPTED.
+
+### Manager disabled
+
+Support an explicitly configured alternative such as authorized owner acceptance or automatic acceptance when appropriate.
+
+Do not silently bypass controls in existing Monty's configuration.
+
+### Website ordering disabled
+
+Public menu browsing must remain available.
+
+Ordering CTAs must be hidden, replaced with a configured external handoff, or disabled with appropriate UI.
+
+### Analytics disabled
+
+Business operations continue without throwing analytics errors.
+
+### Recipes disabled
+
+Inventory may support manual stock movements, but automatic recipe consumption must not activate.
+
+Create a formal capability/dependency matrix and validate configurations.
+
+Invalid combinations must fail configuration validation with a useful message rather than fail unpredictably at runtime.
+
+---
+
+# 15. DESIGN A MODULE CONTRACT
+
+Develop a lightweight internal module convention.
+
+Conceptually:
+
+```ts
+interface PlatformModule {
+  id: string;
+
+  requiredCapabilities?: string[];
+  optionalCapabilities?: string[];
+
+  routes?: RouteDefinition[];
+  navigation?: NavigationItem[];
+
+  register?: () => void;
+}
+```
+
+The exact interface may differ.
+
+Avoid unnecessary plugin frameworks.
+
+The key is that modules explicitly declare their requirements and contributions.
+
+---
+
+# 16. OPTIONAL FEATURE CONNECTIONS
+
+Modules should communicate through stable domain services or events.
+
+Example:
+
+```text
+Order Completed
+      |
+      ├── Owner order metrics
+      |
+      ├── Inventory consumption
+      |
+      ├── Finance/COGS posting
+      |
+      ├── Invoice availability
+      |
+      ├── Notifications
+      |
+      └── Analytics
+```
+
+If Inventory is disabled:
+
+```text
+Order Completed
+      |
+      ├── Owner order metrics
+      ├── Finance where supported
+      ├── Invoice
+      └── Analytics
+```
+
+The order must still complete.
+
+Important:
+
+Do not make unrelated modules depend directly on Inventory's internal database structures.
+
+Use stable contracts and events.
+
+---
+
+# 17. EVENT-DRIVEN BUSINESS LOGIC
+
+Introduce or formalize useful events:
+
+```text
+order.created
+order.accepted
+order.preparing
+order.ready
+order.completed
+order.cancelled
+
+inventory.purchase_recorded
+inventory.consumption_recorded
+inventory.wastage_recorded
+
+invoice.finalized
+
+menu.availability_changed
+```
+
+Avoid using a generic event emitter as a substitute for required transaction consistency.
+
+Core order changes and critical financial/inventory postings need durable, idempotent behavior.
+
+If handlers are replayed, an order must not deduct inventory or post finance twice.
+
+Use explicit idempotency keys, domain invariants and transactional boundaries where supported.
+
+---
+
+# 18. KEEP ONE TRUSTED ORDER ENGINE
+
+Do not build separate order processors for different clients.
+
+All client websites should use the same core order service.
+
+Example:
+
+```text
+Any Restaurant Frontend
+          ↓
+Shared Cart/Checkout Contracts
+          ↓
+Order Service
+          ↓
+Manager / Kitchen Workflow
+          ↓
+Completion
+          ↓
+Optional Modules
+```
+
+Menu content varies by client.
+
+Order validation, pricing snapshots, status handling and duplicate protection remain reusable.
+
+---
+
+# 19. CONFIGURABLE ORDER LIFECYCLE
+
+Different restaurants may operate differently.
+
+Examples:
+
+Full restaurant:
+
+```text
+PLACED
+→ ACCEPTED
+→ PREPARING
+→ READY
+→ COMPLETED
+```
+
+Small café without kitchen software:
+
+```text
+PLACED
+→ ACCEPTED
+→ COMPLETED
+```
+
+Owner-managed outlet:
+
+```text
+PLACED
+→ OWNER ACCEPTS
+→ READY
+→ COMPLETED
+```
+
+Do not hardcode one restaurant's UI workflow into every client.
+
+Preserve the current Monty's workflow as its default configuration.
+
+Keep cancellation/approval permissions explicit.
+
+Test each supported workflow.
+
+---
+
+# 20. GENERALIZE THE MENU MODEL
+
+The current `menu.json` is burger-oriented.
+
+The new engine must also support:
+
+- cafés
+- bakeries
+- pizza restaurants
+- fast food
+- cloud kitchens
+- multi-category restaurants
+- beverages
+- combos
+- optional modifiers/add-ons
+- product availability
+- different units and prices
+
+Do not assume every product has a burger-specific description or ingredient structure.
+
+Do not invent complicated product configuration if the existing system cannot yet support it; define supported capabilities and extension points clearly.
+
+A menu schema must be generic and versioned.
+
+---
+
+# 21. INVENTORY AND RECIPES
+
+Keep Inventory optional.
+
+If enabled:
+
+```text
+Menu Item
+→ Recipe/BOM
+→ Ingredient Consumption
+→ Stock Movements
+→ COGS
+```
+
+If disabled:
+
+```text
+Menu Item
+→ Completed Order
+```
+
+must continue without error.
+
+Inventory must not be required just because ordering exists.
+
+Maintain separate stock, recipe, purchase, movement and costing interfaces.
+
+---
+
+# 22. FINANCE MUST BE MODULAR
+
+The Finance module should consume order and cost data through stable contracts.
+
+It must not be tightly coupled to Monty's menu or homepage.
+
+Preserve:
+
+- investment tracking
+- purchase spending
+- inventory valuation where enabled
+- revenue
+- COGS where available
+- expenses
+- product profitability
+- estimated operating profit
+- ROI
+- revenue source analysis
+
+When COGS cannot be calculated because recipe/inventory costing is disabled, show the metric as unavailable rather than assuming zero cost.
+
+Do not report misleading profit figures.
+
+---
+
+# 23. INVOICE MODULE
+
+Extract invoicing into a reusable module.
+
+Preserve:
+
+- invoice preview
+- PDF
+- A4
+- 80mm
+- 58mm
+- print
+- invoice history
+- price snapshots
+- invoice numbering
+- tax configuration
+- reprinting
+
+Restaurant-specific details must come from configuration.
+
+Do not hardcode Monty's address, logo, GST information, phone, or invoice prefix into reusable invoice code.
+
+Invoice numbering and tax behavior must be configurable and appropriate to the deployment.
+
+---
+
+# 24. AI MODULE
+
+Make AI a replaceable service.
+
+Example:
+
+```text
+Restaurant Website
+       ↓
+AI Assistant Interface
+       ↓
+Restaurant Knowledge Provider
+       ↓
+AI Provider Adapter
+```
+
+Brand/menu knowledge belongs to the client package.
+
+The reusable AI module should handle:
+
+- intent processing
+- structured menu lookup
+- retrieval
+- response validation
+- recommendation IDs
+- safe fallback
+- logging and insights when enabled
+
+If AI is disabled, no AI controls should appear.
+
+No core business operation should require an AI response to succeed.
+
+---
+
+# 25. INTEGRATIONS MUST BE OPTIONAL
+
+Create or preserve adapters for:
+
+```text
+WhatsApp
+Payments
+Delivery
+AI providers
+Printing
+POS
+External analytics
+```
+
+If no integration is configured:
+
+- do not fake a connection
+- do not crash
+- do not expose unusable buttons
+- provide a supported alternative when appropriate
+
+Never bundle live provider credentials in reusable packages.
+
+Use environment configuration and documented integration setup.
+
+---
+
+# 26. STORAGE AND BACKEND
+
+The repository contains:
+
+```text
+server/
+  app.mjs
+  auth.mjs
+  content.mjs
+  schema.sql
+```
+
+Audit whether these power actual persistent business operations or only selected services.
+
+Also inspect browser-local state.
+
+Keep storage behind repository/service interfaces.
+
+For example:
+
+```text
+OrderRepository
+InventoryRepository
+InvoiceRepository
+RestaurantConfigRepository
+AnalyticsRepository
+```
+
+Do not rewrite every persistence layer without reason.
+
+But ensure domain services are not forced to import `localStorage` directly.
+
+Browser-local demo behavior and production persistence should be explicitly separated.
+
+Do not represent same-browser tab synchronization as true synchronization across independent devices.
+
+If real production operations require server persistence/realtime messaging, document and implement the proper production path before claiming those capabilities are live.
+
+---
+
+# 27. AUTHENTICATION AND ROLE PERMISSIONS
+
+Backoffice role logic must be reusable.
+
+Roles:
+
+```text
+OWNER
+MANAGER
+KITCHEN
+```
+
+Preserve existing permissions.
+
+Allow optional feature permissions.
+
+Example:
+
+Owner:
+- full enabled business modules
+
+Manager:
+- configured operational modules
+
+Kitchen:
+- preparation and stock readiness
+
+Do not rely only on hidden frontend navigation to enforce access.
+
+Where production APIs exist, authorize requests server-side.
+
+Demo mode should remain clearly separate from authenticated production operation.
+
+---
+
+# 28. RESTAURANT-SPECIFIC CUSTOMIZATIONS
+
+Sometimes a client wants a completely custom feature.
+
+Do not modify core platform files unnecessarily.
+
+Create extension points for:
+
+- custom homepage sections
+- business-specific promotions
+- custom menu interactions
+- brand-specific AI personality
+- unique customer journeys
+- optional custom dashboard widgets
+- specialized integrations
+
+Prefer adapters, extension points and client modules over long-lived forks of the core.
+
+Document when a requested customization truly requires extending a shared contract.
+
+---
+
+# 29. REMOVE CIRCULAR DEPENDENCIES
+
+Audit imports and dependencies.
+
+Rules:
+
+- Core cannot import Monty's.
+- Shared business modules cannot import Monty's frontend pages.
+- Owner analytics cannot depend on a homepage component.
+- Inventory cannot import Manager page UI.
+- Cart cannot import a specific product card.
+- Invoice logic cannot import a restaurant-specific logo.
+- Backend must not depend on browser-only DOM APIs.
+- Client-specific code may depend on shared contracts, never the reverse.
+
+Introduce lint/build checks where appropriate.
+
+---
+
+# 30. MODULE-SAFE NAVIGATION
+
+Backoffice navigation must be generated from enabled capabilities.
+
+Example:
+
+Restaurant A enables:
+
+```text
+Orders
+Manager
+Kitchen
+Inventory
+Finance
+Invoices
+Analytics
+```
+
+Restaurant B enables:
+
+```text
+Orders
+Manager
+Invoices
+```
+
+Restaurant C enables:
+
+```text
+Catalog
+Offers
+AI
+Analytics
+```
+
+Only valid modules should appear.
+
+Disabled routes must be handled intentionally with safe navigation or a proper unavailable state.
+
+Avoid broken deep links.
+
+---
+
+# 31. CLIENT CREATION WORKFLOW
+
+Create a repeatable way to onboard a new restaurant.
+
+Prefer a command such as:
+
+```bash
+npm run client:create -- --name "New Cafe" --slug new-cafe
+```
+
+If CLI generation adds unnecessary complexity, implement an equivalent guided setup.
+
+It should generate:
+
+```text
+clients/new-cafe/
+  restaurant.config.ts
+  features.config.ts
+  branding/
+  content/
+  menu/
+  media/
+  theme/
+```
+
+Do not overwrite existing clients.
+
+Validate names and slugs.
+
+---
+
+# 32. NEW CLIENT CHECKLIST
+
+For a new restaurant, GRUPINV should only need to provide:
+
+1. Business name and details
+2. Brand assets/colors/fonts
+3. Menu dataset
+4. Product photography/media
+5. Locations/contact information
+6. Desired public frontend design
+7. Enabled feature selection
+8. Necessary external integration credentials/configuration
+9. Any special operating rules
+
+The reusable business engine should remain unchanged for normal onboarding.
+
+---
+
+# 33. REUSABLE HANDOFF ZIP
+
+This is one of the most important deliverables.
+
+Create a clean export containing the reusable platform.
+
+Suggested file:
+
+```text
+GRUPINV_RESTAURANT_PLATFORM_TEMPLATE.zip
+```
+
+Include:
+
+```text
+apps/
+packages/
+clients/_restaurant-template/
+scripts/
+docs/
+tests/
+package.json
+package-lock.json
+README.md
+.env.example
+```
+
+Include enough runnable setup and demo fixtures to make the template usable.
+
+Exclude:
+
+- node_modules
+- build caches
+- real customer data
+- credentials
+- secrets
+- private API keys
+- production database exports
+- unnecessary raw video files
+- Monty's private business information
+
+Keep the template reasonably sized.
+
+---
+
+# 34. MONTY'S AS A REFERENCE IMPLEMENTATION
+
+Also create or preserve a separate Monty's-specific package.
+
+Suggested:
+
+```text
+GRUPINV_MONTYS_REFERENCE.zip
+```
+
+It should contain:
+
+- Monty's client configuration
+- approved Monty's media/content used in the project
+- Monty's storefront theme
+- Monty's selected modules
+- demo setup
+- relevant documentation
+- asset licensing/provenance information
+
+Do not distribute client-owned assets to unrelated clients without permission.
+
+The reusable platform must not require Monty's files to run.
+
+---
+
+# 35. GENERATE A PROMPT FOR FUTURE AI CODING AGENTS
+
+Create:
+
+```text
+NEW_RESTAURANT_BUILD_PROMPT.txt
+```
+
+This must be ready to paste into a new Replit, Claude Code, Codex or similar coding session.
+
+The prompt should say:
+
+"You have been given GRUPINV's reusable Restaurant Platform.
+
+Do not rebuild the ordering, manager, kitchen, finance, invoice, inventory, or analytics systems unless a verified requirement calls for an extension.
+
+First inspect the platform architecture.
+
+Your responsibility is to design a new restaurant-specific frontend, import the new restaurant's assets/content, configure its menu and business details, enable only purchased/requested features, and integrate the new frontend with the existing stable platform services.
+
+Keep all shared domain logic unchanged wherever practical.
+
+Run feature configuration and end-to-end regression tests before delivery."
+
+Make it detailed enough for another coding agent to work independently.
+
+---
+
+# 36. IMPLEMENTATION PHASES
+
+Follow this order.
+
+### PHASE 0 — Baseline
+
+- audit existing code
+- capture dependencies
+- run tests
+- back up working implementation
+- create migration plan
+
+### PHASE 1 — Extract Configuration
+
+- brand data
+- restaurant identity
+- menu
+- media
+- client content
+- URLs/contact
+- feature configuration
+
+Do not change business behavior.
+
+### PHASE 2 — Extract Core Contracts
+
+- shared types
+- order interfaces
+- repositories
+- event contracts
+- feature/capability definitions
+
+### PHASE 3 — Separate Storefront
+
+Move Monty's public-facing design into a client-specific theme.
+
+Preserve all animations and pages.
+
+### PHASE 4 — Separate Backoffice
+
+Extract reusable:
+
+- Owner
+- Manager
+- Kitchen
+
+Keep current dashboards working.
+
+### PHASE 5 — Modularize Business Features
+
+Separate:
+
+- inventory
+- recipes
+- finance
+- invoices
+- AI
+- WhatsApp
+- analytics
+- coupons
+- other existing modules
+
+### PHASE 6 — Implement Feature Independence
+
+- optional dependencies
+- safe disabled states
+- alternate workflows where justified
+- module-driven navigation
+- feature validation
+
+### PHASE 7 — Create Blank Restaurant Template
+
+Use new generic content/branding and fixtures.
+
+The blank template must run without Monty's data.
+
+### PHASE 8 — Export Packages
+
+Produce both reusable platform and Monty's reference handoffs.
+
+### PHASE 9 — Regression & QA
+
+Run all tests, fix regressions and validate new-client reuse.
+
+---
+
+# 37. FEATURE-COMBINATIONS TESTING
+
+Do not just test all features enabled.
+
+Test configurations including:
+
+### Configuration A — Menu-only Café
+
+```text
+Catalog ON
+Ordering OFF
+Manager OFF
+Kitchen OFF
+Inventory OFF
+Finance OFF
+AI OFF
+Invoices OFF
+```
+
+Expected:
+
+Public website works and menu is browsable.
+
+No broken order links.
+
+### Configuration B — Ordering Restaurant
+
+```text
+Catalog ON
+Cart ON
+Ordering ON
+Manager ON
+Kitchen OFF
+Inventory OFF
+AI OFF
+```
+
+Expected:
+
+Manager-led order fulfillment works with an explicitly supported workflow.
+
+### Configuration C — Full Restaurant
+
+All existing Monty's features enabled.
+
+Expected:
+
+Current tested pipeline remains unchanged.
+
+### Configuration D — No AI
+
+Disable AI without impacting ordering, menu, analytics or staff operations.
+
+### Configuration E — No Inventory
+
+Disable inventory without impacting checkout or order completion.
+
+### Configuration F — No Invoice
+
+Disable invoices without impacting completed-order accounting or owner order analytics.
+
+### Configuration G — No Kitchen
+
+Manager/Owner can process orders through a supported workflow.
+
+### Configuration H — No Finance
+
+Order processing and operational dashboards continue working.
+
+### Configuration I — No Analytics
+
+Core restaurant operations remain functional.
+
+Also test invalid dependency configurations and verify they are rejected clearly.
+
+---
+
+# 38. BUILD A SECOND RESTAURANT AS PROOF
+
+Do not declare the platform reusable merely because files have moved.
+
+Create a small reference restaurant using:
+
+```text
+clients/_restaurant-template/
+```
+
+Use synthetic café demo data.
+
+Give it:
+
+- different brand name
+- different colors
+- different typography
+- coffee and snack products
+- different menu categories
+- different hero layout
+- fewer enabled modules
+
+Do NOT edit shared business logic merely to make this second client run.
+
+If shared code changes are needed, determine whether the platform interface was too restaurant-specific.
+
+This is the strongest proof that we successfully separated frontend branding from business operations.
+
+---
+
+# 39. REQUIRED TESTS
+
+At minimum test:
+
+- Monty's frontend still builds
+- Monty's public routes work
+- Monty's animations remain functional
+- menu loads from client data
+- cart totals remain correct
+- order creation works
+- manager accepts
+- kitchen receives accepted orders
+- kitchen prepares
+- customer receives ready state
+- manager completes
+- owner metrics update
+- inventory consumption where enabled
+- recipe usage where enabled
+- finance calculation where enabled
+- invoice preview/print where enabled
+- disabled modules do not crash
+- client configuration validation
+- feature dependencies
+- role permissions
+- storage persistence
+- cross-tab synchronization
+- browser refresh
+- no circular dependencies
+- no unauthorized client-data leakage
+- demo/production configuration separation
+
+---
+
+# 40. REGRESSION REQUIREMENTS
+
+Use the existing test suites as the baseline.
+
+The project previously had successful order-pipeline and browser E2E tests.
+
+Re-run the currently available equivalents.
+
+Do not merely report the historical PASS results.
+
+Execute the tests against the refactored application.
+
+Report:
+
+- previous baseline
+- new results
+- failures introduced
+- issues fixed
+- remaining limitations
+
+Do not claim success without running tests.
+
+---
+
+# 41. ZIP VALIDATION
+
+After generating the reusable package:
+
+1. Extract into a clean temporary directory.
+2. Install dependencies using the lockfile.
+3. Run configuration validation.
+4. Run type checking.
+5. Run automated tests.
+6. Run production build.
+7. Start the template.
+8. Verify its sample frontend.
+9. Verify the backoffice with enabled modules.
+10. Confirm it does not depend on Monty's assets or source folders.
+
+A ZIP that only contains code but cannot build independently is not a successful handoff.
+
+Generate a manifest and checksums.
+
+---
+
+# 42. DOCUMENTATION
+
+Create the following:
+
+```text
+docs/
+  ARCHITECTURE.md
+  MODULE_SYSTEM.md
+  FEATURE_DEPENDENCIES.md
+  STOREFRONT_CUSTOMIZATION.md
+  BACKOFFICE.md
+  DATA_CONTRACTS.md
+  ORDER_LIFECYCLE.md
+  INVENTORY_INTEGRATION.md
+  FINANCE_INTEGRATION.md
+  INVOICE_SYSTEM.md
+  AUTH_AND_PERMISSIONS.md
+  DEMO_VS_PRODUCTION.md
+  CLIENT_ONBOARDING.md
+  DEPLOYMENT.md
+  REGRESSION_TESTING.md
+  TROUBLESHOOTING.md
+```
+
+Also include:
+
+```text
+NEW_RESTAURANT_BUILD_PROMPT.txt
+```
+
+---
+
+# 43. IMPORTANT OPERATIONAL RULES
+
+Do not:
+
+- duplicate the order engine
+- create a new analytics implementation for every restaurant
+- hardcode client branding in shared packages
+- make Inventory mandatory for Ordering
+- make AI mandatory for customer support
+- make WhatsApp mandatory for checkout
+- make Kitchen mandatory for all order workflows
+- copy Monty's demo data into another client deployment
+- introduce unnecessary microservices
+- perform a full rewrite unnecessarily
+- weaken existing security or privacy controls
+- claim production readiness based only on browser-local demo tests
+
+---
+
+# 44. FINAL DELIVERABLES
+
+At the end provide:
+
+**A. Refactored Monty's project**
+
+Working with all current features.
+
+**B. Reusable restaurant platform**
+
+With clean module boundaries.
+
+**C. Blank restaurant starter**
+
+Containing generic configuration and content.
+
+**D. Configurable feature system**
+
+With dependencies and supported fallback behavior.
+
+**E. Reusable backoffice**
+
+Owner, Manager, Kitchen and optional business modules.
+
+**F. Reusable ZIP**
+
+`GRUPINV_RESTAURANT_PLATFORM_TEMPLATE.zip`
+
+**G. Monty's reference package**
+
+`GRUPINV_MONTYS_REFERENCE.zip`
+
+**H. New restaurant implementation prompt**
+
+`NEW_RESTAURANT_BUILD_PROMPT.txt`
+
+**I. Architectural documentation**
+
+Including dependency map.
+
+**J. QA report**
+
+Including actual build, tests and reuse validation.
+
+---
+
+# 45. FINAL ACCEPTANCE CRITERIA
+
+The refactoring is successful only if all these conditions are true:
+
+1. Monty's still looks and behaves like the existing Monty's website.
+2. The existing Monty's order pipeline remains functional.
+3. Owner, Manager and Kitchen code can be reused for another restaurant.
+4. A completely different restaurant frontend can be built without rewriting ordering logic.
+5. Restaurant-specific menu, branding and media can be replaced independently.
+6. Individual optional features can be disabled without breaking unrelated features.
+7. Genuine feature dependencies are explicit and validated.
+8. Finance, Inventory, Invoices, AI and WhatsApp are reusable modules.
+9. A second demonstration restaurant runs on the same platform engine.
+10. The exported ZIP installs, builds and runs independently.
+11. A new coding agent can understand the platform through documentation and the handoff prompt.
+12. No customer secrets or private production records are included in the reusable ZIP.
+
+# FINAL PRODUCT VISION
+
+GRUPINV should no longer think in terms of:
+
+"We build a new restaurant website every time."
+
+Instead:
+
+**"We already have the restaurant operating system. For each new client, we create their unique digital brand experience, configure their data, and activate the features their business needs."**
+
+The finished codebase should make that possible without forcing GRUPINV to repeatedly build the same restaurant logic.
+
+Begin by auditing the existing code and presenting the migration plan. Implement incrementally and test at each stage. Do not replace the working Monty's product with a new unverified rewrite.

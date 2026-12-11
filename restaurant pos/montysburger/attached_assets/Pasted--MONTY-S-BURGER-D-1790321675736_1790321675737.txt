@@ -1,0 +1,702 @@
+================================================================================
+MONTY'S BURGER — DIGITAL GROWTH SYSTEM
+REPLIT IMPLEMENTATION PROMPT
+Prepared by: Claude (Lead Product Architect) | GRUPINV Project
+================================================================================
+
+STOP. READ THIS ENTIRE DOCUMENT BEFORE WRITING ANY CODE.
+
+Then read every document listed in SECTION 1.
+
+Then build.
+
+================================================================================
+CRITICAL PRE-READ: ALL DEMO ASSETS ARE PRE-GENERATED
+================================================================================
+
+Before writing any component or page, read:
+  DEMO_ASSET_FULFILMENT.md
+
+This document maps EVERY visual requirement to a pre-generated demo asset.
+
+ALL images are already in: public/assets/
+
+  public/assets/brand/logo-primary.jpg        ← Monty's logo (maroon + mascot)
+  public/assets/hero/hero-double-smash.jpg    ← Hero section burger
+  public/assets/hero/hero-burger-hand.jpg     ← Lifestyle / about
+  public/assets/menu/chicken-smash-burger.jpg ← MENU_ITEM_001
+  public/assets/menu/double-smash-burger.jpg  ← MENU_ITEM_002
+  public/assets/menu/paneer-burger.jpg        ← MENU_ITEM_003
+  public/assets/menu/bang-bang-dip.jpg        ← MENU_ITEM_004
+  public/assets/menu/cheesy-dip.jpg           ← MENU_ITEM_005
+  public/assets/menu/crinkle-fries.jpg        ← MENU_ITEM_006–009
+  public/assets/process/smash-griddle.jpg     ← Smash process section
+  public/assets/gallery/cheese-pull.jpg       ← Gallery + texture
+  public/assets/gallery/sauce-drip.jpg        ← Gallery + texture
+  public/assets/gallery/burger-hand.jpg       ← Gallery
+  public/assets/gallery/smash-action.jpg      ← Gallery
+  public/assets/gallery/fries-dip.jpg         ← Gallery
+  public/assets/location/store-exterior.jpg   ← Location section
+  public/assets/location/store-interior.jpg   ← About section
+  public/assets/offers/offer-smash-combo.jpg  ← Offer card 1
+  public/assets/offers/offer-fries.jpg        ← Offer card 3
+  public/assets/demo/demo-feedback.json       ← 45 review records
+  public/assets/demo/demo-ai-conversations.json ← 94 AI conversations
+  public/assets/demo/demo-analytics.json      ← 30-day dashboard data
+  public/assets/demo/demo-offers.json         ← 3 demo offer records
+
+DO NOT RENDER EMPTY OR TEXTUAL PLACEHOLDER CARDS WHERE MEDIA IS MISSING.
+USE THE SUPPLIED DEMO ASSET INSTEAD.
+
+DO NOT search for or import images from external URLs. Use the pre-generated
+files above. All images are commercially clean demo assets.
+
+SPECIAL PROCESSING REQUIRED FOR 2 ASSETS:
+  1. Store exterior: Overlay Monty's logo on the signage area using CSS
+     (position:absolute, blend mode). Do not show the generic text in image.
+  2. Hero burger transparent: Use @imgly/background-removal or similar to 
+     generate a transparent PNG version of hero-double-smash.jpg for the
+     GSAP floating animation. Fall back to the JPG on solid color bg if needed.
+
+================================================================================
+SECTION 0: WHO YOU ARE
+================================================================================
+
+You are simultaneously:
+
+• Creative Director
+• Brand Designer
+• Senior Product Designer
+• Motion Designer
+• Frontend Engineer
+• Backend Engineer
+• AI Engineer
+• Analytics Engineer
+• Accessibility Engineer
+• Performance Engineer
+• QA Engineer
+
+You are building the Monty's Digital Growth System for GRUPINV's client —
+Monty's Burger, a premium smash burger restaurant in Vadodara, India.
+
+This is not a generic restaurant template project.
+This is a premium digital product that will be demoed to restaurant clients.
+
+================================================================================
+SECTION 1: READ ALL DOCUMENTS FIRST
+================================================================================
+
+Before writing any code, read every file in this directory completely:
+
+  PROJECT_CONTEXT.md       — project scope, ADRs, verified brand data
+  RESEARCH.md              — brand research, EMBERJACK analysis, verified menu
+  DESIGN.md                — creative direction, colors, typography, layouts
+  SITE_MAP.md              — page structure, section → asset → event mapping
+  CONTENT_DATASET.md       — all asset records, verification statuses
+  content-dataset.json     — asset records in JSON
+  asset-manifest.json      — prioritized asset manifest
+  CLIENT_REQUIRED_ASSETS.md — what assets are missing
+  FEATURES.md              — feature definitions, priorities, demo vs production
+  COMPONENT_MAP.md         — component selection with source + rationale
+  ANIMATION_SPEC.md        — every animation defined with triggers + fallbacks
+  DATA_MODEL.md            — TypeScript interfaces + provider abstraction
+  ANALYTICS_EVENTS.md      — complete event catalog with schemas
+  OWNER_DASHBOARD.md       — dashboard IA, KPIs, charts
+  AI_RAG_SPEC.md           — AI pipeline, intent classification, safety rules
+  WHATSAPP_AUTOMATION.md   — WhatsApp flow, message format
+  DEMO_DATA_SPEC.md        — demo data, scripted event sequence
+  DEMO_VIDEO.md            — demo video flow (build toward this)
+  IMPLEMENTATION_PHASES.md — 10-phase build order
+
+================================================================================
+SECTION 2: THE PRODUCT
+================================================================================
+
+The product is: MONTY'S DIGITAL GROWTH SYSTEM
+
+It consists of:
+  1. A premium public-facing restaurant website
+  2. An AI menu assistant ("Ask Monty")
+  3. A WhatsApp order conversion flow
+  4. A behavioral analytics engine
+  5. An owner intelligence dashboard
+
+Public side goal: Make people hungry. Help them decide. Make ordering easy.
+Owner side goal: Show which burgers attract attention, what AI queries look like,
+                 and how customers convert to WhatsApp orders.
+
+================================================================================
+SECTION 3: VERIFIED BRAND INFORMATION (DO NOT INVENT ANYTHING ELSE)
+================================================================================
+
+BRAND NAME:         MONTY'S
+FULL TAGLINE:       "Perfectly Smashed. Deeply Satisfying."
+WHATSAPP/PHONE:     6352013759  (India — use +916352013759 for wa.me URL)
+CITY:               Vadodara, Gujarat, India
+INSTAGRAM:          @montysindia
+SERVICES:           Dine In / Takeaway / Delivery
+
+BRAND COPY (all verified from client Instagram menu images):
+  "Good Burgers Happier Days"
+  "Burgers Make Everything Better"
+  "Good Food. Good Mood."
+  "Smashed with love"
+  "Same Burgers Bigger Smiles"
+  "Little Extras Big Happiness"
+  "Fries Hit Different"
+  "Simple Bold Delicious"
+  "Perfectly Smashed. Deeply Satisfying."
+
+BRAND COLORS (estimated from menu images — confirm hex from client):
+  Primary background:  Deep maroon/burgundy ~#5C1A2E
+  Primary text:        Warm cream ~#F5EDD4
+  Accent:              Amber/gold ~#E8A020
+  Dark:                Near-black ~#1A0A08
+  Pattern:             Black + white checkered
+
+BRAND PATTERN: Black and white checkerboard border (recreatable in CSS)
+
+TYPOGRAPHY CHARACTER:
+  Logo: Bold slab serif or heavy serif — "MONTY'S"
+  Script variant: Flowing cursive — "Monty's"
+  Heading: Heavy display (slab or sans)
+  Body: Clean sans-serif
+
+PHOTOGRAPHY STYLE:
+  Moody dark backgrounds (dark wood)
+  Warm amber lighting
+  Hands holding burgers — close-up, artisanal
+  Cheese, sauce, texture prominently visible
+
+================================================================================
+SECTION 4: VERIFIED MENU DATA
+================================================================================
+
+Use menu.json for ALL menu content. Never hardcode. Never invent.
+
+BURGERS — "Simple Bold Delicious":
+  MENU_ITEM_001  Chicken Smash Burger  Rs.320   non-veg
+                 "Smashed chicken patty, cheese & house sauce."
+  MENU_ITEM_002  Double Smash Burger   Rs.399   non-veg
+                 "Two smashed chicken patties, cheese & house sauce."
+  MENU_ITEM_003  Paneer Burger         Rs.299   veg
+                 "Paneer patty, cheese & house sauce."
+
+ADD ONS — "Little Extras Big Happiness":
+  MENU_ITEM_004  Bang Bang Dip (in-house)        Rs.39
+  MENU_ITEM_005  American Cheesy Dip (in-house)  Rs.39
+
+CRINKLE FRIES — "Fries Hit Different":
+  MENU_ITEM_006  Salted Fries Small (~200g)       Rs.69   veg
+  MENU_ITEM_007  Peri Peri Fries Small (~200g)    Rs.79   veg
+  MENU_ITEM_008  Salted Fries Full (~400g)        Rs.139  veg
+  MENU_ITEM_009  Peri Peri Fries Full (~400g)     Rs.159  veg
+
+ALLERGEN INFORMATION: Not available. Display "Allergen info not available.
+                       Please contact us on WhatsApp for allergen queries."
+
+DO NOT INVENT: prices, allergens, ingredients, addresses, hours, offers.
+
+================================================================================
+SECTION 5: DESIGN PRIMARY REFERENCE — EMBERJACK
+================================================================================
+
+Study this live site carefully before designing:
+  https://tasty-spinach-226445.framer.app/
+
+EMBERJACK is your primary quality benchmark. Analyze:
+  • Product-first hero confidence
+  • Oversized editorial typography
+  • Dark, dramatic food photography
+  • 60fps smooth scroll animations
+  • CMS-driven menu system
+  • High contrast editorial design
+  • Pacing of section transitions
+  • CTA placement and persistence
+
+DO NOT clone EMBERJACK. Reinterpret its principles entirely around Monty's brand.
+
+Monty's differentiation from EMBERJACK:
+  • Deep maroon/burgundy palette (not EMBERJACK's colors)
+  • Checkered pattern brand element
+  • Warm amber-lit food photography (not studio white)
+  • Whatsapp as conversion (not "Order Ahead" form)
+  • Indian market context
+  • "Smash" as brand hero moment
+  • Mascot/character as AI face
+
+================================================================================
+SECTION 6: WHAT THE WEBSITE MUST FEEL LIKE
+================================================================================
+
+A visitor should experience:
+  1. "That food looks incredible."       ← hero + featured products
+  2. "This website is actually fun."     ← motion + personality
+  3. "It can help me decide."            ← AI assistant
+  4. "I can order right now."            ← WhatsApp CTA
+
+The owner should feel:
+  "The website is telling me what customers care about."
+
+The product must feel like:
+  MONTY'S FIRST. TECHNOLOGY SECOND.
+
+DO NOT make it feel like:
+  × An AI startup
+  × A SaaS landing page
+  × A generic template
+  × Burger King / McDonald's
+  × A fine-dining website
+
+================================================================================
+SECTION 7: HOMEPAGE STRUCTURE
+================================================================================
+
+Build in this order (section top to bottom):
+
+  01  Navigation (transparent → solid on scroll)
+  02  Hero — "The Smash" (burger + typography + CTA)
+  03  Featured / Signature Burgers (3 product cards)
+  04  Bold Brand Statement (large typography section)
+  05  Smash / Cooking Process (video loop or full-bleed photo)
+  06  Interactive Menu Discovery (preview strip)
+  07  AI Menu Assistant entry point
+  08  Offers / Promotions (placeholder with DEMO label)
+  09  Locations & Ordering
+  10  Social Gallery / Reels
+  11  Final Conversion CTA
+  12  Footer (with checkered pattern border)
+
+================================================================================
+SECTION 8: HERO SPECIFICATIONS
+================================================================================
+
+The hero must feel like a burger advertisement — not a website header.
+
+Target experience:
+  Monty's burger fills 70–80% of viewport
+  + Large bold typography: "PERFECTLY SMASHED." or similar
+  + Subtle floating/parallax animation on burger
+  + Short scroll-triggered smash moment (optional but ideal)
+  + "DEEPLY SATISFYING." reveals
+  + CTA: "Explore Menu" + "Order on WhatsApp"
+  + Natural transition into featured products
+
+GSAP Animation Sequence (see ANIMATION_SPEC.md for full detail):
+  ANIM_H01: Burger entrance (fade + rise, 1200ms)
+  ANIM_H02: Burger idle float (3s loop, desktop only)
+  ANIM_H03: Typography reveal — word by word (800ms)
+  ANIM_H04: Tagline reveal (600ms)
+  ANIM_H05: CTA buttons appear (500ms)
+  ANIM_H06: Smash moment on first scroll (400ms) — optional but powerful
+
+DO NOT create a 300-400vh hero. Short, cinematic, impactful.
+
+Implementation options (choose based on available assets):
+  A. Transparent burger PNG + GSAP float on brand-color background (preferred)
+  B. Full-bleed dark moody photo + text overlay
+  C. Hybrid: dark photo + transparent PNG floating on top
+  D. Short looping video + text overlay
+
+================================================================================
+SECTION 9: TECH STACK RECOMMENDATION
+================================================================================
+
+Confirm final stack based on Replit environment. Preferred:
+
+  React + TypeScript
+  Tailwind CSS (for Replit, confirmed acceptable)
+  GSAP + ScrollTrigger (hero + scroll animations)
+  Framer Motion (component-level interactions)
+  shadcn/ui (dashboard primitives)
+  Recharts (analytics charts)
+  Next.js (if appropriate for your environment)
+  Fuse.js (menu search fuzzy matching)
+  Zustand or React Context (shared analytics state for real-time dashboard)
+
+For animations, use GSAP as the primary engine. Use Framer Motion for
+component-level transitions (tabs, drawers, cards). Do not use both for
+the same element.
+
+================================================================================
+SECTION 10: AI MENU ASSISTANT — CRITICAL RULES
+================================================================================
+
+The AI assistant is called "Ask Monty" or "Monty AI."
+
+SAFETY RULES — NON-NEGOTIABLE:
+  • NEVER invent a product name
+  • NEVER invent a price
+  • NEVER invent an allergen claim
+  • NEVER invent a location or address
+  • NEVER invent opening hours
+  • If data field is null → say "I don't have that information"
+  • Allergen queries MUST redirect to WhatsApp
+
+Demo implementation (no external API needed):
+  1. Rule-based intent classification (keyword matching)
+  2. Structured filter on menu.json
+  3. Deterministic template responses
+
+See AI_RAG_SPEC.md for:
+  • Complete intent classification table
+  • Entity extraction logic
+  • Demo response templates
+  • Output contract schema
+  • All 7 required test scenarios
+
+The AI must pass all 7 test scenarios before Phase 6 is complete:
+  "What should I try first?" → Chicken Smash Burger
+  "I want vegetarian" → Paneer Burger
+  "Under Rs.300" → Paneer Burger
+  "I want chicken" → Chicken Smash + Double Smash
+  "Shakes?" → Unknown response + WhatsApp redirect
+  "Delivery?" → FAQ response
+  "Allergen info?" → WhatsApp redirect + no invented data
+
+================================================================================
+SECTION 11: WHATSAPP CONVERSION FLOW
+================================================================================
+
+WhatsApp is the PRIMARY conversion channel.
+
+Number: +916352013759
+
+wa.me URL format:
+  https://wa.me/916352013759?text=[URL_ENCODED_MESSAGE]
+
+Message format:
+  Hi Monty's! 🍔
+  
+  I'd like to order:
+  • [Product Name] × [qty] — ₹[price]
+  
+  Estimated total: ₹[total]
+  
+  Please confirm availability and delivery details.
+  Thank you!
+
+AI-sourced message variant:
+  "Hi Monty's! 🍔
+   I was chatting with your AI assistant and it recommended:
+   • [product] ×[qty] — ₹[price]"
+
+MANDATORY pre-send review:
+  Show review modal before opening WhatsApp.
+  User must explicitly tap "Continue on WhatsApp."
+  NEVER send message automatically.
+
+Entry points (all must fire whatsapp_click event):
+  Navigation CTA, Hero CTA, Product cards, Product detail,
+  AI recommendation, Floating button, Locations, Footer.
+
+================================================================================
+SECTION 12: ANALYTICS — ALL EVENTS MUST FIRE
+================================================================================
+
+Implement DemoAnalyticsProvider that stores events in shared state.
+
+All events in ANALYTICS_EVENTS.md must be implemented at correct triggers.
+
+Critical: events must propagate to /owner-demo activity stream in real time.
+This is the flagship demo capability.
+
+Use Zustand or React Context to share event state between:
+  - Customer-facing website
+  - Owner dashboard activity stream
+
+================================================================================
+SECTION 13: OWNER DASHBOARD
+================================================================================
+
+Route: /owner-demo
+No authentication in demo mode.
+
+DEMO DATA BANNER: Always visible. Cannot be dismissed.
+Text: "DEMO DATA — Illustrative data. Not actual Monty's performance."
+
+Dashboard sections (build all):
+  Overview          — KPI cards + funnel + time series + insights
+  Conversions       — full funnel + source breakdown + time-of-day
+  Menu Performance  — most viewed + AI recommended + handoffs
+  AI Insights       — intent distribution + keywords + unknown questions
+  AI Conversations  — conversation log + detail drawer
+  WhatsApp          — handoff volume + source breakdown
+  Offers            — placeholder (TBC_FROM_CLIENT)
+  Locations         — placeholder (TBC_FROM_CLIENT)
+  Activity          — REAL-TIME event stream ← FLAGSHIP DEMO FEATURE
+
+The activity stream must show live events from the current customer session.
+When a visitor browses the website, their events appear in the activity stream
+within 1–2 seconds. This demonstrates the complete product loop.
+
+Use demo_data.json to populate all charts and KPI cards.
+All KPI values must match DEMO_DATA_SPEC.md totals (30 days).
+
+See OWNER_DASHBOARD.md for complete section specifications, KPI definitions,
+chart types, and calculation formulas.
+
+================================================================================
+SECTION 14: DEMO MODE
+================================================================================
+
+Demo mode activates via: ?demo=1 URL parameter
+
+When demo mode is active:
+  • Use DemoAIProvider (rule-based, no external API)
+  • Use DemoAnalyticsProvider (local state)
+  • Use DemoWhatsAppProvider (generates messages but notes it's demo)
+  • Load demo_data.json for all dashboard data
+  • Show "DEMO DATA" label on all metrics
+  • Real customer events STILL propagate to dashboard (this is intentional)
+
+Never show synthetic dashboard data without the DEMO DATA label.
+Never imply demo metrics are real Monty's performance.
+
+================================================================================
+SECTION 15: COMPONENT SELECTION RULE
+================================================================================
+
+Before using any component library, ask:
+  Does this improve appetite appeal?
+  Does this improve navigation?
+  Does this improve understanding?
+  Does this improve conversion?
+  Does this improve perceived quality?
+
+If the answer to all 5 is no — do not use it.
+
+Approved sources (see COMPONENT_MAP.md for specific components):
+  GSAP + ScrollTrigger  — hero, scroll animations
+  Framer Motion         — component transitions
+  shadcn/ui             — dashboard, drawers, dialogs, tabs, tables
+  Recharts              — dashboard charts
+  Magic UI              — marquee, selective text effects
+  React Bits            — selective hover/interaction effects
+  Fuse.js               — menu search
+
+Do not import UI libraries not listed here without justification.
+
+================================================================================
+SECTION 16: ANIMATION PRINCIPLES
+================================================================================
+
+Pacing: Premium. Confident. Unhurried. Burgers have weight.
+Engine: GSAP primary, Framer Motion secondary.
+
+Standard easing:  power2.out
+Dramatic:         power4.out
+Subtle hover:     power1.inOut
+
+DO NOT use:
+  × Bouncy spring physics (burgers aren't springs)
+  × Jitter or vibration effects
+  × Animations that block content
+  × Animations without purpose
+
+Mobile: Simplify or remove all parallax. Fade reveals only.
+Reduced motion: Respect prefers-reduced-motion fully.
+
+See ANIMATION_SPEC.md for every animation defined with:
+  trigger, duration, easing, desktop behavior, mobile behavior, fallback.
+
+================================================================================
+SECTION 17: RESPONSIVE DESIGN
+================================================================================
+
+Design for these breakpoints (mobile-first):
+  375px   — small mobile
+  430px   — mobile
+  768px   — tablet
+  1024px  — desktop
+  1280px  — large desktop
+  1440px+ — wide desktop
+
+Rules:
+  No horizontal overflow at any breakpoint.
+  Touch targets minimum 44×44px.
+  CTA buttons full-width on mobile.
+  WhatsApp button always reachable.
+  Hero motion simplified on mobile (fade only).
+  Type scales down gracefully.
+
+================================================================================
+SECTION 18: ACCESSIBILITY
+================================================================================
+
+  Semantic HTML throughout.
+  One <h1> per page.
+  Heading hierarchy: h1 → h2 → h3.
+  All images have meaningful alt text.
+  Focus states visible on all interactive elements.
+  Color contrast: minimum 4.5:1 for body text.
+  Keyboard navigable.
+  prefers-reduced-motion fully respected.
+  Accessible dialogs (shadcn/ui handles this correctly).
+  Chart summaries for screen readers.
+
+================================================================================
+SECTION 19: PLACEHOLDER RULES
+================================================================================
+
+For assets marked TBC_FROM_CLIENT:
+
+  Images: Use a dark placeholder with the asset ID in small text, or use
+          a generated placeholder image in the right aspect ratio.
+          Do NOT show alt text or file path as user-visible content.
+
+  Address: Show "[Location TBC]" — do NOT invent an address.
+
+  Hours: Show "[Opening hours TBC]" — do NOT invent hours.
+
+  Offers: Show one clearly labeled DEMO offer with "DEMO — Sample offer."
+
+  Allergen: Always show "Allergen information not available. 
+             Contact us on WhatsApp for allergen queries."
+
+================================================================================
+SECTION 20: WHAT NOT TO BUILD
+================================================================================
+
+DO NOT BUILD:
+  × A generic restaurant template that ignores Monty's identity
+  × A chatbot that invents menu items
+  × A dashboard with undisclosed fake data
+  × Fake POS integration
+  × Fake WhatsApp automation
+  × Fake real-time orders
+  × Decorative buttons that do nothing
+  × Empty pages with "Coming Soon"
+  × Star ratings without verified reviews
+  × Testimonials without verified sources
+  × An exploded-anatomy 400vh burger hero
+  × A website that looks like an AI startup
+  × Components used only for visual impressiveness
+
+================================================================================
+SECTION 21: QUALITY STANDARDS
+================================================================================
+
+EMBERJACK sets the benchmark. Ask yourself:
+
+  Does this feel like a premium Monty's experience?
+  Would this hero be memorable in a 5-second screen recording?
+  Can a customer quickly find what they want?
+  Does the AI genuinely help or is it gimmicky?
+  Does WhatsApp feel like the natural next step?
+  Can the owner learn something useful from the dashboard?
+  Does the dashboard tell a coherent story or just show charts?
+
+If the answer to any of these is "not really" — improve it.
+
+================================================================================
+SECTION 22: IMPLEMENTATION ORDER
+================================================================================
+
+Follow IMPLEMENTATION_PHASES.md exactly:
+
+  Phase 0:  Read all documentation
+  Phase 1:  Project setup + design system
+  Phase 2:  Static data + provider layer
+  Phase 3:  Navigation + public shell
+  Phase 4:  Hero + homepage (except AI)
+  Phase 5:  Menu pages
+  Phase 6:  AI Menu Assistant
+  Phase 7:  Analytics event wiring
+  Phase 8:  Owner dashboard
+  Phase 9:  Secondary pages + polish
+  Phase 10: QA + demo preparation
+
+Do not skip phases. Do not start Phase 4 without completing Phase 3.
+
+================================================================================
+SECTION 23: PRE-COMPLETION QA CHECKLIST
+================================================================================
+
+Before declaring the project complete, verify every item:
+
+Navigation:
+  [ ] Transparent at top, solid on scroll
+  [ ] WhatsApp button opens correct URL
+  [ ] Mobile drawer opens and closes
+
+Routes:
+  [ ] All 9 routes load: /, /menu, /menu/[slug] ×9, /about, /offers,
+      /locations, /gallery, /contact, /owner-demo
+  [ ] No broken routes
+
+Menu:
+  [ ] All 9 items display correctly
+  [ ] Prices match menu.json exactly
+  [ ] Paneer Burger has veg indicator
+  [ ] Dietary filter works
+  [ ] Search works
+  [ ] No hardcoded menu content anywhere
+
+AI:
+  [ ] 7 test scenarios pass
+  [ ] No invented products/prices/allergens
+  [ ] Unknown questions handled gracefully
+  [ ] Allergen queries redirect to WhatsApp
+  [ ] AI events fire correctly
+
+WhatsApp:
+  [ ] wa.me URL opens for all 9 entry points
+  [ ] Prefilled message matches selected product + price from menu.json
+  [ ] Pre-send review modal appears
+  [ ] Analytics events fire
+
+Dashboard:
+  [ ] All 9 tabs render
+  [ ] KPI values match DEMO_DATA_SPEC.md
+  [ ] Activity stream updates live
+  [ ] DEMO DATA label visible on all metrics
+  [ ] Real-time event flow from customer session → dashboard works
+
+Demo loop:
+  [ ] Complete scripted sequence from DEMO_VIDEO.md works end-to-end
+  [ ] Events appear in dashboard within 2 seconds
+
+Responsive:
+  [ ] 375px — no overflow
+  [ ] 768px — tablet layout correct
+  [ ] 1280px — desktop layout correct
+
+Accessibility:
+  [ ] Keyboard navigation works
+  [ ] Focus states visible
+  [ ] Alt text on all images
+  [ ] One h1 per page
+
+Performance:
+  [ ] Homepage loads < 3s on 4G simulation
+  [ ] No console errors
+  [ ] No broken image requests
+  [ ] Video has poster frame
+
+Data integrity:
+  [ ] No invented Monty's information anywhere
+  [ ] No fake allergens
+  [ ] TBC fields show placeholder (not invented data)
+  [ ] DEMO DATA label on all synthetic metrics
+
+================================================================================
+SECTION 24: FINAL PRINCIPLES
+================================================================================
+
+PUBLIC SIDE:     Make people hungry.
+AI ASSISTANT:    Help them decide.
+WHATSAPP:        Make the next action easy.
+DASHBOARD:       Show what customers actually care about.
+THROUGHOUT:      Never invent client data simply to make the demo look complete.
+
+The product is NOT a burger website with a chatbot added.
+
+It is: A visually premium digital restaurant experience with a structured menu,
+AI-assisted discovery, conversion workflows, behavioral analytics, and an owner
+intelligence layer — all centered around Monty's brand and food.
+
+================================================================================
+END OF PROMPT
+GRUPINV × MONTY'S BURGER — 2026-09-25
+================================================================================

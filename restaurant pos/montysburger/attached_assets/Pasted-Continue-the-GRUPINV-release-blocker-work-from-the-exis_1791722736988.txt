@@ -1,0 +1,77 @@
+Continue the GRUPINV release-blocker work from the existing `qa-release-blockers-baseline` checkpoint at commit `30d774e`.
+
+I understand that Step 2's real Clerk Super Admin browser authentication test is blocked because the test browser does not have an authorized session.
+
+**Do not bypass authentication, invent a session, hardcode credentials, or weaken security.**
+
+However, I do not want this authentication blocker to stop the independent architecture, functionality and regression work.
+
+### Continue with Steps 3–8
+
+**Step 3 — MDS/KDS/ODS independence**
+
+Implement and verify safe alternative order workflows so optional operational modules can be disabled without breaking ordering. Keep existing safety locks until the alternatives are tested.
+
+**Step 4 — Inventory and financial integration**
+
+Verify and fix the complete pipeline:
+
+Completed Order → Recipe/BOM → Stock Deduction → COGS → Revenue → Expenses → Estimated Profit → Invoice.
+
+Ensure transactions are not duplicated.
+
+**Step 5 — Owner Dashboard**
+
+Verify the three sections: Dashboard, Store Management and Store Analysis. Test dynamic card removal and responsive layout adjustments with controlled feature configurations in an isolated test environment.
+
+**Step 6 — Cross-device architecture**
+
+Audit and implement shared server-backed operational state where feasible. Keep browser-local demo mode clearly distinguished from production behavior. Test independent browser sessions.
+
+**Step 7 — Reusability**
+
+Validate the shared platform using a second synthetic restaurant configuration with different branding, menu data and enabled features. Export and validate a reusable client-neutral ZIP.
+
+**Step 8 — Regression testing**
+
+Run all relevant unit, integration and actual browser tests. Fix verified failures and rerun them.
+
+### Super Admin testing
+
+Keep the real authenticated Clerk browser test marked BLOCKED.
+
+For other work, use authorized test fixtures or internal configuration test harnesses where appropriate, but do not describe those as successful real Super Admin login tests.
+
+Document the exact supported steps needed later to complete a legitimate Clerk Super Admin sign-in and browser test.
+
+Do not request passwords or session tokens in chat.
+
+### Browser server issue
+
+Resolve the testing-environment conflict on port 19357 safely. Reuse the existing healthy server where possible, or configure a separate isolated test port. Do not terminate a healthy process without checking its purpose.
+
+### Required behavior
+
+- Preserve the existing Monty's website and all approved visuals.
+- Preserve existing working functionality.
+- Fix one group of problems at a time.
+- Commit verified stages separately.
+- Do not claim BLOCKED tests as PASS.
+- Restore any modified feature configurations after testing.
+- Continue independent tasks even while authenticated Admin UI testing remains blocked.
+
+### Final report
+
+At the end, tell me:
+
+1. What was implemented or repaired.
+2. What genuinely passed.
+3. What remains blocked by Clerk authentication.
+4. Whether KDS/MDS can now be disabled safely.
+5. Whether Inventory/Finance receives correct order data.
+6. Whether the Owner Dashboard dynamically reflows.
+7. Whether cross-device synchronization works.
+8. Whether the generic restaurant template builds independently.
+9. Which tests were executed and their actual results.
+
+Only pause again if a new blocker genuinely prevents the next independent task. Otherwise continue until all possible work is complete.

@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What is on the Monty's Burger menu?",
+    "answer": "The listed menu includes Chicken Smash Burger, Double Smash Burger, Paneer Burger, Bang Bang Dip, American Cheesy Dip, and salted or peri-peri crinkle fries in small and full sizes."
+  },
+  {
+    "question": "How can I ask about placing an order?",
+    "answer": "Use an Order on WhatsApp button to prepare a message with your selected items. The Monty's team must confirm availability, the final details, and fulfillment in WhatsApp; opening or sending a message is not an order confirmation."
+  },
+  {
+    "question": "Are dine-in, takeaway, and delivery available?",
+    "answer": "Dine-in, takeaway, and delivery are listed as service options. Delivery coverage and current availability are not shown on the website, so contact the team to confirm the details for your order."
+  },
+  {
+    "question": "Where is Monty's Burger, and when is it open?",
+    "answer": "Monty's Burger is in Vadodara, Gujarat. The website does not have a verified street address or opening hours yet. Ask the team for current directions and hours."
+  },
+  {
+    "question": "Where can I check allergen information?",
+    "answer": "Verified allergen and cross-contact details are not published on the website. Contact the team before ordering if you need this information."
+  },
+  {
+    "question": "Are the menu prices current?",
+    "answer": "The prices shown come from the supplied menu materials. The Double Smash Burger is listed at ₹399, while another promotional reference shows ₹439; confirm its current price with the team."
+  },
+  {
+    "question": "Are any current offers available?",
+    "answer": "No current promotion is confirmed on the website. Contact the team to ask whether an offer is currently available."
+  }
+]

@@ -1,0 +1,1611 @@
+CONTINUE FROM THE CURRENT MONTY’S BURGER PROJECT.
+
+IMPORTANT:
+Do not build a simple stock-management page.
+
+What I need is a complete:
+
+INVENTORY + INVESTMENT + PROFITABILITY MANAGEMENT SYSTEM
+
+inside the Owner Dashboard.
+
+The purpose is to allow the restaurant owner to understand:
+
+1. How much money has been invested
+2. What exactly was purchased with that money
+3. How much physical stock was purchased
+4. How much stock is still remaining
+5. How much stock has been consumed
+6. How much stock was wasted
+7. What products were sold
+8. How much revenue those products generated
+9. What those products actually cost to make
+10. Gross profit
+11. All additional operating expenses
+12. Estimated operating profit
+13. ROI / return on invested money
+14. Which products are making money
+15. Which products have weak margins
+16. Which sales channels generate the most revenue
+17. Where money is being spent
+
+This should behave like a restaurant owner's financial operating center.
+
+Do NOT turn this into a complicated accounting ERP.
+
+It should be simple enough that a restaurant owner can understand it immediately.
+
+--------------------------------------------------
+1. OWNER NAVIGATION
+--------------------------------------------------
+
+Add a major Owner Dashboard section:
+
+FINANCE & INVENTORY
+
+Inside it create:
+
+OVERVIEW
+PURCHASES
+STOCK
+SALES
+PRODUCT PROFIT
+EXPENSES
+SUPPLIERS
+PROFIT & ROI
+
+The first page should immediately answer:
+
+“How much have I put in, and how much am I getting back?”
+
+--------------------------------------------------
+2. MAIN OWNER OVERVIEW
+--------------------------------------------------
+
+At the top show large KPI cards:
+
+TOTAL INVESTED
+
+TOTAL REVENUE
+
+CURRENT STOCK VALUE
+
+TOTAL COST OF GOODS SOLD
+
+GROSS PROFIT
+
+OTHER OPERATING EXPENSES
+
+ESTIMATED OPERATING PROFIT
+
+ROI %
+
+Use actual stored values.
+
+Do NOT hardcode dashboard numbers.
+
+Example visual logic:
+
+TOTAL INVESTED
+₹1,85,000
+
+TOTAL REVENUE
+₹2,62,000
+
+CURRENT STOCK VALUE
+₹48,500
+
+COGS
+₹92,000
+
+OTHER EXPENSES
+₹34,000
+
+ESTIMATED OPERATING PROFIT
+₹88,000
+
+ROI
+47.5%
+
+These numbers are examples only.
+
+--------------------------------------------------
+3. VERY IMPORTANT — DEFINE “INVESTED”
+--------------------------------------------------
+
+Do NOT merge every cost into one confusing value.
+
+Show separate investment categories.
+
+TOTAL INVESTED should have a breakdown:
+
+INVENTORY PURCHASES
+
+EQUIPMENT / ONE-TIME COSTS
+
+PACKAGING
+
+TECHNOLOGY
+
+MARKETING
+
+DELIVERY / LOGISTICS
+
+MAINTENANCE
+
+OTHER
+
+Example:
+
+Inventory purchases
+₹90,000
+
+Equipment
+₹25,000
+
+Marketing
+₹15,000
+
+Website / Technology
+₹20,000
+
+Delivery / Logistics
+₹10,000
+
+Other
+₹5,000
+
+Total Invested
+₹1,65,000
+
+Allow categories to be configured.
+
+--------------------------------------------------
+4. PURCHASES — “WHAT HAVE I BOUGHT?”
+--------------------------------------------------
+
+Create a complete Purchase Ledger.
+
+This is one of the most important screens.
+
+The owner should be able to see every purchase.
+
+Columns:
+
+Date
+
+Item
+
+Category
+
+Supplier
+
+Quantity
+
+Unit
+
+Unit Cost
+
+Total Cost
+
+Payment Method optional
+
+Invoice / Reference optional
+
+Stock Received?
+
+Notes
+
+Example:
+
+08 Oct
+Chicken Patties
+Protein
+ABC Foods
+100 pcs
+₹72 / pc
+₹7,200
+
+08 Oct
+Burger Buns
+Bread
+Fresh Bakery
+120 pcs
+₹15 / pc
+₹1,800
+
+08 Oct
+Cheese Slices
+Dairy
+XYZ Foods
+200 pcs
+₹11 / pc
+₹2,200
+
+08 Oct
+Packaging
+Packaging
+PackPro
+150 boxes
+₹8 / box
+₹1,200
+
+The owner should immediately be able to answer:
+
+“What did I buy this month?”
+
+--------------------------------------------------
+5. ADD PURCHASE
+--------------------------------------------------
+
+Button:
+
++ ADD PURCHASE
+
+Fields:
+
+Purchase Date
+
+Item
+
+Category
+
+Supplier
+
+Quantity
+
+Unit
+
+Total Cost
+
+Optional Invoice Number
+
+Optional Note
+
+When saved:
+
+1. Purchase ledger updates
+2. Stock increases
+3. Inventory investment increases
+4. Inventory valuation recalculates
+5. Weighted average cost recalculates
+
+Do NOT require the owner to update these separately.
+
+--------------------------------------------------
+6. INVENTORY INVESTMENT
+--------------------------------------------------
+
+Create:
+
+INVENTORY PURCHASED VALUE
+
+This means:
+
+How much money was spent purchasing stock during selected period.
+
+Also show:
+
+CURRENT STOCK VALUE
+
+This means:
+
+How much unused inventory currently remains.
+
+Also show:
+
+INVENTORY CONSUMED VALUE
+
+This means:
+
+Cost of stock that has already been used.
+
+Example:
+
+Bought stock
+₹80,000
+
+Remaining stock
+₹32,000
+
+Consumed
+₹43,500
+
+Wasted
+₹4,500
+
+This makes the money movement easy to understand.
+
+--------------------------------------------------
+7. STOCK
+--------------------------------------------------
+
+Show all physical stock.
+
+Columns:
+
+Ingredient
+
+Purchased Quantity
+
+Used
+
+Wasted
+
+Current Quantity
+
+Unit Cost
+
+Current Value
+
+Reorder Level
+
+Status
+
+Example:
+
+Chicken Patties
+
+Purchased:
+100
+
+Used:
+64
+
+Wasted:
+3
+
+Remaining:
+33
+
+Average Cost:
+₹72
+
+Remaining Value:
+₹2,376
+
+Status:
+IN STOCK
+
+--------------------------------------------------
+8. STOCK HISTORY
+--------------------------------------------------
+
+Clicking an inventory item should show its full money + stock history.
+
+Example:
+
+CHICKEN PATTIES
+
+Opening:
+0
+
+Purchase:
++100
+₹7,200
+
+Order M041:
+-2
+₹144
+
+Order M042:
+-4
+₹288
+
+Waste:
+-1
+₹72
+
+Purchase:
++50
+₹3,750
+
+Current:
+143
+
+Current value:
+₹____
+
+This creates a proper audit trail.
+
+--------------------------------------------------
+9. COMPLETED ORDERS MUST REDUCE STOCK
+--------------------------------------------------
+
+Connect this to the existing tested pipeline.
+
+Existing:
+
+Customer
+→ Manager
+→ Kitchen
+→ Manager completes order
+
+WHEN ORDER BECOMES COMPLETED:
+
+the system should calculate ingredient usage from the recipe.
+
+Example:
+
+1 Double Smash requires:
+
+2 patties
+1 bun
+2 cheese slices
+20g sauce
+15g pickles
+1 burger box
+
+If customer orders:
+
+2 × Double Smash
+
+inventory movement:
+
+Patties:
+-4
+
+Buns:
+-2
+
+Cheese:
+-4
+
+Sauce:
+-40g
+
+Pickles:
+-30g
+
+Burger Boxes:
+-2
+
+This should happen automatically.
+
+--------------------------------------------------
+10. MENU ITEM COST
+--------------------------------------------------
+
+Calculate cost to produce every menu item.
+
+Example:
+
+DOUBLE SMASH
+
+Selling Price:
+₹399
+
+Patty Cost:
+₹92
+
+Bun:
+₹18
+
+Cheese:
+₹28
+
+Sauce:
+₹9
+
+Pickles:
+₹5
+
+Packaging:
+₹8
+
+TOTAL PRODUCT COST:
+₹160
+
+GROSS PROFIT PER BURGER:
+₹239
+
+FOOD COST:
+40.1%
+
+GROSS MARGIN:
+59.9%
+
+All calculations must come from recipe + inventory cost.
+
+--------------------------------------------------
+11. PRODUCT PROFITABILITY
+--------------------------------------------------
+
+Create a screen:
+
+PRODUCT PROFIT
+
+Table:
+
+Product
+Units Sold
+Revenue
+Cost
+Gross Profit
+Margin
+Average Selling Price
+
+Example:
+
+Double Smash
+85 sold
+₹33,915 revenue
+₹13,600 cost
+₹20,315 profit
+59.9%
+
+Chicken Smash
+73 sold
+₹23,360 revenue
+₹9,490 cost
+₹13,870 profit
+59.4%
+
+Paneer Burger
+42 sold
+...
+
+Allow sorting by:
+
+MOST SOLD
+MOST REVENUE
+MOST PROFIT
+BEST MARGIN
+WORST MARGIN
+
+--------------------------------------------------
+12. REVENUE
+--------------------------------------------------
+
+Show total income generated.
+
+Split by:
+
+Website Orders
+
+Dine-in
+
+Counter
+
+WhatsApp-confirmed Orders
+
+Delivery
+
+Other
+
+Do NOT count a WhatsApp click as revenue.
+
+Only confirmed/completed order data can become revenue.
+
+--------------------------------------------------
+13. SALES SOURCE ANALYSIS
+--------------------------------------------------
+
+Create:
+
+REVENUE BY SOURCE
+
+Example:
+
+Dine-in
+₹82,000
+38%
+
+Website
+₹54,000
+25%
+
+Delivery
+₹45,000
+21%
+
+Counter
+₹21,000
+10%
+
+Other
+₹13,000
+6%
+
+For unsupported real channels:
+
+use DEMO_SYNTHETIC values only in demo mode.
+
+--------------------------------------------------
+14. SALES SCREEN
+--------------------------------------------------
+
+Create a Sales table.
+
+Columns:
+
+Order
+
+Date
+
+Source
+
+Products
+
+Quantity
+
+Revenue
+
+COGS
+
+Gross Profit
+
+Status
+
+Example:
+
+M057
+
+08 Oct
+
+Website
+
+2 × Chicken Smash
+
+Revenue
+₹640
+
+COGS
+₹284
+
+Gross Profit
+₹356
+
+COMPLETED
+
+--------------------------------------------------
+15. OPERATING EXPENSES
+--------------------------------------------------
+
+Not all costs are inventory.
+
+Create separate:
+
+EXPENSES
+
+Examples:
+
+Porter Delivery
+
+Delivery Platform Charges
+
+AI API
+
+Other API Costs
+
+Hosting
+
+Website Maintenance
+
+Advertising
+
+Electricity
+
+Rent
+
+Staff Costs
+
+Equipment Repair
+
+Software
+
+Internet
+
+Packaging Expense
+
+Other
+
+--------------------------------------------------
+16. ADD EXPENSE
+--------------------------------------------------
+
+Button:
+
++ ADD EXPENSE
+
+Fields:
+
+Date
+
+Expense Name
+
+Category
+
+Amount
+
+Recurring?
+
+Recurring Frequency
+
+Vendor optional
+
+Notes optional
+
+Example:
+
+Porter Delivery
+₹145
+Delivery
+
+Hosting
+₹7,000
+Technology
+Monthly
+
+Google Ads
+₹5,000
+Marketing
+
+--------------------------------------------------
+17. RECURRING EXPENSES
+--------------------------------------------------
+
+Support:
+
+Daily
+Weekly
+Monthly
+Yearly
+
+Example:
+
+Hosting:
+₹7,000/month
+
+Maintenance:
+₹3,000/month
+
+AI API estimate:
+₹2,000/month
+
+The selected dashboard date range should allocate/display recurring expenses correctly.
+
+Do not double-count them.
+
+--------------------------------------------------
+18. DELIVERY EXPENSE
+--------------------------------------------------
+
+Allow delivery costs to be attached to individual orders when available.
+
+Example:
+
+Order revenue:
+₹640
+
+Food cost:
+₹284
+
+Delivery cost:
+₹95
+
+Gross contribution after delivery:
+₹261
+
+This makes delivery profitability measurable.
+
+--------------------------------------------------
+19. PROFIT CALCULATIONS
+--------------------------------------------------
+
+Use clear formulas.
+
+SALES REVENUE
+-
+COGS
+=
+GROSS PROFIT
+
+GROSS PROFIT
+-
+DELIVERY COST
+-
+WASTAGE
+-
+OPERATING EXPENSES
+=
+ESTIMATED OPERATING PROFIT
+
+Do NOT call this official accounting net profit unless all accounting costs are covered.
+
+Use:
+
+ESTIMATED OPERATING PROFIT
+
+--------------------------------------------------
+20. ROI
+--------------------------------------------------
+
+Calculate:
+
+ROI =
+Estimated Profit / Total Investment × 100
+
+Also show:
+
+Money Invested
+
+Money Returned Through Revenue
+
+Estimated Profit
+
+ROI %
+
+Example:
+
+Investment
+₹2,00,000
+
+Revenue
+₹2,80,000
+
+Current stock value
+₹35,000
+
+Estimated operating profit
+₹64,000
+
+ROI
+32%
+
+Include tooltip explaining formula.
+
+--------------------------------------------------
+21. INVESTMENT VS RETURN CHART
+--------------------------------------------------
+
+Create a simple chart:
+
+INVESTMENT vs RETURN
+
+Possible series:
+
+Money Invested
+Revenue
+Gross Profit
+Estimated Operating Profit
+
+View by:
+
+Day
+Week
+Month
+
+This should allow the owner to see whether the business is becoming more profitable over time.
+
+--------------------------------------------------
+22. CASH SPEND BREAKDOWN
+--------------------------------------------------
+
+Add:
+
+WHERE YOUR MONEY WENT
+
+Example categories:
+
+Inventory
+45%
+
+Staff
+20%
+
+Technology
+8%
+
+Marketing
+10%
+
+Delivery
+7%
+
+Utilities
+5%
+
+Other
+5%
+
+Use actual data.
+
+--------------------------------------------------
+23. PURCHASE BREAKDOWN
+--------------------------------------------------
+
+Add:
+
+WHAT YOU BOUGHT
+
+Example:
+
+Proteins
+₹32,000
+
+Bread
+₹8,500
+
+Cheese
+₹12,000
+
+Sauces
+₹6,500
+
+Vegetables
+₹4,200
+
+Fries/Sides
+₹10,000
+
+Packaging
+₹7,800
+
+Other
+₹3,000
+
+Clicking category opens purchase details.
+
+--------------------------------------------------
+24. SUPPLIERS
+--------------------------------------------------
+
+Show:
+
+Supplier
+
+What They Supply
+
+Total Purchases
+
+Last Purchase
+
+Average Cost
+
+Example:
+
+ABC Foods
+
+Chicken / Patties
+
+Total Spend:
+₹42,000
+
+Last Purchase:
+08 Oct
+
+This helps identify supplier spending.
+
+--------------------------------------------------
+25. WASTAGE
+--------------------------------------------------
+
+Record wasted inventory.
+
+Fields:
+
+Ingredient
+
+Quantity
+
+Cost
+
+Reason
+
+Date
+
+Reasons:
+
+Spoiled
+
+Expired
+
+Damaged
+
+Cooking Error
+
+Cancelled Order
+
+Overproduction
+
+Other
+
+Wastage should immediately affect:
+
+Current Stock
+
+Inventory Value
+
+Profitability
+
+--------------------------------------------------
+26. WASTAGE MONEY IMPACT
+--------------------------------------------------
+
+Show:
+
+THIS MONTH
+
+Wasted Inventory:
+₹3,420
+
+Estimated profit lost:
+₹____
+
+Most wasted:
+Chicken Patties
+
+This makes wastage financially understandable.
+
+--------------------------------------------------
+27. OWNER HOME DASHBOARD
+--------------------------------------------------
+
+Do not force the owner to open Finance & Inventory every time.
+
+Add a compact Finance summary to the main Owner overview.
+
+Show:
+
+Revenue
+
+Investment
+
+Gross Profit
+
+Estimated Operating Profit
+
+Current Stock Value
+
+Low Stock
+
+Then:
+
+VIEW FINANCE & INVENTORY →
+
+--------------------------------------------------
+28. OWNER DAILY BUSINESS SUMMARY
+--------------------------------------------------
+
+Create a simple block like:
+
+TODAY
+
+Sales Revenue
+₹18,200
+
+Food Cost
+₹6,850
+
+Gross Profit
+₹11,350
+
+Delivery
+₹1,200
+
+Other Expenses
+₹1,450
+
+Wastage
+₹280
+
+Estimated Operating Profit
+₹8,420
+
+Orders
+47
+
+This is the type of summary a restaurant owner can understand immediately.
+
+--------------------------------------------------
+29. MONTHLY SUMMARY
+--------------------------------------------------
+
+Also support:
+
+THIS MONTH
+
+Total Investment
+
+Inventory Purchased
+
+Total Sales
+
+COGS
+
+Gross Profit
+
+Expenses
+
+Estimated Profit
+
+ROI
+
+Current Inventory Value
+
+--------------------------------------------------
+30. DATE FILTERS
+--------------------------------------------------
+
+Support:
+
+Today
+Yesterday
+7 Days
+30 Days
+This Month
+Last Month
+Custom
+
+Important:
+
+CURRENT STOCK is not date-based.
+
+Purchases, sales, revenue, expenses and profit are date-range based.
+
+--------------------------------------------------
+31. PROFITABILITY BY PRODUCT
+--------------------------------------------------
+
+Owner should answer:
+
+“What should I push more?”
+
+Show:
+
+HIGH PROFIT
+HIGH SALES
+
+BEST PRODUCTS
+
+Also:
+
+HIGH SALES
+LOW MARGIN
+
+and:
+
+LOW SALES
+HIGH MARGIN
+
+This creates useful menu decisions.
+
+--------------------------------------------------
+32. PROFITABILITY BY SALES SOURCE
+--------------------------------------------------
+
+Owner should also know:
+
+Website orders:
+Revenue
+COGS
+Delivery fees
+Profit
+
+Dine-in:
+Revenue
+COGS
+Profit
+
+Delivery:
+Revenue
+COGS
+Delivery/API/platform charges
+Profit
+
+This is very important.
+
+High revenue does NOT always mean high profit.
+
+--------------------------------------------------
+33. RECOMMENDED MAIN SCREEN STRUCTURE
+--------------------------------------------------
+
+FINANCE & INVENTORY
+
+------------------------------------------------
+
+TOTAL INVESTED
+₹____
+
+TOTAL REVENUE
+₹____
+
+EST. OPERATING PROFIT
+₹____
+
+ROI
+____%
+
+------------------------------------------------
+
+CURRENT STOCK VALUE
+₹____
+
+INVENTORY PURCHASED
+₹____
+
+INVENTORY USED
+₹____
+
+WASTAGE
+₹____
+
+------------------------------------------------
+
+INVESTMENT VS RETURN
+[chart]
+
+------------------------------------------------
+
+WHERE MONEY WENT
+[breakdown]
+
+------------------------------------------------
+
+TOP PROFITABLE PRODUCTS
+[table]
+
+------------------------------------------------
+
+LOW STOCK
+[alerts]
+
+------------------------------------------------
+
+RECENT PURCHASES
+[table]
+
+------------------------------------------------
+
+RECENT EXPENSES
+[table]
+
+--------------------------------------------------
+34. MANAGER
+--------------------------------------------------
+
+Manager can handle:
+
+Stock
+
+Purchases
+
+Wastage
+
+Availability
+
+Stock adjustments
+
+Manager should NOT necessarily see:
+
+Overall business investment
+
+Owner ROI
+
+Full profit
+
+Complete expense structure
+
+Keep sensitive financial analytics primarily Owner-only.
+
+--------------------------------------------------
+35. KITCHEN
+--------------------------------------------------
+
+Kitchen sees only operational stock information.
+
+Example:
+
+Chicken Patties
+LOW
+
+or:
+
+Chicken Smash
+UNAVAILABLE
+
+No profit figures.
+
+No supplier costs.
+
+--------------------------------------------------
+36. DEMO DATA
+--------------------------------------------------
+
+Seed realistic financial data so every view is usable.
+
+Seed:
+
+Purchases
+
+Stock
+
+Expenses
+
+Suppliers
+
+Completed Orders
+
+Different Revenue Sources
+
+Wastage
+
+Technology Costs
+
+Delivery Costs
+
+DO NOT make the business unrealistically profitable.
+
+Make numbers internally consistent.
+
+All synthetic financial data must be internally tagged:
+
+DEMO_SYNTHETIC
+
+--------------------------------------------------
+37. CONNECTION TO EXISTING ORDER PIPELINE
+--------------------------------------------------
+
+Do not create fake standalone sales.
+
+The order that already flows through:
+
+Customer
+→ Manager
+→ Kitchen
+→ Completed
+
+must automatically become:
+
+SALE
+↓
+REVENUE
+↓
+INVENTORY CONSUMPTION
+↓
+COGS
+↓
+PRODUCT PROFIT
+↓
+OWNER PROFITABILITY
+
+This connection is the most important requirement.
+
+--------------------------------------------------
+38. EXAMPLE LIVE DEMO
+--------------------------------------------------
+
+Before:
+
+Chicken Patties
+50
+
+Cash invested in patties:
+₹3,500
+
+Customer orders:
+
+2 Chicken Smash
+
+Manager accepts
+
+Kitchen prepares
+
+Manager completes
+
+After:
+
+Chicken Patties
+48
+
+Stock consumed value:
+₹140
+
+Website sales:
++₹640
+
+COGS:
++₹___
+
+Gross profit:
++₹___
+
+Product units sold:
++2
+
+Owner profitability updates automatically.
+
+This must work live.
+
+--------------------------------------------------
+39. DO NOT DOUBLE COUNT INVESTMENT
+--------------------------------------------------
+
+Be extremely careful.
+
+A stock purchase is:
+
+cash invested / purchase spend
+
+But stock remaining still has value.
+
+When stock is consumed:
+
+it becomes COGS.
+
+Do NOT count:
+
+purchase expense + COGS
+
+as two different losses in the same profit calculation.
+
+Purchases affect inventory/cash investment.
+
+COGS affects profit when inventory is sold/consumed.
+
+This accounting distinction is critical.
+
+--------------------------------------------------
+40. FINANCIAL LOGIC
+--------------------------------------------------
+
+Keep two concepts separate:
+
+CASH / INVESTMENT VIEW
+
+“How much money did I spend?”
+
+and:
+
+PROFITABILITY VIEW
+
+“How much did it cost to produce what I sold?”
+
+This avoids incorrect profit calculations.
+
+--------------------------------------------------
+41. TESTS
+--------------------------------------------------
+
+Add automated tests for:
+
+Purchase recorded
+
+Stock increases
+
+Investment increases
+
+Weighted average cost works
+
+Completed order decreases stock
+
+COGS generated
+
+Revenue generated
+
+Gross profit generated
+
+Operating expense reduces estimated profit
+
+Wastage reduces stock/value
+
+ROI formula
+
+Revenue by source
+
+Product profit
+
+Supplier spend
+
+Date filters
+
+No double-counting stock purchase + COGS
+
+No duplicate inventory deduction
+
+Existing customer-manager-kitchen-owner pipeline still works
+
+--------------------------------------------------
+42. FINAL BROWSER QA
+--------------------------------------------------
+
+Perform actual browser workflow:
+
+1. Reset demo
+
+2. Owner:
+record current investment, inventory and profit metrics
+
+3. Add purchase:
+50 Chicken Patties
+₹3,500
+
+4. Verify:
+purchase ledger updates
+stock increases
+investment increases
+inventory value increases
+
+5. Customer:
+place 2 × Chicken Smash website order
+
+6. Manager accepts
+
+7. Kitchen prepares
+
+8. Kitchen marks ready
+
+9. Manager completes
+
+10. Owner:
+verify:
+sales revenue increases
+units sold increases
+inventory decreases
+COGS increases
+gross profit increases
+estimated operating profit recalculates
+
+11. Add delivery expense
+
+12. Verify estimated operating profit decreases
+
+13. Record wastage
+
+14. Verify:
+stock decreases
+wastage value increases
+profitability recalculates
+
+15. Refresh page
+
+16. Verify all values persist
+
+17. Check browser console
+
+Must have:
+0 uncaught errors.
+
+--------------------------------------------------
+FINAL OBJECTIVE
+--------------------------------------------------
+
+The Owner should be able to open this system and answer:
+
+HOW MUCH MONEY HAVE I INVESTED?
+
+WHAT DID I BUY?
+
+WHO DID I BUY IT FROM?
+
+HOW MUCH STOCK DO I HAVE?
+
+HOW MUCH STOCK HAVE I USED?
+
+HOW MUCH DID I WASTE?
+
+HOW MUCH DID I SELL?
+
+WHERE DID THE SALES COME FROM?
+
+WHAT DID THOSE SALES COST ME?
+
+WHAT IS MY GROSS PROFIT?
+
+WHAT OTHER EXPENSES DID I HAVE?
+
+WHAT PROFIT AM I ACTUALLY MAKING?
+
+WHAT IS MY ROI?
+
+WHICH MENU ITEMS MAKE THE MOST MONEY?
+
+WHERE AM I LOSING MONEY?
+
+WHAT SHOULD I REORDER?
+
+Build the system around these questions.
+
+It should feel like a restaurant owner’s financial command center rather than a generic inventory table.

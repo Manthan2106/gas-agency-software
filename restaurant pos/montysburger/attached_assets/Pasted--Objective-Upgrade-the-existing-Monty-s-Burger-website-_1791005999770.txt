@@ -1,0 +1,112 @@
+## Objective
+
+Upgrade the existing Monty’s Burger website for **Google SEO + local SEO + AI/GEO visibility**, so Monty’s has a better chance of appearing when people search on Google or ask ChatGPT, Gemini, Copilot, or other AI search systems questions related to burgers/restaurants in Vadodara.
+
+### 1. Audit First
+Before changing anything, inspect the complete existing website, routes, content, menu data, ordering system, animations and current metadata.
+
+**Do not redesign the website or break any existing functionality.**
+
+### 2. Technical SEO
+Implement/fix:
+- Unique SEO title + meta description for every public page
+- Correct H1/H2/H3 structure
+- Canonical URLs
+- Semantic HTML
+- Image alt text
+- Open Graph/social metadata
+- `sitemap.xml`
+- `robots.txt`
+- Clean crawlable URLs
+- Mobile SEO
+- Performance/Core Web Vitals
+- Internal linking
+- 404/redirect handling
+
+### 3. Local SEO
+Clearly establish Monty’s Burger as a **Vadodara burger/smash-burger restaurant**.
+
+Use the verified business information already available in the project. Never invent addresses, opening hours, phone numbers, prices or other business information.
+
+Create/optimize relevant searchable content around genuine intents such as:
+- Smash burgers in Vadodara
+- Burger restaurant in Vadodara
+- Homegrown smash burgers
+- Burger delivery/order in Vadodara
+- Monty’s Burger menu
+- Relevant location-based searches
+
+Do this naturally. **No keyword stuffing.**
+
+### 4. Structured Data
+Implement valid JSON-LD where applicable:
+- Restaurant / LocalBusiness
+- Organization
+- Menu
+- Product
+- Offer
+- BreadcrumbList
+
+Connect verified social profiles using `sameAs`.
+
+### 5. AI / GEO Optimization
+Structure important pages so AI search engines can easily understand:
+- What Monty’s Burger is
+- What it sells
+- Where it operates
+- Menu/products
+- Prices where verified
+- What makes the brand different
+- Ordering options
+- Locations
+- FAQs
+- Contact information
+
+Important information must exist as crawlable HTML text and not only inside images, videos or animations.
+
+Do not block legitimate search crawlers, including **OAI-SearchBot**, unless explicitly required.
+
+### 6. Search-Intent Content
+Improve existing pages and create new pages only where genuinely useful.
+
+Potential structure:
+
+`/menu`  
+`/menu/[product]`  
+`/locations`  
+`/about`  
+`/offers`  
+`/faq`
+
+Product pages should contain crawlable product name, description, price, ingredients/details where available and ordering CTA.
+
+### 7. Search Engine Setup
+Prepare the website for:
+- Google Search Console
+- Bing Webmaster Tools
+- IndexNow
+- Google Analytics / existing analytics
+
+Do not fake verification if account access is unavailable. Clearly report what requires manual owner access.
+
+### 8. Measurement
+Track:
+- Organic visitors
+- Search landing pages
+- Menu/product views
+- Add-to-cart
+- Orders
+- Contact/WhatsApp clicks
+- AI/search referral traffic where identifiable
+
+### Final Requirement
+
+The target is:
+
+**Customer searches/asks about burgers in Vadodara → Google/AI understands Monty’s → Monty’s becomes eligible to appear as a relevant result/source → customer visits website → menu/order → conversion.**
+
+SEO/GEO improvements must be integrated into the existing Monty’s website **without reducing its current visual quality, animations, ordering experience, dashboards or functionality.**
+
+After implementation, provide a short report containing:
+
+**Implemented → Still Required → Needs Business Owner Access → Recommended Next Steps.**

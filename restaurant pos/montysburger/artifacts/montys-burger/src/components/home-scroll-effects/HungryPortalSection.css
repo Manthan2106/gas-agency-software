@@ -1,0 +1,119 @@
+.monty-portal {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #5c1a2e;
+  color: #f5edd4;
+}
+
+.monty-portal *, .monty-portal *::before, .monty-portal *::after { box-sizing: border-box; }
+.monty-portal__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.monty-portal__stage { position: relative; height: 100%; overflow: hidden; }
+.monty-portal__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform;
+}
+.monty-portal__tone {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #e8a020 0%, #a94d27 48%, #5c1a2e 100%);
+  mix-blend-mode: color;
+  opacity: 0;
+  pointer-events: none;
+}
+.monty-portal__panel {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    radial-gradient(rgba(245, 237, 212, .065) .7px, transparent .7px) 0 0 / 8px 8px,
+    #5c1a2e;
+  will-change: transform;
+}
+.monty-portal__panel--left { left: 0; }
+.monty-portal__panel--right { right: 0; }
+.monty-portal__word {
+  position: absolute;
+  top: 50%;
+  display: block;
+  white-space: nowrap;
+  font: 800 clamp(9rem, 18vw, 26rem)/.8 'Playfair Display', Georgia, serif;
+  letter-spacing: -.095em;
+  transform: translateY(-52%);
+}
+.monty-portal__word--left { right: -.01em; }
+.monty-portal__word--right { left: -.01em; }
+.monty-portal__word--right span { color: #e8a020; font-style: italic; }
+.monty-portal__dot {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  width: clamp(9px, 1.1vw, 17px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e8a020;
+  pointer-events: none;
+  will-change: transform;
+}
+.monty-portal__dot--a { left: calc(50% - 22px); }
+.monty-portal__dot--b { left: calc(50% + 12px); }
+.monty-portal__secondary {
+  position: absolute;
+  z-index: 1;
+  width: min(25vw, 340px);
+  aspect-ratio: 1.23;
+  opacity: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(26, 10, 8, .35);
+  will-change: transform, opacity;
+}
+.monty-portal__secondary img { width: 100%; height: 100%; object-fit: cover; }
+.monty-portal__secondary--chicken { left: 4%; bottom: 9%; transform: rotate(-7deg); }
+.monty-portal__secondary--fries { right: 5%; top: 9%; transform: rotate(7deg); }
+.monty-portal__static { display: none; }
+
+@media (max-width: 699px) {
+  .monty-portal__image { object-position: 52% center; }
+  .monty-portal__word { font-size: clamp(65px, 16vw, 110px); letter-spacing: -.09em; }
+  .monty-portal__dot { width: 9px; }
+  .monty-portal__dot--a { left: calc(50% - 15px); }
+  .monty-portal__dot--b { left: calc(50% + 6px); }
+  .monty-portal__secondary { width: 36vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monty-portal { height: auto; overflow: visible; }
+  .monty-portal__stage { display: none; }
+  .monty-portal__static { display: block; }
+  .monty-portal__static-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42svh;
+    padding: 24px;
+    background: #5c1a2e;
+    font: 800 clamp(56px, 15vw, 220px)/.85 'Playfair Display', Georgia, serif;
+    letter-spacing: -.09em;
+    white-space: nowrap;
+  }
+  .monty-portal__static-title span { color: #e8a020; font-style: italic; }
+  .monty-portal__static img { display: block; width: 100%; height: 55svh; object-fit: cover; }
+}

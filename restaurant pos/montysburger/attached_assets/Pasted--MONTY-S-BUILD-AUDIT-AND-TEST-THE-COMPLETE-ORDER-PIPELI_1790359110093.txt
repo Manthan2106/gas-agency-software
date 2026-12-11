@@ -1,0 +1,1812 @@
+# MONTY’S — BUILD, AUDIT AND TEST THE COMPLETE ORDER PIPELINE
+
+Continue from the CURRENT Monty’s project.
+
+Do NOT redesign the public website.
+
+Do NOT change the approved visual direction unless a UI component required for this workflow is missing.
+
+The immediate objective is:
+
+> **Make one complete end-to-end restaurant order workflow genuinely work across the customer website, Manager Desk, Kitchen Desk and Owner Dashboard.**
+
+We need this workflow to be reliable enough that later we can record a product demonstration video without manually faking state changes.
+
+---
+
+# 0. IMPORTANT — AUDIT BEFORE CODING
+
+Do NOT immediately start implementing new components.
+
+First inspect the existing project and determine what already exists.
+
+Audit:
+
+```text
+Public restaurant website
+Menu
+menu.json
+Product detail
+Cart
+Ask Monty
+WhatsApp handoff
+
+Owner Dashboard
+/owner-demo?demo=1
+
+Manager Desk
+/manager-demo?demo=1
+
+Kitchen
+/kitchen-demo?demo=1
+
+Analytics/event system
+Demo data
+Local storage/state
+Order-related components
+Notifications
+Availability state
+Existing tests
+```
+
+Create a temporary implementation checklist containing:
+
+```text
+EXISTS
+PARTIAL
+MISSING
+BROKEN
+```
+
+for every requirement below.
+
+Then:
+
+* preserve components that already work
+* repair partial components
+* create only missing components
+* remove duplicate implementations
+* use one shared source of truth
+
+Do NOT build parallel versions of systems that already exist.
+
+---
+
+# 1. FINAL REQUIRED PIPELINE
+
+The finished workflow must work like this:
+
+```text
+CUSTOMER OPENS WEBSITE
+        ↓
+BROWSES MENU
+        ↓
+SELECTS PRODUCT
+        ↓
+ADDS PRODUCT TO CART
+        ↓
+ADJUSTS QUANTITY
+        ↓
+REVIEWS CART
+        ↓
+PLACES ORDER ON WEBSITE
+        ↓
+ORDER CREATED
+        ↓
+MANAGER DESK RECEIVES NEW ORDER
+        ↓
+MANAGER ACCEPTS ORDER
+        ↓
+ORDER APPEARS IN KITCHEN
+        ↓
+KITCHEN STARTS PREPARATION
+        ↓
+KITCHEN MARKS ORDER READY
+        ↓
+CUSTOMER IS NOTIFIED
+        ↓
+MANAGER SEES READY ORDER
+        ↓
+MANAGER MARKS ORDER COMPLETED
+        ↓
+CUSTOMER SEES COMPLETED STATUS
+        ↓
+OWNER DASHBOARD RECEIVES COMPLETED ORDER DATA
+        ↓
+OWNER ANALYTICS RECALCULATE
+        ↓
+AI / ANALYTICS INSIGHTS USE THE NEW DATA
+```
+
+This must be one continuous real demo flow.
+
+No manually changing JSON between steps.
+
+---
+
+# 2. CUSTOMER MUST NOW BE ABLE TO ORDER ON THE WEBSITE
+
+The current website previously stopped around menu/WhatsApp intent.
+
+Extend it.
+
+The customer must now be able to:
+
+```text
+Add to Cart
+View Cart
+Change Quantity
+Remove Item
+Review Total
+Place Order
+Track Order
+```
+
+WhatsApp can remain as an alternative conversion path.
+
+Do NOT remove it.
+
+The system should now support:
+
+```text
+Website Order
+OR
+WhatsApp Handoff
+```
+
+as two distinct actions.
+
+---
+
+# 3. CART
+
+Audit whether a proper cart already exists.
+
+If missing or incomplete, create:
+
+```text
+CartProvider
+or
+CartStore
+```
+
+Required functionality:
+
+```text
+addItem()
+removeItem()
+incrementQuantity()
+decrementQuantity()
+clearCart()
+getSubtotal()
+getItemCount()
+```
+
+Use menu data from the existing:
+
+```text
+menu.json
+```
+
+Do NOT duplicate menu information inside the cart.
+
+Store references using:
+
+```text
+menuItemId
+```
+
+where possible.
+
+---
+
+# 4. ADD TO CART
+
+Every available orderable item should have:
+
+```text
+ADD TO ORDER
+```
+
+or the existing equivalent.
+
+When clicked:
+
+* add product to cart
+* provide subtle confirmation
+* update cart count
+* preserve customer scroll position
+
+Do not navigate away unnecessarily.
+
+---
+
+# 5. CART UI
+
+Provide:
+
+```text
+Cart drawer
+```
+
+or:
+
+```text
+/cart
+```
+
+depending on current architecture.
+
+Required:
+
+```text
+Product image
+Name
+Price
+Quantity
+Subtotal
+Remove
+Cart subtotal
+Place Order
+```
+
+If notes are supported, allow:
+
+```text
+Order note
+```
+
+but don't make it mandatory.
+
+---
+
+# 6. DEMO CHECKOUT
+
+Because this is still a prototype, do NOT integrate real payment unless it already exists.
+
+Build a simple:
+
+```text
+DEMO CHECKOUT
+```
+
+Collect only what is needed.
+
+Suggested:
+
+```text
+Customer display name
+Order type
+Optional table/token info
+Optional note
+```
+
+Do not collect unnecessary personal information.
+
+For demo recording, allow fast checkout.
+
+Recommended order methods:
+
+```text
+Pickup
+Dine-in
+```
+
+Only include delivery if properly supported.
+
+---
+
+# 7. PLACE ORDER
+
+Button:
+
+```text
+PLACE ORDER
+```
+
+must genuinely create an order record.
+
+After creation:
+
+* clear cart
+* generate order ID
+* generate readable token number
+* persist order
+* create analytics event
+* navigate/show tracking UI
+
+Example:
+
+```text
+Order ID:
+ORD-DEMO-1042
+
+Token:
+M042
+```
+
+---
+
+# 8. ORDER DATA MODEL
+
+Use ONE shared order model.
+
+Recommended:
+
+```ts
+type OrderStatus =
+  | "PLACED"
+  | "ACCEPTED"
+  | "PREPARING"
+  | "READY"
+  | "COMPLETED"
+  | "CANCEL_REQUESTED"
+  | "CANCELLED";
+```
+
+Order:
+
+```ts
+type Order = {
+  id: string;
+  tokenNumber: string;
+
+  createdAt: string;
+  updatedAt: string;
+
+  customerName?: string;
+
+  source:
+    | "website"
+    | "counter"
+    | "whatsapp_demo";
+
+  orderType:
+    | "pickup"
+    | "dine_in";
+
+  status: OrderStatus;
+
+  items: {
+    menuItemId: string;
+    name: string;
+    quantity: number;
+    unitPrice: number;
+    subtotal: number;
+    notes?: string;
+  }[];
+
+  subtotal: number;
+  total: number;
+
+  notes?: string;
+
+  acceptedAt?: string;
+  preparationStartedAt?: string;
+  readyAt?: string;
+  completedAt?: string;
+
+  managerAcceptedBy?: string;
+
+  cancellationReason?: string;
+
+  dataStatus:
+    | "DEMO"
+    | "PRODUCTION";
+};
+```
+
+Do not store fabricated sensitive customer information.
+
+---
+
+# 9. SHARED STATE — CRITICAL
+
+Customer, Manager, Kitchen and Owner must all read/write from the SAME order source.
+
+Do NOT maintain separate fake lists.
+
+Preferred hierarchy:
+
+## Best
+
+Existing backend/database if project already has one.
+
+## Acceptable demo fallback
+
+Shared local demo order store.
+
+If staying browser-local, support cross-tab updates using:
+
+```text
+BroadcastChannel
+```
+
+and/or:
+
+```text
+storage event
+```
+
+so that:
+
+```text
+Customer tab
+Manager tab
+Kitchen tab
+Owner tab
+```
+
+update quickly during a demonstration.
+
+---
+
+# 10. CREATE ONE ORDER SERVICE
+
+Create an abstraction:
+
+```text
+OrderRepository
+```
+
+or:
+
+```text
+OrderService
+```
+
+Example methods:
+
+```text
+createOrder()
+
+getOrder()
+
+getOrders()
+
+updateOrderStatus()
+
+acceptOrder()
+
+startPreparation()
+
+markReady()
+
+completeOrder()
+
+requestCancellation()
+
+approveCancellation()
+
+denyCancellation()
+```
+
+All interfaces should use this service.
+
+No page should manually manipulate unrelated order arrays.
+
+---
+
+# 11. CUSTOMER ORDER TRACKING
+
+After the customer places the order, show:
+
+```text
+/order/[orderId]
+```
+
+or an equivalent order-tracking screen.
+
+Display:
+
+```text
+Order received
+↓
+Accepted
+↓
+Preparing
+↓
+Ready
+↓
+Completed
+```
+
+Highlight current status.
+
+Example:
+
+```text
+M042
+
+YOUR ORDER IS BEING PREPARED
+```
+
+---
+
+# 12. CUSTOMER STATUS UPDATES
+
+The customer should see status updates automatically.
+
+Example:
+
+Manager accepts:
+
+```text
+Order accepted.
+The kitchen will start shortly.
+```
+
+Kitchen starts:
+
+```text
+Your order is being prepared.
+```
+
+Kitchen marks ready:
+
+```text
+YOUR ORDER IS READY.
+```
+
+Manager completes:
+
+```text
+Order completed.
+Enjoy your meal.
+```
+
+Do not require the customer to refresh manually.
+
+For demo mode use:
+
+```text
+BroadcastChannel
+```
+
+or shared realtime state.
+
+---
+
+# 13. CUSTOMER NOTIFICATION
+
+When Kitchen marks an order:
+
+```text
+READY
+```
+
+the customer should receive a visible notification.
+
+Implement an in-app notification/toast.
+
+Example:
+
+```text
+🍔 ORDER M042 IS READY
+
+Your Monty’s order is ready for pickup.
+```
+
+If browser notifications are already supported and permission is granted, they can optionally be used.
+
+But do NOT require browser notification permission.
+
+The in-page notification must always work.
+
+---
+
+# 14. MANAGER DESK
+
+Route:
+
+```text
+/manager-demo?demo=1
+```
+
+When an order is created from the customer website, it must automatically appear under:
+
+```text
+NEW ORDERS
+```
+
+Example:
+
+```text
+M042
+
+1 × Double Smash
+1 × Crinkle Fries
+
+₹___
+
+Source:
+Website
+
+Age:
+00:24
+
+[ ACCEPT ORDER ]
+```
+
+---
+
+# 15. MANAGER ACCEPTANCE
+
+Manager clicks:
+
+```text
+ACCEPT ORDER
+```
+
+Then:
+
+```text
+PLACED
+→
+ACCEPTED
+```
+
+Record:
+
+```text
+acceptedAt
+```
+
+Generate event:
+
+```text
+manager_order_accepted
+```
+
+The customer should see:
+
+```text
+ORDER ACCEPTED
+```
+
+---
+
+# 16. ACCEPTED ORDER → KITCHEN
+
+Once accepted:
+
+the order must appear on:
+
+```text
+/kitchen-demo?demo=1
+```
+
+Do NOT send website orders directly into Kitchen before Manager acceptance.
+
+Pipeline must be:
+
+```text
+Customer
+→
+Manager
+→
+Kitchen
+```
+
+This demonstrates operational control.
+
+---
+
+# 17. KITCHEN NEW ORDER
+
+Kitchen card:
+
+```text
+M042
+
+NEW
+
+1 × DOUBLE SMASH
+1 × CRINKLE FRIES
+
+Customer note if any
+
+[ START PREPARATION ]
+```
+
+Use large operational UI.
+
+---
+
+# 18. KITCHEN STARTS PREPARATION
+
+Kitchen presses:
+
+```text
+START PREPARATION
+```
+
+Then:
+
+```text
+ACCEPTED
+→
+PREPARING
+```
+
+Record:
+
+```text
+preparationStartedAt
+```
+
+Emit:
+
+```text
+kitchen_preparation_started
+```
+
+Customer tracking updates immediately.
+
+Manager Desk also updates immediately.
+
+---
+
+# 19. KITCHEN COMPLETES PREPARATION
+
+Kitchen presses:
+
+```text
+MARK READY
+```
+
+Then:
+
+```text
+PREPARING
+→
+READY
+```
+
+Record:
+
+```text
+readyAt
+```
+
+Emit:
+
+```text
+kitchen_order_ready
+```
+
+This triggers:
+
+```text
+customer notification
+```
+
+and:
+
+```text
+manager ready queue
+```
+
+---
+
+# 20. CUSTOMER READY EXPERIENCE
+
+Customer screen should update to:
+
+```text
+ORDER READY
+```
+
+Use a noticeable but tasteful state.
+
+Example:
+
+```text
+M042
+
+READY FOR PICKUP
+
+Your order is ready.
+```
+
+Provide notification sound only if already enabled/appropriate.
+
+Do not autoplay an aggressive alert.
+
+---
+
+# 21. MANAGER READY QUEUE
+
+Manager should see the order under:
+
+```text
+READY
+```
+
+with:
+
+```text
+[ COMPLETE ORDER ]
+```
+
+Manager is responsible for final completion.
+
+Kitchen should not mark an order COMPLETED.
+
+---
+
+# 22. MANAGER COMPLETES ORDER
+
+Manager clicks:
+
+```text
+COMPLETE ORDER
+```
+
+Then:
+
+```text
+READY
+→
+COMPLETED
+```
+
+Record:
+
+```text
+completedAt
+```
+
+Emit:
+
+```text
+manager_order_completed
+```
+
+The order leaves active queues.
+
+---
+
+# 23. CUSTOMER COMPLETED STATUS
+
+Customer tracking should update:
+
+```text
+ORDER COMPLETED
+```
+
+Example:
+
+```text
+Thanks for ordering from Monty’s.
+```
+
+Do not immediately destroy the order-tracking page.
+
+Keep final summary visible.
+
+---
+
+# 24. OWNER DASHBOARD INTEGRATION
+
+Route:
+
+```text
+/owner-demo?demo=1
+```
+
+Completed orders must feed owner analytics.
+
+Do not manually add static numbers.
+
+The completed website order should update:
+
+```text
+Completed Orders
+Revenue / Demo Revenue
+Units Sold
+Average Order Value
+Menu Performance
+Product Quantity
+Order Source
+Completion Rate
+Prep Time
+```
+
+where applicable.
+
+---
+
+# 25. OWNER — COMPLETED ORDER LOG
+
+Add or verify a section such as:
+
+```text
+Completed Orders
+```
+
+Example:
+
+```text
+M042
+
+Double Smash ×1
+Crinkle Fries ×1
+
+Source:
+Website
+
+Prep Time:
+7m 42s
+
+Completed:
+23:18
+```
+
+---
+
+# 26. ANALYTICS MUST USE REAL DEMO EVENTS
+
+For newly created orders during the demo, calculate metrics from actual generated order data.
+
+Do NOT simply increment random UI numbers.
+
+Example:
+
+```text
+completedOrders =
+orders.filter(status === "COMPLETED").length
+```
+
+Example:
+
+```text
+revenue =
+sum(completedOrder.total)
+```
+
+Example:
+
+```text
+averageOrderValue =
+revenue / completedOrders
+```
+
+---
+
+# 27. PRODUCT PERFORMANCE
+
+Every completed order should contribute to:
+
+```text
+Product Orders
+Units Sold
+Product Revenue
+Average Quantity
+```
+
+Example:
+
+```text
+Double Smash
+Units sold: +1
+```
+
+immediately after the demo order completes.
+
+---
+
+# 28. OPERATIONAL ANALYTICS
+
+Calculate:
+
+```text
+Order acceptance time
+
+Preparation time
+
+Ready-to-completed time
+
+Total fulfillment time
+```
+
+Definitions:
+
+```text
+acceptanceTime =
+acceptedAt - createdAt
+```
+
+```text
+prepTime =
+readyAt - preparationStartedAt
+```
+
+```text
+fulfillmentTime =
+completedAt - createdAt
+```
+
+---
+
+# 29. OWNER INSIGHTS
+
+After completed orders exist, derive useful insights from the stored data.
+
+Examples:
+
+```text
+Most ordered item
+
+Most valuable product
+
+Average order value
+
+Average preparation time
+
+Order volume by hour
+
+Website vs other source
+
+Completion rate
+
+Cancellation rate
+```
+
+Only display insights that have enough data.
+
+Do NOT invent conclusions unsupported by the demo records.
+
+---
+
+# 30. ANALYSIS OF NEWLY ADDED DATA
+
+This is important for the later video.
+
+When the demonstration order becomes COMPLETED:
+
+Owner Dashboard should visibly update analysis.
+
+Example:
+
+```text
+NEW COMPLETED ORDER
+
+Double Smash
++1 unit sold
+```
+
+Then analytics update:
+
+```text
+Completed Orders
+14 → 15
+```
+
+```text
+Website Orders
+8 → 9
+```
+
+and product performance updates.
+
+If the new data materially changes an insight, update it.
+
+Example:
+
+```text
+Double Smash is currently the most ordered product in the demo dataset.
+```
+
+Only show this if it is actually true.
+
+---
+
+# 31. ACTIVITY TIMELINE
+
+Create a unified timeline.
+
+For the same order:
+
+```text
+23:02:10
+Order M042 placed from website
+
+23:02:32
+Manager accepted M042
+
+23:03:05
+Kitchen started M042
+
+23:09:48
+Kitchen marked M042 ready
+
+23:11:20
+Manager completed M042
+```
+
+This should be visible in Manager and/or Owner activity.
+
+---
+
+# 32. EVENTS
+
+Extend analytics with:
+
+```text
+cart_item_added
+
+cart_item_removed
+
+cart_quantity_changed
+
+checkout_started
+
+website_order_placed
+
+manager_order_accepted
+
+kitchen_preparation_started
+
+kitchen_order_ready
+
+customer_ready_notification
+
+manager_order_completed
+
+order_completed
+
+owner_analytics_updated
+```
+
+---
+
+# 33. EVENT PRIVACY
+
+Preserve existing privacy-minded analytics.
+
+Do NOT store:
+
+* full AI question text
+* unnecessary personal details
+* menu search text unless existing privacy rules allow it
+* customer phone number unless required
+
+For order analytics store mainly:
+
+```text
+orderId
+product IDs
+quantities
+timestamps
+status
+source
+totals
+```
+
+---
+
+# 34. WEBSITE ORDER vs WHATSAPP
+
+Clearly distinguish:
+
+```text
+Website Order
+```
+
+from:
+
+```text
+WhatsApp Handoff
+```
+
+A WhatsApp handoff is not automatically a confirmed order.
+
+Do not count WhatsApp handoffs as completed orders.
+
+---
+
+# 35. MENU AVAILABILITY
+
+Before adding to cart and before placing order:
+
+verify item availability.
+
+If Manager marks an item unavailable:
+
+customer cannot place a new website order for it.
+
+Show:
+
+```text
+Currently unavailable
+```
+
+If an item becomes unavailable while already in the cart:
+
+warn customer during checkout and prevent submission until resolved.
+
+---
+
+# 36. ORDER VALIDATION
+
+Before createOrder():
+
+validate:
+
+```text
+Cart is not empty
+Products exist
+Products are available
+Quantity > 0
+Price comes from trusted menu data
+Total is recalculated
+```
+
+Never trust a price stored only in client UI state.
+
+---
+
+# 37. DEMO RESET
+
+Keep/create:
+
+```text
+Reset Demo
+```
+
+Reset should restore:
+
+* initial demo orders
+* analytics
+* availability
+* operational state
+
+but preserve website assets/design.
+
+Ask for confirmation.
+
+---
+
+# 38. SPECIAL VIDEO DEMO MODE
+
+Prepare the system for later recording.
+
+Use:
+
+```text
+?demo=1
+```
+
+The workflow should be deterministic.
+
+Example demo sequence should always be possible:
+
+```text
+Open site
+↓
+Add Double Smash
+↓
+Add Crinkle Fries
+↓
+Place Order
+↓
+Manager accepts
+↓
+Kitchen starts
+↓
+Kitchen ready
+↓
+Customer notified
+↓
+Manager completes
+↓
+Owner analytics updates
+```
+
+Do NOT autoplay these actions.
+
+They must happen from actual clicks during recording.
+
+---
+
+# 39. ROLE SWITCHER
+
+In demo mode only, provide a discreet role switcher:
+
+```text
+Customer
+Manager
+Kitchen
+Owner
+```
+
+Links:
+
+```text
+Customer
+/
+
+Manager
+/manager-demo?demo=1
+
+Kitchen
+/kitchen-demo?demo=1
+
+Owner
+/owner-demo?demo=1
+```
+
+Do not show this role switcher on normal customer production mode.
+
+---
+
+# 40. MULTI-TAB DEMO
+
+Test with four tabs:
+
+```text
+TAB 1
+Customer
+
+TAB 2
+Manager
+
+TAB 3
+Kitchen
+
+TAB 4
+Owner
+```
+
+A state change in one tab should appear in the relevant other tabs without refresh.
+
+This is critical for the future product video.
+
+---
+
+# 41. PIPELINE TEST SCRIPT
+
+After implementation, run this exact test.
+
+## STEP 1 — RESET
+
+Reset demo.
+
+Expected:
+
+```text
+No newly created test order exists.
+```
+
+---
+
+## STEP 2 — CUSTOMER
+
+Open public website.
+
+Choose one actual menu item.
+
+Add:
+
+```text
+1 × Double Smash
+```
+
+and if available:
+
+```text
+1 × Crinkle Fries
+```
+
+Open cart.
+
+Verify:
+
+* quantities
+* prices
+* subtotal
+* total
+
+---
+
+## STEP 3 — PLACE ORDER
+
+Place website order.
+
+Expected:
+
+```text
+Order created
+Token generated
+Customer tracking page opens
+Status = PLACED
+```
+
+---
+
+## STEP 4 — MANAGER
+
+Open Manager Desk.
+
+Expected:
+
+same order appears automatically under:
+
+```text
+NEW
+```
+
+Verify:
+
+* same token
+* same items
+* same quantity
+* same amount
+
+---
+
+## STEP 5 — ACCEPT
+
+Manager presses:
+
+```text
+ACCEPT
+```
+
+Expected:
+
+Manager:
+
+```text
+ACCEPTED
+```
+
+Customer:
+
+```text
+ORDER ACCEPTED
+```
+
+Kitchen:
+order appears.
+
+---
+
+## STEP 6 — KITCHEN
+
+Open Kitchen.
+
+Press:
+
+```text
+START PREPARATION
+```
+
+Expected:
+
+Kitchen:
+
+```text
+PREPARING
+```
+
+Manager:
+
+```text
+PREPARING
+```
+
+Customer:
+
+```text
+BEING PREPARED
+```
+
+---
+
+## STEP 7 — READY
+
+Kitchen presses:
+
+```text
+MARK READY
+```
+
+Expected:
+
+Kitchen:
+
+```text
+READY
+```
+
+Manager:
+order appears under READY.
+
+Customer:
+
+```text
+ORDER READY
+```
+
+Customer also receives in-app notification.
+
+---
+
+## STEP 8 — COMPLETE
+
+Manager presses:
+
+```text
+COMPLETE ORDER
+```
+
+Expected:
+
+Manager:
+order removed from active queue.
+
+Kitchen:
+order removed from active preparation.
+
+Customer:
+
+```text
+COMPLETED
+```
+
+Owner:
+completed order count updates.
+
+---
+
+## STEP 9 — OWNER ANALYTICS
+
+Open Owner Dashboard.
+
+Verify the new order affects:
+
+```text
+Completed Orders
+Website Orders
+Revenue / demo revenue
+Average Order Value
+Units Sold
+Product Performance
+Operational Times
+Activity
+```
+
+---
+
+## STEP 10 — DATA ANALYSIS
+
+Verify owner insights are recalculated from the actual dataset.
+
+Do not manually fake the result.
+
+---
+
+# 42. TEST CANCELLATION REGRESSION
+
+Also ensure the existing cancellation flow still works.
+
+Kitchen:
+
+```text
+REQUEST CANCELLATION
+```
+
+Manager:
+
+```text
+APPROVE
+or
+DENY
+```
+
+This must not break because of the new website-order pipeline.
+
+---
+
+# 43. AUTOMATED TESTS
+
+Add tests covering at minimum:
+
+```text
+add item to cart
+
+quantity changes
+
+order validation
+
+place website order
+
+manager receives order
+
+manager accepts
+
+kitchen receives accepted order
+
+kitchen starts preparation
+
+customer status updates
+
+kitchen marks ready
+
+customer receives ready notification
+
+manager receives ready status
+
+manager completes order
+
+owner completed order updates
+
+analytics recalculation
+
+product analytics update
+
+multi-status timestamps
+
+unavailable product cannot be ordered
+
+cancel request
+
+cancel approve
+
+cancel deny
+
+demo reset
+```
+
+---
+
+# 44. DO NOT CLAIM PRODUCTION FEATURES THAT DON'T EXIST
+
+This is currently a demo/prototype workflow.
+
+Do not claim:
+
+```text
+real payment processing
+live POS
+real kitchen hardware
+live push notifications
+real delivery integration
+production customer database
+```
+
+unless they actually exist.
+
+However:
+
+the DEMO WORKFLOW itself must genuinely function end-to-end.
+
+---
+
+# 45. DO NOT STOP AFTER IMPLEMENTATION
+
+After coding:
+
+1. run build
+2. run tests
+3. fix failures
+4. manually execute complete pipeline
+5. test multi-tab synchronization
+6. refresh pages during different statuses
+7. ensure state persists
+8. check console
+9. check duplicate events
+10. verify totals
+11. verify timestamps
+12. verify owner metrics
+13. verify customer notification
+14. verify mobile cart
+15. verify no existing homepage interactions broke
+
+Do not declare completion until the entire sequence works.
+
+---
+
+# 46. FINAL REPORT
+
+When complete, give me a concise report in this exact structure:
+
+## Existing Components Reused
+
+What already existed.
+
+## Components Added
+
+What was actually missing.
+
+## Components Repaired
+
+What existed but required fixes.
+
+## Final Order Pipeline
+
+Show the implemented sequence.
+
+## Tests
+
+Number passed / failed.
+
+## Remaining Demo Limitations
+
+Only genuine remaining limitations.
+
+## Routes to Test
+
+List:
+
+```text
+Customer
+Manager
+Kitchen
+Owner
+```
+
+## Exact Manual Test
+
+Give me the shortest step-by-step sequence I can personally perform to verify the pipeline.
+
+---
+
+# FINAL ACCEPTANCE REQUIREMENT
+
+Do NOT consider this task complete unless this exact scenario works without manual data editing:
+
+```text
+CUSTOMER
+
+opens Monty’s
+↓
+adds burger to cart
+↓
+places order on website
+
+
+MANAGER
+
+automatically receives it
+↓
+accepts it
+
+
+KITCHEN
+
+automatically receives accepted order
+↓
+starts preparation
+↓
+marks ready
+
+
+CUSTOMER
+
+automatically receives READY status/notification
+
+
+MANAGER
+
+sees ready order
+↓
+marks completed
+
+
+OWNER
+
+automatically receives completed-order data
+↓
+analytics recalculate
+↓
+product performance updates
+↓
+operational metrics update
+↓
+new data becomes available for analysis
+```
+
+The entire purpose is to make this flow reliable enough that afterward we can create a product demonstration video showing it from beginning to end.

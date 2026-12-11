@@ -1,0 +1,606 @@
+Update the existing Monty’s Burger showcase video.
+
+The current video has visible **shaking/jitter between frames**. Fix this completely.
+
+I do NOT want continuous frame-by-frame camera movement.
+
+The final video should use a **stable screen recording + deliberate transitional animations**.
+
+## Core Visual Rule
+
+Every normal scene must remain completely stable.
+
+No:
+
+- micro shaking
+- random camera drift
+- frame-by-frame zoom changes
+- unstable cropping
+- constant panning
+- cursor-follow camera movement
+
+Instead use:
+
+**Stable Scene → Intentional Focus Animation → Stable Focused Scene → Transition → Next Scene**
+
+Camera movement should happen only when it helps explain an important action.
+
+---
+
+# Cursor-Focus System
+
+When the cursor is about to perform an important action:
+
+1. Keep the full screen stable.
+2. Move the cursor smoothly toward the target.
+3. Just before the click, animate a smooth camera zoom toward that area.
+4. Hold the focused view briefly.
+5. Click.
+6. Show the UI result clearly.
+7. Hold for approximately 1–2 seconds.
+8. Smoothly zoom back out OR transition directly to the next relevant interface.
+
+Example:
+
+Customer clicks **Place Order**
+
+→ smoothly focus on Place Order button  
+→ click  
+→ transition/focus onto generated Token + Order ID  
+→ highlight them  
+→ hold  
+→ transition to Manager dashboard
+
+Do NOT make the camera continuously follow the cursor.
+
+---
+
+# Important Click Highlighting
+
+For meaningful actions, visually emphasize the clicked control.
+
+Examples:
+
+- Add to Cart
+- Checkout
+- Place Order
+- Accept Order
+- Start Preparation
+- Mark Ready
+- Complete Order
+- Request Cancellation
+- Approve Cancellation
+- Deny Cancellation
+- Mark Item Unavailable
+
+Use subtle effects such as:
+
+- soft glow
+- animated outline
+- small scale pulse
+- click ripple
+- temporary spotlight
+
+Do NOT use large ugly circles or QA-style annotations.
+
+The effect should look like professional product marketing.
+
+---
+
+# Auto-Focus Important Information
+
+After important actions, automatically shift focus to the resulting information.
+
+## Order Created
+
+After the customer places an order:
+
+smoothly zoom/focus on:
+
+- Order ID
+- Token
+- current status
+
+Highlight:
+
+**ORDER RECEIVED**
+
+Hold long enough to read it.
+
+Then transition to Manager.
+
+---
+
+# Manager Order
+
+When the order appears in Manager:
+
+focus the camera on the new order card.
+
+Temporarily reduce emphasis on surrounding UI.
+
+Highlight:
+
+- Token
+- Product
+- Quantity
+- Total
+- Website source
+- Status
+
+Then focus on:
+
+**ACCEPT ORDER**
+
+Click it.
+
+Animate the status change clearly.
+
+---
+
+# Kitchen
+
+When the accepted order appears in Kitchen:
+
+transition directly to the relevant order card.
+
+Do NOT make the viewer search for the order.
+
+Focus on:
+
+- Token
+- Items
+- Current status
+
+Then animate attention toward:
+
+**START PREPARATION**
+
+After click:
+
+highlight:
+
+**PREPARING**
+
+Then transition to the Customer interface.
+
+---
+
+# Customer Live Update
+
+When Customer status changes automatically:
+
+focus directly on the status tracker.
+
+Animate emphasis around:
+
+**PREPARING**
+
+Do not click anything.
+
+This scene should visually prove that the update occurred automatically.
+
+Suggested caption:
+
+**Updated automatically — no refresh required**
+
+---
+
+# Ready Workflow
+
+Return to Kitchen.
+
+Focus smoothly on:
+
+**MARK READY**
+
+Click.
+
+Then use a clean animated sequence:
+
+Kitchen  
+→ READY
+
+transition →
+
+Manager  
+→ READY queue
+
+transition →
+
+Customer  
+→ ORDER READY
+
+Finally focus on the customer's READY toast/notification.
+
+Use a short glow/pulse to draw attention to the notification.
+
+---
+
+# Owner Dashboard
+
+The Owner dashboard should be one of the strongest animated sections.
+
+Do NOT simply show the entire dashboard statically.
+
+Start with the full dashboard.
+
+Then smoothly focus on important metrics one by one.
+
+Example:
+
+Full Dashboard
+
+→ focus **Website Orders**
+
+→ number changes / highlight
+
+→ slide/focus to **Completed Orders**
+
+→ focus **Order Value**
+
+→ focus **Product Performance**
+
+→ focus **Average Order Value**
+
+→ focus **Prep Time / Fulfillment Time**
+
+Then return to the full dashboard.
+
+Use smooth camera interpolation between areas.
+
+Do NOT jump instantly between positions.
+
+---
+
+# Dashboard Highlight Animation
+
+When a metric changes, use subtle emphasis:
+
+- number pulse
+- soft glow
+- count-up animation if possible
+- temporary outline
+- gentle scale from 100% → 105% → 100%
+
+Do not redesign the actual dashboard.
+
+These should be video-level emphasis effects whenever possible.
+
+---
+
+# Transitions Between Interfaces
+
+Do not hard-cut randomly between Customer, Manager, Kitchen and Owner.
+
+Use intentional transitions.
+
+Examples:
+
+### Customer → Manager
+
+Customer places order.
+
+Focus on Token.
+
+Token/card slightly scales forward.
+
+Crossfade / slide transition.
+
+Manager opens with the same Token highlighted.
+
+This visually connects the workflow.
+
+### Manager → Kitchen
+
+Manager clicks ACCEPT.
+
+Focus on status.
+
+Animated transition.
+
+Kitchen opens with that same order highlighted.
+
+### Kitchen → Customer
+
+Kitchen clicks START PREPARATION.
+
+Transition using the order status.
+
+Customer tracker appears showing PREPARING.
+
+### Manager → Owner
+
+Manager clicks COMPLETE ORDER.
+
+Transition into Owner dashboard.
+
+Highlight the analytics that changed because of completion.
+
+---
+
+# Recommended Transition Styles
+
+Use only a small consistent set:
+
+- smooth zoom
+- crossfade
+- directional slide
+- scale transition
+- masked reveal
+- subtle motion blur during transitions
+
+Avoid:
+
+- spinning
+- bouncing screens
+- excessive 3D rotation
+- aggressive glitch effects
+- random transitions
+
+The transitions should feel modern and premium.
+
+---
+
+# Camera Motion Requirements
+
+Use easing curves for every camera movement.
+
+Prefer something like:
+
+**ease-in-out cubic / quint**
+
+Camera movement should have:
+
+- clear start
+- acceleration
+- deceleration
+- stable endpoint
+
+Never use linear frame-by-frame position changes that cause visible jitter.
+
+Important:
+
+Calculate animation transforms mathematically from a fixed starting frame.
+
+Do not repeatedly crop a previously cropped frame.
+
+Do not perform cumulative transforms.
+
+Every rendered frame should reference the original stable source frame/recording.
+
+This is critical to prevent shaking.
+
+---
+
+# Stabilization
+
+Investigate why the previous render shakes.
+
+Potential causes to check:
+
+- fractional crop coordinates
+- fractional scaling
+- repeatedly resizing frames
+- browser viewport changing dimensions
+- FFmpeg crop expressions producing sub-pixel movement
+- scroll position oscillation
+- capture frame timing mismatch
+- CSS transforms applied every frame
+- camera movement based directly on cursor coordinates
+- cumulative zoom transforms
+
+Fix the root cause.
+
+Where possible:
+
+- use integer pixel crop coordinates
+- use fixed viewport dimensions
+- use constant source resolution
+- avoid cumulative transforms
+- use high-quality scaling
+- preserve constant FPS
+- avoid unnecessary re-encoding between scenes
+
+The finished output must have **zero visible camera shake**.
+
+---
+
+# Cursor Movement
+
+Cursor movement should be smooth but independent from the camera.
+
+The camera should NOT track every cursor movement.
+
+Only trigger camera focus when the cursor reaches a meaningful interaction.
+
+For ordinary movement:
+
+screen remains still.
+
+For important click:
+
+cursor arrives  
+→ camera focus animation  
+→ click  
+→ result highlight.
+
+---
+
+# Scroll Behaviour
+
+Do not use raw fast scrolling.
+
+For landing-page sections:
+
+use slow controlled scroll animation.
+
+For dashboard/menu navigation:
+
+prefer:
+
+- short smooth scroll
+- transition cut
+- targeted focus
+
+Do not show long scrolling just to reach a section.
+
+---
+
+# Scene Composition
+
+Each scene should answer one question.
+
+Examples:
+
+**What does the customer see?**
+
+**Where did the order go?**
+
+**What does Manager do?**
+
+**How does Kitchen receive it?**
+
+**How does the customer know it is ready?**
+
+**What does the Owner learn from the order?**
+
+The video should guide the viewer's eyes automatically.
+
+They should never have to search the screen for the important element.
+
+---
+
+# Example Sequence
+
+Use this style throughout:
+
+### CUSTOMER
+
+Full menu screen  
+→ smooth cursor to Chicken Smash Burger  
+→ focus product card  
+→ Add to Cart pulse  
+→ click  
+→ focus cart count
+
+Transition
+
+Cart screen  
+→ focus quantity  
+→ increase to 2  
+→ total highlighted
+
+Transition
+
+Checkout  
+→ focus Place Order  
+→ click
+
+Transition
+
+Tracking  
+→ focus Token + Order ID  
+→ highlight ORDER RECEIVED
+
+Transition
+
+### MANAGER
+
+Full dashboard  
+→ new order card animates/highlights  
+→ focus order card  
+→ focus ACCEPT ORDER  
+→ click  
+→ status ACCEPTED pulse
+
+Transition
+
+### KITCHEN
+
+Focus newly received order  
+→ START PREPARATION highlighted  
+→ click  
+→ PREPARING highlighted
+
+Transition
+
+### CUSTOMER
+
+Focus tracking status  
+→ automatically changes to PREPARING
+
+Transition
+
+### KITCHEN
+
+Focus MARK READY  
+→ click  
+→ READY
+
+Transition
+
+### CUSTOMER
+
+Focus ORDER READY  
+→ notification toast highlighted
+
+Transition
+
+### MANAGER
+
+Focus COMPLETE ORDER  
+→ click
+
+Transition
+
+### OWNER
+
+Dashboard wide shot  
+→ Website Orders highlight  
+→ Completed Orders highlight  
+→ Product Performance highlight  
+→ AOV highlight  
+→ Prep/Fulfillment highlight  
+→ zoom back to full dashboard
+
+---
+
+# Visual Principle
+
+Think of the video like a cinematic product advertisement.
+
+The viewer should experience:
+
+**see feature → attention guided → interaction → result → transition**
+
+Not:
+
+**screen moving constantly while cursor moves around**
+
+---
+
+# Final QA
+
+Before exporting, inspect the rendered MP4 frame-by-frame around every animation.
+
+Specifically verify:
+
+- no shake while camera is idle
+- no shake during zoom animations
+- no sub-pixel jitter
+- cursor movement is smooth
+- clicked elements are clearly visible
+- focus animations end on stable frames
+- transitions do not distort text
+- UI stays readable
+- order cards stay sharp
+- dashboard metrics stay sharp
+- no sudden scale jumps
+- no accidental browser movement
+
+If any scene shakes, do not accept it.
+
+Fix the animation/rendering implementation and re-render.
+
+The final result should feel like a professionally motion-designed application showcase where the **camera intentionally directs attention to each important action and result**.

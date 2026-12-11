@@ -1,0 +1,258 @@
+Yes. Proceed with **checkout-to-live-queue integration as the next priority**.
+
+Continue from the current verified branch and preserve commit `783e68c` as the documented checkpoint.
+
+## Objective
+
+Connect the public restaurant website's customer checkout to the existing authenticated, PostgreSQL-backed Manager/Kitchen operations system.
+
+Currently:
+- Customer website orders are browser-local demo orders.
+- Live Manager/Kitchen orders use PostgreSQL.
+- The two workflows are not connected.
+- Live completed orders are not yet connected to the browser-local inventory/finance/invoice data.
+
+We need a unified, server-backed operational order lifecycle.
+
+## Phase 1 — Connect Customer Checkout to the Live Order Engine
+
+First audit the existing database schema, checkout implementation, order services, API endpoints, Clerk authorization, feature configuration and MDS/KDS integration.
+
+**Reuse the existing PostgreSQL-backed order engine. Do not create another separate order system.**
+
+Implement:
+
+```text
+CUSTOMER OPENS WEBSITE
+        ↓
+BROWSES MENU
+        ↓
+ADDS PRODUCTS TO CART
+        ↓
+CHECKOUT
+        ↓
+PLACES ORDER
+        ↓
+SERVER VALIDATES ORDER
+        ↓
+ORDER SAVED TO POSTGRESQL
+        ↓
+MANAGER RECEIVES ORDER
+        ↓
+MANAGER ACCEPTS
+        ↓
+KITCHEN RECEIVES ORDER
+        ↓
+KITCHEN STARTS PREPARATION
+        ↓
+KITCHEN MARKS READY
+        ↓
+CUSTOMER SEES READY STATUS
+        ↓
+MANAGER COMPLETES ORDER
+        ↓
+OWNER RECEIVES COMPLETED ORDER
+```
+
+### Checkout requirements
+
+- Public customers must be able to place an order without requiring staff authentication.
+- Respect the restaurant's configured ordering and availability settings.
+- Validate all menu item IDs and quantities server-side.
+- Recalculate prices from the authoritative restaurant catalog.
+- Do not trust prices or totals submitted by the browser.
+- Persist order items and price snapshots.
+- Generate a unique order ID and token.
+- Implement idempotent checkout so retries/double-clicks cannot accidentally create duplicate orders.
+- Use atomic database operations where necessary.
+- Keep the order's source marked as WEBSITE.
+- Keep order type and payment status accurate.
+- Do not claim payment was collected when no payment gateway exists.
+- Validate and retain only necessary customer information.
+- Associate the order with the correct restaurant deployment.
+
+### Manager requirements
+
+The new website order must appear in the actual authenticated MDS queue.
+
+Test:
+
+- Correct order ID
+- Token
+- Items
+- Quantities
+- Total
+- Order type
+- Website source
+- Order status
+
+Manager must be able to accept it.
+
+Do not rely on localStorage or simulated order injection for the live workflow.
+
+### Kitchen requirements
+
+The accepted order must appear in authenticated KDS.
+
+Verify:
+
+- Manager acceptance is required.
+- Kitchen can start preparation.
+- Kitchen can mark ready.
+- Unauthorized transitions are rejected server-side.
+- Correct timestamps and activity are persisted.
+
+### Customer tracking
+
+Customer order tracking must read authoritative server state.
+
+When Manager/Kitchen changes order status, customer tracking should update using supported polling, SSE or WebSocket synchronization.
+
+Anonymous tracking access must be safely scoped to the customer's own order, using an unguessable access token or equivalent secure mechanism.
+
+Do not expose all restaurant orders through a public endpoint.
+
+### Owner requirements
+
+When the live order completes, it must appear in the Owner's operational order reporting.
+
+Verify completed count, revenue/order amount and order history are derived from authoritative order data.
+
+Do not claim Inventory, COGS, Finance and Invoice integrations are complete until those connections are separately verified.
+
+## Phase 2 — Preserve Demo Mode
+
+Do not delete or break the existing browser-local demo pipeline.
+
+Support two clearly separated modes:
+
+**DEMO MODE**
+
+Browser-local, synthetic orders for presentations and testing.
+
+**LIVE OPERATIONS MODE**
+
+Server-backed orders persisted in PostgreSQL and shared across authorized devices.
+
+Do not silently mix the two.
+
+Existing demo routes and seeded datasets must continue working.
+
+Tests must not create real customer orders or trigger live external services.
+
+## Phase 3 — Cross-Device Verification
+
+This is mandatory.
+
+Use separate browser contexts with independent browser storage, not merely four tabs sharing one localStorage instance.
+
+Test:
+
+Browser A — Public Customer
+
+Browser B — Authenticated Manager
+
+Browser C — Authenticated Kitchen
+
+Browser D — Authenticated Owner
+
+All should interact with the same test order stored in PostgreSQL.
+
+Execute the entire order lifecycle using actual rendered UI interactions.
+
+Refresh each browser.
+
+Verify the order persists and state remains consistent.
+
+Also test invalid transitions, duplicate submissions, network failures and authorization.
+
+If legitimate staff authentication cannot be established in the test environment, clearly mark the affected browser tests BLOCKED. Do not bypass Clerk.
+
+## Phase 4 — Inventory/Finance Integration Plan
+
+After Phase 1 passes, inspect how completed live orders should feed:
+
+```text
+Completed Order
+      ↓
+Recipe/BOM
+      ↓
+Ingredient Consumption
+      ↓
+Stock Movements
+      ↓
+COGS
+      ↓
+Revenue
+      ↓
+Gross Profit
+      ↓
+Expenses
+      ↓
+Estimated Operating Profit
+      ↓
+Owner Analytics
+      ↓
+Invoice
+```
+
+First document the current data ownership and missing connections.
+
+Do not silently bridge PostgreSQL live orders into browser-local financial records as a supposed production solution.
+
+Design the server-backed integration with idempotent posting and no duplicate stock or revenue recognition.
+
+Implement this as the next separately verified phase once checkout-to-live-queue passes.
+
+## Important Restrictions
+
+- Do not redesign the Monty's storefront.
+- Do not break existing homepage animations.
+- Do not remove the demo system.
+- Do not unlock KDS/MDS feature toggles yet.
+- Do not weaken Clerk authentication.
+- Do not create duplicate order engines.
+- Do not hardcode Monty's-specific assumptions into reusable core services.
+- Do not change the current feature packages unexpectedly.
+- Do not claim live payment, delivery or external notifications are integrated.
+- Do not expose customer orders or staff operations through unprotected endpoints.
+
+## Testing and Release Gate
+
+Run existing tests before and after changes.
+
+Add database integration tests and Playwright browser tests for the new shared workflow.
+
+The phase is complete only when:
+
+1. Customer creates an order using the actual website.
+2. Server validates and persists it in PostgreSQL.
+3. Authenticated Manager receives that order.
+4. Manager accepts it.
+5. Authenticated Kitchen receives it.
+6. Kitchen prepares and marks it ready.
+7. Customer tracking updates from server state.
+8. Manager completes it.
+9. Owner reporting receives the completed order.
+10. All stages survive refresh across independent browser storage contexts.
+11. No duplicate orders or invalid transitions occur.
+12. Existing demo and regression tests still pass.
+
+## Final Report
+
+Provide:
+
+- Files changed
+- Database/schema changes
+- API endpoints added or reused
+- Demo/live mode separation
+- Checkout-to-PostgreSQL results
+- Manager/Kitchen cross-device results
+- Owner order reporting results
+- Security checks
+- Tests passed/failed/blocked
+- Remaining Finance/Inventory integration work
+- Any legitimate Clerk browser-authentication blocker
+- Commit ID and rollback checkpoint
+
+**Focus on completing and verifying Phase 1 first. Do not start another major refactor or the client-neutral ZIP work until the shared order pipeline is operational.**

@@ -1,0 +1,97 @@
+{
+  "siteUrl": "https://montysburger.replit.app",
+  "shareImage": "/assets/hero/hero-double-smash.jpg",
+  "pages": {
+    "/": {
+      "title": "Monty's Burger | Smash Burgers in Vadodara",
+      "description": "Meet Monty's Burger in Vadodara, Gujarat. Browse chicken and paneer smash burgers, in-house dips, and crinkle fries, then contact the team about ordering and availability.",
+      "robots": "index,follow",
+      "heading": "Monty's Burger — Smash Burgers in Vadodara",
+      "summary": "Monty's Burger is a burger restaurant in Vadodara, Gujarat. Its menu includes chicken and paneer smash burgers, in-house dips, and crinkle fries."
+    },
+    "/menu": {
+      "title": "Monty's Burger Menu | Vadodara",
+      "description": "Browse the Monty's Burger menu in Vadodara: chicken and paneer smash burgers, in-house dips, and crinkle fries. Contact the team to confirm current prices and availability.",
+      "robots": "index,follow",
+      "heading": "Monty's Burger Menu in Vadodara",
+      "summary": "Browse the current Monty's Burger menu, with descriptions and listed prices. Ask the team to confirm current availability and details."
+    },
+    "/about": {
+      "title": "About Monty's Burger | Vadodara",
+      "description": "Learn about Monty's Burger in Vadodara, Gujarat, and its menu of chicken and paneer smash burgers, in-house dips, and crinkle fries.",
+      "robots": "index,follow",
+      "heading": "About Monty's Burger",
+      "summary": "Monty's Burger is a Vadodara burger restaurant focused on smash burgers and a concise menu of burgers, in-house dips, and crinkle fries."
+    },
+    "/locations": {
+      "title": "Monty's Burger Location | Vadodara, Gujarat",
+      "description": "Find Monty's Burger in Vadodara, Gujarat. Contact the team for the verified street address, current opening hours, directions, and service availability.",
+      "robots": "index,follow",
+      "heading": "Monty's Burger in Vadodara, Gujarat",
+      "summary": "Monty's Burger is in Vadodara, Gujarat. Contact the restaurant team for the verified street address, opening hours, directions, and current service details."
+    },
+    "/contact": {
+      "title": "Contact Monty's Burger | Vadodara",
+      "description": "Contact Monty's Burger in Vadodara by WhatsApp or Instagram for menu questions, orders, directions, availability, and verified allergen information.",
+      "robots": "index,follow",
+      "heading": "Contact Monty's Burger",
+      "summary": "Message Monty's Burger in Vadodara on WhatsApp or Instagram to ask about the menu, an order, directions, availability, or allergen information."
+    },
+    "/faq": {
+      "title": "Monty's Burger FAQs | Menu, Ordering & Location",
+      "description": "Answers about Monty's Burger menu, WhatsApp ordering, prices, delivery coverage, allergens, and location in Vadodara, Gujarat.",
+      "robots": "index,follow",
+      "heading": "Monty's Burger FAQs",
+      "summary": "Straight answers about the Monty's Burger menu, ordering, prices, delivery coverage, allergens, and location in Vadodara."
+    },
+    "/gallery": {
+      "title": "Monty's Burger Gallery | Vadodara",
+      "description": "Browse illustrative food and brand imagery from the Monty's Burger website in Vadodara.",
+      "robots": "noindex,follow",
+      "heading": "Monty's Burger Gallery",
+      "summary": "Illustrative food and brand imagery from the Monty's Burger website."
+    },
+    "/offers": {
+      "title": "Monty's Burger Offers | Vadodara",
+      "description": "No current promotion is confirmed on the Monty's Burger website. Contact the Vadodara team to ask about current offers.",
+      "robots": "noindex,follow",
+      "heading": "Monty's Burger Offers",
+      "summary": "Current promotional details have not been confirmed. Contact the team to ask whether an offer is available."
+    },
+    "/cart": {
+      "title": "Your Cart | Monty's Burger",
+      "description": "Review items in your Monty's Burger cart.",
+      "robots": "noindex,nofollow",
+      "heading": "Your Monty's Burger Cart",
+      "summary": "Review your selected menu items."
+    },
+    "/checkout": {
+      "title": "Checkout | Monty's Burger",
+      "description": "Continue with the Monty's Burger order flow.",
+      "robots": "noindex,nofollow",
+      "heading": "Monty's Burger Checkout",
+      "summary": "Continue with the order flow."
+    },
+    "/owner-demo": {
+      "title": "Owner Dashboard | Monty's Burger",
+      "description": "Monty's Burger owner dashboard.",
+      "robots": "noindex,nofollow",
+      "heading": "Monty's Burger Owner Dashboard",
+      "summary": "Owner dashboard."
+    },
+    "/manager-demo": {
+      "title": "Manager Desk | Monty's Burger",
+      "description": "Monty's Burger manager dashboard.",
+      "robots": "noindex,nofollow",
+      "heading": "Monty's Burger Manager Desk",
+      "summary": "Manager dashboard."
+    },
+    "/kitchen-demo": {
+      "title": "Kitchen View | Monty's Burger",
+      "description": "Monty's Burger kitchen dashboard.",
+      "robots": "noindex,nofollow",
+      "heading": "Monty's Burger Kitchen View",
+      "summary": "Kitchen dashboard."
+    }
+  }
+}

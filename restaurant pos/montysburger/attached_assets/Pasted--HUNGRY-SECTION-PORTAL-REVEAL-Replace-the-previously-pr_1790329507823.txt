@@ -1,0 +1,526 @@
+# HUNGRY SECTION — PORTAL REVEAL
+
+Replace the previously proposed generic kinetic `HUNGRY?` animation with the following interaction.
+
+The section should behave like a scroll-controlled portal opening.
+
+Everything must be driven directly by scroll position.
+
+Nothing should run from a timer.
+
+Scrolling upward must perfectly reverse the entire sequence.
+
+---
+
+## INITIAL COMPOSITION
+
+Create a full-screen pinned section.
+
+Behind everything:
+
+```text
+Full-screen Monty’s burger image
+```
+
+Above the image:
+
+```text
+LEFT COVER PANEL
+RIGHT COVER PANEL
+```
+
+Both panels use the existing Monty’s burgundy background.
+
+At the initial state they meet exactly in the center of the viewport and completely cover the image.
+
+Structure:
+
+```text
+|----------- LEFT -----------||----------- RIGHT -----------|
+```
+
+There should be no visible gap.
+
+---
+
+# TYPOGRAPHY
+
+Place one enormous:
+
+```text
+HUNGRY?
+```
+
+across the closed portal.
+
+Use the existing Monty’s editorial serif typography direction.
+
+Split the text composition between the panels.
+
+Recommended:
+
+```text
+LEFT PANEL
+HUN
+
+RIGHT PANEL
+GRY?
+```
+
+The typography should feel like one continuous word when the panels are closed.
+
+Suggested desktop sizing:
+
+```text
+clamp(9rem, 20vw, 26rem)
+```
+
+Allow portions of letters to intentionally approach or extend beyond viewport edges.
+
+Do not create normal heading spacing.
+
+This is a poster-scale graphic element.
+
+---
+
+# SCROLL LENGTH
+
+Desktop:
+
+```text
+approximately 160vh–200vh
+```
+
+Pin the visual viewport during the interaction.
+
+Use GSAP ScrollTrigger with:
+
+```text
+scrub: true
+```
+
+Do not use autoplay.
+
+---
+
+# SCROLL PROGRESS
+
+Use normalized progress:
+
+```text
+0 → 1
+```
+
+---
+
+## PROGRESS 0.00 → 0.10
+
+Portal remains mostly closed.
+
+State:
+
+```text
+leftPanel xPercent = 0
+rightPanel xPercent = 0
+
+image scale = 1.08
+image yPercent = 2
+
+duotone opacity = 0
+
+accent dots near center seam
+```
+
+The viewer primarily sees:
+
+```text
+HUNGRY?
+```
+
+---
+
+# PROGRESS 0.10 → 0.72
+
+Open the portal.
+
+LEFT PANEL:
+
+```text
+xPercent:
+0 → -105
+```
+
+RIGHT PANEL:
+
+```text
+xPercent:
+0 → 105
+```
+
+Move beyond their own width so they fully clear the viewport.
+
+Do not stop at exactly ±100 if this leaves seams.
+
+---
+
+# TYPOGRAPHY MOVEMENT
+
+The typography belongs to the panels.
+
+Therefore:
+
+```text
+HUN
+```
+
+travels left with the left panel.
+
+```text
+GRY?
+```
+
+travels right with the right panel.
+
+Do NOT fade the word independently.
+
+Its disappearance should primarily happen because the panels physically carry it outside the viewport.
+
+A tiny opacity adjustment near the end is acceptable only if necessary.
+
+---
+
+# IMAGE REVEAL
+
+The burger image exists underneath the portal from the beginning.
+
+While the panels open:
+
+```text
+scale:
+1.08 → 1.00
+
+yPercent:
+2 → 0
+```
+
+The image should feel like it settles into focus as the portal exposes it.
+
+Use transform-based animation.
+
+Do not animate width or height.
+
+---
+
+# DUOTONE OVERLAY
+
+Place a subtle brand-toned overlay above the image.
+
+Suggested tones should come from the current Monty’s palette:
+
+```text
+burgundy
+amber
+warm orange
+```
+
+During portal opening:
+
+```text
+opacity:
+0 → approximately 0.12–0.18
+```
+
+Adjust after visual testing.
+
+Food realism must remain dominant.
+
+Do not heavily recolor the burger.
+
+---
+
+# ACCENT DOTS
+
+Create two small Monty’s amber/yellow graphic dots close to the center seam.
+
+Initial composition:
+
+```text
+        ● | ●
+```
+
+As portal opens:
+
+DOT A moves toward:
+
+```text
+upper-left region
+```
+
+DOT B moves toward:
+
+```text
+lower-right region
+```
+
+Use diagonal or slightly curved paths.
+
+Example conceptual values:
+
+```text
+DOT A
+x: 0 → -38vw
+y: 0 → -32vh
+scale: 1 → 0.75
+
+DOT B
+x: 0 → 38vw
+y: 0 → 30vh
+scale: 1 → 1.15
+```
+
+Tune values based on composition.
+
+Do not make these appear like UI indicators.
+
+They are graphic elements.
+
+---
+
+# DEPTH
+
+Use three visual layers:
+
+```text
+BACKGROUND
+burger photography
+
+MIDGROUND
+duotone treatment
+
+FOREGROUND
+cover panels + typography + accent dots
+```
+
+This should create a clean cinematic reveal.
+
+---
+
+# PROGRESS 0.72 → 0.88
+
+Portal is now fully open.
+
+State:
+
+```text
+panels completely outside viewport
+HUNGRY typography outside viewport
+image scale approximately 1
+duotone at final subtle opacity
+accent dots near opposite areas of composition
+```
+
+Allow the image to breathe for a short amount of scroll.
+
+Do not immediately trigger another massive effect.
+
+---
+
+# PROGRESS 0.88 → 1.00
+
+Begin preparing the transition into the existing:
+
+```text
+ScrollBlastSection
+```
+
+Possible transition:
+
+```text
+central burger scale:
+1 → 0.94
+
+secondary food assets:
+opacity 0 → 1
+
+secondary food assets:
+scale 0.85 → 1
+```
+
+This should create the impression that the full-screen burger image is beginning to expand into the upcoming food composition.
+
+---
+
+# VISUAL STORY
+
+The sequence should read:
+
+```text
+BURGUNDY FIELD
+
+↓
+
+HUNGRY?
+
+↓
+
+scroll begins
+
+↓
+
+HUN ←                → GRY?
+
+↓
+
+burger becomes visible
+
+↓
+
+portal completely opens
+
+↓
+
+burger fills screen
+
+↓
+
+food composition begins developing
+
+↓
+
+SCROLL BLAST
+```
+
+---
+
+# CRITICAL REVERSIBILITY
+
+Every property must be mapped to scroll.
+
+If the user scrolls upward:
+
+```text
+food composition contracts
+↓
+image subtly overscales
+↓
+accent dots return toward center
+↓
+duotone fades
+↓
+right panel returns
+↓
+left panel returns
+↓
+HUNGRY? becomes whole again
+```
+
+There must be no one-shot animation state.
+
+---
+
+# MOBILE
+
+Do NOT pin a 200vh portal section on small mobile devices.
+
+Instead use a shorter reveal.
+
+Recommended:
+
+```text
+80–110vh
+```
+
+Keep:
+
+* two panels
+* image reveal
+* HUNGRY typography
+
+Reduce:
+
+* dot travel distance
+* image scale difference
+* overall scroll distance
+
+For very small devices, typography may remain as:
+
+```text
+HUN
+GRY?
+```
+
+stacked while preserving the split effect.
+
+---
+
+# REDUCED MOTION
+
+For users with:
+
+```text
+prefers-reduced-motion: reduce
+```
+
+do not animate large panel translations with scroll.
+
+Show a short static composition:
+
+```text
+HUNGRY?
+```
+
+then transition normally into the burger image.
+
+---
+
+# TECHNICAL IMPLEMENTATION
+
+Prefer:
+
+```text
+GSAP
+ScrollTrigger
+```
+
+Architecture:
+
+```text
+HungryPortalSection
+├── RevealImage
+├── DuotoneOverlay
+├── LeftPortalPanel
+│   └── HUN
+├── RightPortalPanel
+│   └── GRY?
+├── AccentDotA
+└── AccentDotB
+```
+
+Use:
+
+```text
+position: absolute
+overflow: hidden
+transform
+will-change: transform
+```
+
+where appropriate.
+
+Use `gsap.context()` and fully clean up ScrollTrigger instances on component unmount.
+
+---
+
+# QUALITY REQUIREMENT
+
+The final interaction should feel closer to:
+
+> an editorial restaurant campaign opening like a physical portal
+
+than:
+
+> two divs sliding away from an image.
+
+The image movement, typography, dot trajectories, color treatment and timing must work together as one composition.
+
+Do not consider the section complete until scrolling slowly both forward and backward feels completely continuous.

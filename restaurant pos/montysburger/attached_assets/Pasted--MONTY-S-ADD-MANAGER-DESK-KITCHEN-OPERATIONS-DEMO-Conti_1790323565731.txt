@@ -1,0 +1,1367 @@
+# MONTY’S — ADD MANAGER DESK + KITCHEN OPERATIONS DEMO
+
+Continue from the existing Monty’s website.
+
+Do NOT rebuild the existing public site or `/owner-demo`.
+
+The current project already includes:
+
+* public restaurant website
+* menu from `menu.json`
+* menu search/filtering
+* Ask Monty assistant
+* WhatsApp handoff
+* scroll/hero interactions
+* `/owner-demo?demo=1`
+* privacy-minded event tracking
+* local browser demo activity
+* illustrative/demo analytics
+
+We now want to extend the prototype into a **restaurant operations system** by adding TWO new role-specific pages:
+
+```text
+/kitchen-demo?demo=1
+/manager-demo?demo=1
+```
+
+These should feel like part of the same Monty’s ecosystem but must be designed for operational speed rather than marketing.
+
+---
+
+# 1. PRODUCT MODEL
+
+The system should now demonstrate three business roles:
+
+```text
+OWNER
+→ business performance and intelligence
+
+MANAGER
+→ live restaurant operations and control
+
+KITCHEN
+→ order preparation and fulfillment
+```
+
+The existing:
+
+```text
+/owner-demo?demo=1
+```
+
+remains focused on:
+
+* analytics
+* conversions
+* menu performance
+* AI insights
+* WhatsApp activity
+* business intelligence
+
+Do NOT duplicate owner analytics inside the Manager or Kitchen interfaces unless operationally relevant.
+
+---
+
+# 2. IMPORTANT DEMO LIMIT
+
+The public website currently does NOT support:
+
+* full online checkout
+* online payment
+* real submitted restaurant orders
+* live POS
+* real KDS integration
+
+Therefore:
+
+Manager and Kitchen pages must operate on:
+
+```text
+DEMO ORDERS
+```
+
+and must clearly show a subtle indicator such as:
+
+```text
+Demo Operations
+```
+
+or:
+
+```text
+Illustrative order data
+```
+
+Do NOT imply these are real Monty’s customer orders.
+
+However, the interactions themselves should genuinely work.
+
+---
+
+# 3. SHARED DEMO OPERATIONS STATE
+
+Create one shared local demo data layer.
+
+Recommended:
+
+```text
+DemoOperationsStore
+```
+
+Persist using:
+
+```text
+localStorage
+```
+
+or the existing browser demo state mechanism.
+
+All three operational views should read from the same state where relevant.
+
+Pages:
+
+```text
+/owner-demo
+/manager-demo
+/kitchen-demo
+```
+
+must remain synchronized inside the same browser.
+
+---
+
+# 4. DEMO ORDER DATA MODEL
+
+Create a structured order model.
+
+Example:
+
+```ts
+type DemoOrder = {
+  id: string
+  tokenNumber: string
+  createdAt: string
+
+  source:
+    | "counter"
+    | "whatsapp"
+    | "demo_web"
+    | "delivery"
+
+  status:
+    | "NEW"
+    | "ACCEPTED"
+    | "PREPARING"
+    | "READY"
+    | "COMPLETED"
+    | "CANCEL_REQUESTED"
+    | "CANCELLED"
+
+  items: {
+    menuItemId: string
+    name: string
+    quantity: number
+    notes?: string
+  }[]
+
+  customerName?: string
+  tableNumber?: string
+
+  total?: number
+
+  preparationStartedAt?: string
+  readyAt?: string
+  completedAt?: string
+
+  priority?: "normal" | "high"
+
+  cancellationReason?: string
+
+  verificationStatus: "DEMO_SYNTHETIC"
+}
+```
+
+Do not invent real customer information.
+
+Use synthetic names or order tokens.
+
+---
+
+# 5. DEMO ORDER SEEDING
+
+Create realistic demo orders.
+
+Example tokens:
+
+```text
+M041
+M042
+M043
+M044
+M045
+```
+
+Sample orders might include actual verified menu items from `menu.json`.
+
+DO NOT invent menu items.
+
+Use only existing menu data.
+
+Generate approximately:
+
+```text
+12–20 demo orders
+```
+
+spread across:
+
+```text
+NEW
+PREPARING
+READY
+COMPLETED
+```
+
+This makes both interfaces immediately useful during demonstrations.
+
+---
+
+# 6. MANAGER DESK
+
+Route:
+
+```text
+/manager-demo?demo=1
+```
+
+The Manager Desk should feel like a **restaurant control center**.
+
+It should NOT look like another analytics dashboard.
+
+Primary goal:
+
+> Help the manager understand what is happening right now and take operational action.
+
+---
+
+# 7. MANAGER NAVIGATION
+
+Recommended navigation:
+
+```text
+Operations
+Orders
+Kitchen
+Menu Availability
+Offers
+WhatsApp
+Activity
+```
+
+Keep navigation simple.
+
+---
+
+# 8. MANAGER — OPERATIONS OVERVIEW
+
+This should be the default view.
+
+Show operational KPIs such as:
+
+```text
+Orders in Queue
+
+Currently Preparing
+
+Ready for Pickup
+
+Average Prep Time
+
+Longest Waiting Order
+
+Kitchen Load
+```
+
+These metrics must calculate from the demo order state rather than being random static values.
+
+---
+
+# 9. LIVE ORDER BOARD
+
+Create a manager order board using columns:
+
+```text
+NEW
+PREPARING
+READY
+```
+
+Each order card should show:
+
+```text
+Token
+Order age
+Items
+Quantities
+Source
+Priority
+Current status
+```
+
+Example:
+
+```text
+M043
+
+6 min
+
+2 × Double Smash
+1 × Crinkle Fries
+
+Source: WhatsApp
+
+PREPARING
+```
+
+---
+
+# 10. MANAGER ORDER ACTIONS
+
+Manager should be able to:
+
+```text
+Accept order
+
+Move to Preparing
+
+Mark Ready
+
+Mark Completed
+
+Cancel order
+
+Change priority
+
+View order details
+```
+
+Actions must update Kitchen immediately through shared state.
+
+---
+
+# 11. ORDER TIMERS
+
+Every active order should visibly show elapsed time.
+
+Example:
+
+```text
+3m
+7m
+12m
+```
+
+Highlight orders that exceed a configurable preparation target.
+
+Example:
+
+```text
+Target prep time: 10 minutes
+```
+
+Do NOT use aggressive alarm effects.
+
+Use subtle visual urgency.
+
+---
+
+# 12. KITCHEN LOAD
+
+Create a simple operational indicator:
+
+```text
+LOW
+NORMAL
+BUSY
+VERY BUSY
+```
+
+Derive it from:
+
+* number of active orders
+* number of items being prepared
+* waiting time
+
+Do NOT make it random.
+
+---
+
+# 13. MENU AVAILABILITY
+
+Manager should have:
+
+```text
+Menu Availability
+```
+
+Use the actual `menu.json` items.
+
+Allow Manager to toggle:
+
+```text
+Available
+Unavailable
+```
+
+Example:
+
+```text
+Double Smash
+AVAILABLE
+
+Chicken Smash
+AVAILABLE
+
+Paneer Burger
+UNAVAILABLE
+```
+
+Changing availability should affect the public demo menu if technically practical.
+
+If an item becomes unavailable:
+
+public page should show:
+
+```text
+Currently unavailable
+```
+
+and prevent WhatsApp order-intent for that item.
+
+This would be a strong live demo feature.
+
+---
+
+# 14. MANAGER — OFFERS
+
+Provide a simple Offers control surface.
+
+Manager can:
+
+```text
+Activate / deactivate demo offer
+View current offer
+View engagement count
+```
+
+Do NOT build a complex marketing CMS.
+
+The point is operational control.
+
+---
+
+# 15. MANAGER — WHATSAPP
+
+Show WhatsApp handoff activity from the website.
+
+Example:
+
+```text
+13:42
+Double Smash
+Qty 2
+WhatsApp handoff initiated
+```
+
+Important:
+
+This represents:
+
+```text
+handoff intent
+```
+
+NOT confirmed orders.
+
+Clearly differentiate:
+
+```text
+WhatsApp Lead
+```
+
+from:
+
+```text
+Demo Order
+```
+
+---
+
+# 16. MANAGER — ACTIVITY FEED
+
+Show operational events such as:
+
+```text
+Order M043 accepted
+
+Order M041 marked ready
+
+Paneer Burger marked unavailable
+
+Kitchen load changed to BUSY
+
+Offer SMASH COMBO enabled
+
+WhatsApp handoff initiated
+```
+
+Use timestamps.
+
+---
+
+# 17. KITCHEN PAGE
+
+Route:
+
+```text
+/kitchen-demo?demo=1
+```
+
+The Kitchen interface should feel like a simplified:
+
+```text
+Kitchen Display System
+```
+
+It should be optimized for:
+
+* speed
+* visibility
+* large screens
+* touch interaction
+* minimal reading
+
+---
+
+# 18. KITCHEN DESIGN
+
+Do NOT reuse the public website layout.
+
+Do NOT use decorative animations.
+
+Kitchen UI should have:
+
+```text
+large cards
+large text
+clear states
+strong hierarchy
+minimal navigation
+large tap targets
+high contrast
+```
+
+The Monty’s brand can appear subtly.
+
+Functionality is more important than visual flair here.
+
+---
+
+# 19. KITCHEN HEADER
+
+Show:
+
+```text
+MONTY’S KITCHEN
+
+Current Time
+
+Active Orders
+
+Average Prep Time
+
+Kitchen Load
+```
+
+Example:
+
+```text
+Active: 7
+Average: 8m 21s
+Load: BUSY
+```
+
+---
+
+# 20. KITCHEN ORDER COLUMNS
+
+Recommended columns:
+
+```text
+NEW
+PREPARING
+READY
+```
+
+Do not show completed orders in the main preparation view.
+
+Completed orders can live under:
+
+```text
+History
+```
+
+---
+
+# 21. KITCHEN ORDER CARD
+
+Each card should make the actual food requirements extremely easy to scan.
+
+Example:
+
+```text
+M043
+
+6 MIN
+
+2 × DOUBLE SMASH
+1 × CRINKLE FRIES
+
+NO ONIONS
+EXTRA SAUCE
+
+[ START ]
+```
+
+Important item notes should visually stand out.
+
+---
+
+# 22. KITCHEN ACTIONS
+
+Kitchen should be able to:
+
+```text
+Start Preparation
+
+Mark Ready
+
+Request Cancellation
+```
+
+Kitchen should NOT directly cancel an order.
+
+This creates a more realistic operational workflow.
+
+---
+
+# 23. KITCHEN CANCELLATION REQUEST
+
+If Kitchen cannot fulfill an order:
+
+Kitchen presses:
+
+```text
+REQUEST CANCELLATION
+```
+
+Require a reason:
+
+```text
+Item unavailable
+Equipment issue
+Duplicate order
+Unable to fulfill
+Other
+```
+
+Then status becomes:
+
+```text
+CANCEL_REQUESTED
+```
+
+Manager receives the request.
+
+---
+
+# 24. MANAGER CANCELLATION APPROVAL
+
+Manager should see:
+
+```text
+Cancellation Requests
+```
+
+Example:
+
+```text
+Order M046
+
+Kitchen requested cancellation
+
+Reason:
+Chicken Smash unavailable
+
+[ APPROVE ]
+[ DENY ]
+```
+
+If approved:
+
+```text
+CANCELLED
+```
+
+If denied:
+
+return order to appropriate active state.
+
+Log both actions.
+
+This gives us a strong operational workflow demonstration.
+
+---
+
+# 25. KITCHEN ITEM AGGREGATION
+
+Add an optional useful panel:
+
+```text
+ITEMS IN QUEUE
+```
+
+Example:
+
+```text
+Double Smash      7
+Chicken Smash     4
+Paneer Burger     3
+Crinkle Fries     9
+```
+
+Calculate from active orders.
+
+This helps Kitchen understand upcoming workload.
+
+---
+
+# 26. ORDER AGE
+
+Kitchen cards should update order age continuously.
+
+Example:
+
+```text
+2 MIN
+
+7 MIN
+
+13 MIN
+```
+
+Use visual urgency:
+
+```text
+0–7 min
+normal
+
+8–10 min
+attention
+
+10+ min
+late
+```
+
+Keep it tasteful and accessible.
+
+---
+
+# 27. READY STATE
+
+When Kitchen presses:
+
+```text
+READY
+```
+
+the order should:
+
+* leave PREPARING
+* enter READY
+* update Manager Desk
+* log timestamp
+* create activity event
+
+Manager can then mark:
+
+```text
+COMPLETED
+```
+
+---
+
+# 28. MANAGER ↔ KITCHEN LIVE SYNCHRONIZATION
+
+This is one of the most important demo features.
+
+Example demonstration:
+
+Manager Desk:
+
+```text
+Order M048
+NEW
+```
+
+Kitchen sees:
+
+```text
+M048
+NEW
+```
+
+Kitchen presses:
+
+```text
+START
+```
+
+Manager immediately sees:
+
+```text
+M048
+PREPARING
+```
+
+Kitchen presses:
+
+```text
+READY
+```
+
+Manager immediately sees:
+
+```text
+M048
+READY
+```
+
+Manager presses:
+
+```text
+COMPLETED
+```
+
+Order disappears from active Kitchen queue.
+
+All of this can use shared browser/local demo state.
+
+---
+
+# 29. PUBLIC MENU ↔ MANAGER DEMO
+
+If practical, connect menu availability across surfaces.
+
+Example:
+
+Manager:
+
+```text
+Paneer Burger → UNAVAILABLE
+```
+
+Public menu:
+
+```text
+Paneer Burger
+Currently unavailable
+```
+
+Ask Monty assistant:
+
+If user requests that item, AI should respond using availability state.
+
+Example:
+
+```text
+Paneer Burger is currently unavailable.
+Would you like another vegetarian option?
+```
+
+This would be an excellent demonstration of the complete system.
+
+---
+
+# 30. OWNER DASHBOARD CONNECTION
+
+Do not substantially redesign `/owner-demo`.
+
+However, operational demo events may contribute to:
+
+```text
+order_intent
+orders_preparing
+orders_ready
+orders_completed
+cancellation_requests
+cancelled_orders
+average_prep_time
+```
+
+If you add these:
+
+clearly separate them from historical illustrative analytics.
+
+---
+
+# 31. ROLE SWITCHER FOR DEMO
+
+Add a small demo-only role switcher accessible from the demo interfaces.
+
+Example:
+
+```text
+Demo View:
+
+Owner
+Manager
+Kitchen
+Customer Site
+```
+
+Do NOT place this on the normal public website.
+
+Suggested routes:
+
+```text
+Customer
+/
+
+Owner
+/owner-demo?demo=1
+
+Manager
+/manager-demo?demo=1
+
+Kitchen
+/kitchen-demo?demo=1
+```
+
+This makes client presentation much easier.
+
+---
+
+# 32. DEMO RESET
+
+Add:
+
+```text
+Reset Demo
+```
+
+under a small settings/menu area.
+
+Reset should:
+
+* restore seeded demo orders
+* restore menu availability
+* restore demo offer states
+* clear demo operational activity
+* preserve normal public site assets
+
+Ask for confirmation before reset.
+
+---
+
+# 33. DEMO ORDER GENERATOR
+
+Optional but useful:
+
+Add a button inside Manager demo:
+
+```text
++ Generate Demo Order
+```
+
+This should create a believable synthetic order using existing `menu.json`.
+
+Useful for live presentation.
+
+Do NOT expose this as a real production capability.
+
+---
+
+# 34. NEW ORDER EXPERIENCE
+
+When a new demo order appears:
+
+Kitchen may use a subtle:
+
+```text
+new-order highlight
+```
+
+and optional soft sound.
+
+Provide:
+
+```text
+sound on/off
+```
+
+Do not autoplay loud sounds.
+
+---
+
+# 35. RESPONSIVE BEHAVIOR
+
+Manager Desk:
+
+should work on:
+
+```text
+desktop
+tablet
+```
+
+Kitchen:
+
+optimize primarily for:
+
+```text
+tablet
+desktop kitchen display
+```
+
+Still prevent broken layouts on phones.
+
+---
+
+# 36. ACCESSIBILITY
+
+Ensure:
+
+* clear status labels
+* status not communicated only with color
+* large touch targets
+* keyboard support where appropriate
+* adequate contrast
+* reduced-motion compatibility
+* confirmation for destructive actions
+
+---
+
+# 37. DEMO DATA LABELING
+
+Somewhere subtle but visible:
+
+```text
+Demo Operations
+Illustrative orders for prototype demonstration.
+```
+
+Do not repeat this on every order card.
+
+---
+
+# 38. NO PRODUCTION MISREPRESENTATION
+
+Do not claim:
+
+* these orders came from real customers
+* POS is connected
+* Swiggy/Zomato orders are live
+* WhatsApp messages create orders automatically
+* Kitchen hardware is connected
+* inventory is live
+
+These are prototype workflows.
+
+---
+
+# 39. REQUIRED EVENT TRACKING
+
+Extend the existing event system with:
+
+```text
+demo_order_created
+
+manager_order_accepted
+
+kitchen_preparation_started
+
+kitchen_order_ready
+
+manager_order_completed
+
+kitchen_cancel_requested
+
+manager_cancel_approved
+
+manager_cancel_denied
+
+menu_item_disabled
+
+menu_item_enabled
+
+demo_offer_enabled
+
+demo_offer_disabled
+```
+
+Do not record unnecessary personal details.
+
+---
+
+# 40. OPERATIONS METRICS
+
+Calculate from demo state:
+
+```text
+active_orders
+
+orders_waiting
+
+orders_preparing
+
+orders_ready
+
+average_prep_time
+
+longest_wait
+
+items_in_queue
+
+cancellation_requests
+
+completed_orders
+
+cancelled_orders
+```
+
+Avoid hardcoded KPI values.
+
+---
+
+# 41. UI DESIGN DIRECTION
+
+## Manager
+
+Think:
+
+```text
+restaurant command center
+```
+
+Characteristics:
+
+* clean
+* operational
+* compact
+* informative
+* actionable
+
+Use:
+
+* cards
+* status chips
+* tables
+* order boards
+* concise charts only when helpful
+
+---
+
+## Kitchen
+
+Think:
+
+```text
+KDS / preparation board
+```
+
+Characteristics:
+
+* big
+* obvious
+* fast
+* high contrast
+* minimal chrome
+* large buttons
+* large timers
+* minimal animations
+
+---
+
+# 42. TESTING
+
+Add focused tests for:
+
+```text
+manager page loads
+
+kitchen page loads
+
+seed orders load
+
+manager accepts order
+
+kitchen starts preparation
+
+kitchen marks ready
+
+manager marks completed
+
+cancellation request
+
+cancellation approve
+
+cancellation deny
+
+menu availability toggle
+
+shared state updates
+
+demo reset
+
+new demo order generation
+
+event logging
+```
+
+---
+
+# 43. QA
+
+Manually test the complete demo flow:
+
+```text
+1. Reset demo
+
+2. Open Manager Desk
+
+3. Generate new demo order
+
+4. Open Kitchen
+
+5. Confirm order appears
+
+6. Start preparation
+
+7. Confirm Manager updates
+
+8. Mark Ready
+
+9. Confirm Manager updates
+
+10. Complete order from Manager
+
+11. Verify activity log
+
+12. Disable a menu item from Manager
+
+13. Verify public menu reflects availability
+
+14. Ask Monty assistant about that unavailable item
+
+15. Test cancellation request from Kitchen
+
+16. Approve from Manager
+
+17. Verify both interfaces update
+
+18. Refresh browser
+
+19. Ensure demo state remains consistent
+```
+
+Fix all broken transitions before declaring complete.
+
+---
+
+# 44. UPDATE PROJECT DOCUMENTATION
+
+Update relevant docs:
+
+```text
+PROJECT_CONTEXT.md
+
+FEATURES.md
+
+DATA_MODEL.md
+
+ANALYTICS_EVENTS.md
+
+DEMO_DATA_SPEC.md
+
+SITE_MAP.md
+```
+
+Add new docs if useful:
+
+```text
+MANAGER_DESK.md
+
+KITCHEN_OPERATIONS.md
+```
+
+---
+
+# 45. DO NOT CHANGE EXISTING WORK WITHOUT REASON
+
+Preserve:
+
+* current public design
+* hero
+* menu
+* Ask Monty
+* WhatsApp flow
+* owner dashboard
+* existing analytics
+* reduced-motion behavior
+* privacy protections
+
+Only modify shared systems where required to integrate the new operational roles.
+
+---
+
+# FINAL EXPERIENCE
+
+After implementation, the demo should tell this story:
+
+```text
+CUSTOMER
+discovers product
+↓
+AI helps customer decide
+↓
+WhatsApp creates conversion intent
+```
+
+Then:
+
+```text
+MANAGER
+controls operations and availability
+↓
+KITCHEN
+prepares active orders
+↓
+MANAGER
+tracks fulfillment
+```
+
+And:
+
+```text
+OWNER
+sees performance and intelligence
+```
+
+The final Monty’s prototype should demonstrate:
+
+> **Customer Experience + AI + Conversion + Restaurant Operations + Kitchen Fulfillment + Business Intelligence**
+
+without falsely presenting prototype integrations as live production systems.
+
+Implement both new pages and fully test their shared demo workflow before completion.

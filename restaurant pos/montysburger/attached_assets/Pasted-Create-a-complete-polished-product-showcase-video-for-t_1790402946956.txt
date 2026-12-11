@@ -1,0 +1,464 @@
+Create a complete, polished **product showcase video for the existing Monty’s Burger website/application in this Replit project**.
+
+Do not give me instructions for making the video. **Inspect the project, record the application, edit the footage, render the final MP4, and deliver it yourself.**
+
+## Goal
+
+Create a professional **3–4 minute cinematic demo** suitable for:
+
+- client presentations
+- GRUPINV portfolio
+- sales demos
+- website proof-of-work
+- social media
+
+The video should feel like a polished SaaS/product-launch video, not a QA screen recording.
+
+## First: Inspect the Existing Project
+
+Before recording, inspect the repository and identify all completed features, routes, roles, pages, animations, dashboards, workflows, demo data, and existing Playwright tests.
+
+Use the existing application as the source of truth.
+
+Do not redesign or unnecessarily modify the main application.
+
+Create all video-related files inside:
+
+```text
+/video-showcase/
+```
+
+## Main Story
+
+The primary video narrative must be:
+
+**Customer → Manager → Kitchen → Customer → Owner Analytics**
+
+Show the complete real workflow.
+
+### 1. Opening
+
+Start with the strongest Monty’s Burger homepage/hero section.
+
+Show:
+
+- branding
+- burger visuals
+- animations
+- smooth scrolling
+- important homepage sections
+
+Suggested opening text:
+
+**MONTY'S BURGER**  
+**More than an ordering website.**
+
+### 2. Customer Ordering
+
+Show the customer:
+
+- browsing the menu
+- viewing products/categories
+- adding Chicken Smash Burger
+- opening cart
+- changing quantity to 2
+- seeing subtotal/total update
+- proceeding to checkout
+- placing a pickup order
+
+Use current application prices rather than hard-coding old values.
+
+After ordering, show:
+
+- Order ID
+- Token
+- Order Received / Placed
+- order-tracking interface
+
+### 3. Manager — Live Order
+
+Keep Manager open in another tab.
+
+Show the newly placed website order appearing **without manual refresh**.
+
+Show:
+
+- token
+- product
+- quantity
+- total
+- Website source
+
+Then click:
+
+**ACCEPT ORDER**
+
+Caption:
+
+**Real-time order synchronization**
+
+### 4. Customer Live Update
+
+Switch to customer tracking.
+
+Show status automatically updating to:
+
+**ACCEPTED**
+
+without refresh.
+
+### 5. Kitchen Workflow
+
+Show the accepted order appearing automatically in Kitchen.
+
+Click:
+
+**START PREPARATION**
+
+Show:
+
+**PREPARING**
+
+Then briefly show Manager and Customer updating automatically.
+
+Suggested caption:
+
+**One update. Every interface synchronized.**
+
+Then return to Kitchen and click:
+
+**MARK READY**
+
+Show:
+
+- Kitchen → READY
+- Manager → READY
+- Customer → ORDER READY
+- customer READY toast/in-app notification
+
+### 6. Complete Order
+
+In Manager click:
+
+**COMPLETE ORDER**
+
+Briefly show the completed state across:
+
+- Manager
+- Kitchen
+- Customer
+
+### 7. Owner Analytics
+
+Show Owner analytics updating from this completed website order.
+
+Highlight the actual implemented metrics that changed, such as:
+
+- Website Orders
+- Completed Orders
+- Completed Demo Value
+- Product Performance
+- Units Sold
+- Average Order Value
+- Prep Time
+- Fulfillment Time
+- Activity / order lifecycle
+
+Caption:
+
+**Live operational analytics**
+
+Do not present demo values as real production revenue.
+
+## Secondary Features
+
+After the main workflow, briefly demonstrate the strongest additional operational features.
+
+### Availability
+
+Manager marks an item unavailable.
+
+Show that:
+
+- customer cannot add the unavailable item
+- stale cart checkout is blocked if applicable
+
+Caption:
+
+**Real-time menu control**
+
+### Cancellation Governance
+
+Show:
+
+**Kitchen → Request Cancellation → Manager Approve**
+
+If practical, also show:
+
+**Kitchen → Request Cancellation → Manager Deny**
+
+Caption:
+
+**Kitchen requests. Management decides.**
+
+### WhatsApp Separation
+
+If implemented, show the WhatsApp handoff and demonstrate that it does not create a website order.
+
+Do not claim WhatsApp automation beyond what actually exists.
+
+### Persistence
+
+Refresh an interface and show order/history/analytics remain available.
+
+Caption:
+
+**Persistent order state**
+
+### Other Features
+
+Include any additional polished features discovered during inspection, especially:
+
+- menu filters/categories
+- responsive/mobile customer site
+- animations
+- store controls
+- analytics
+- dashboard functionality
+- operational settings
+
+Do not waste time showing minor screens with little business value.
+
+## Video Style
+
+Make the video:
+
+- premium
+- modern
+- energetic
+- cinematic
+- burger-brand appropriate
+
+Use:
+
+- smooth scrolling
+- controlled zooms
+- slow push-ins
+- clean transitions
+- deliberate cursor movement
+- occasional split screen
+
+Use split screen especially for moments such as:
+
+**Kitchen status change → Customer status automatically updates**
+
+or:
+
+**Manager completes order → Owner analytics update**
+
+Do not overuse zoom effects.
+
+Do not show:
+
+- Replit editor
+- source code
+- terminal
+- DevTools
+- Playwright logs
+- debug screens
+- passwords
+- API keys
+- console errors
+
+## Captions
+
+Keep text overlays short.
+
+Examples:
+
+**Real-time ordering**
+
+**Connected restaurant operations**
+
+**Live order synchronization**
+
+**Kitchen workflow**
+
+**Customer updated instantly**
+
+**Operational analytics**
+
+**Real-time menu control**
+
+**Persistent order state**
+
+**One connected restaurant system**
+
+## Audio
+
+If good-quality TTS is available locally, create a short professional narration.
+
+Do not use poor robotic TTS merely to have narration.
+
+Otherwise use:
+
+- captions
+- subtle sound effects
+- appropriate background music
+
+Do not use copyrighted music without clear permission.
+
+## Recording / Editing
+
+Prefer:
+
+- Playwright
+- Chromium
+- FFmpeg
+- Node/Python
+
+Use separate browser tabs/views for:
+
+1. Customer
+2. Manager
+3. Kitchen
+4. Owner
+
+Demonstrate the **real application state and real synchronization**.
+
+Do not fake UI status changes during editing.
+
+Target output:
+
+- 1920×1080
+- 16:9
+- 30 or 60 FPS
+- H.264 MP4
+- sharp readable UI
+
+Final file:
+
+```text
+/video-showcase/output/montys-burger-product-showcase.mp4
+```
+
+## Required Project Files
+
+Create:
+
+```text
+/video-showcase/
+    storyboard.md
+    video-plan.md
+    video.config.json
+    README.md
+
+    /captures
+    /audio
+    /scripts
+    /temp
+    /output
+```
+
+`video.config.json` should make common settings easy to change, including:
+
+- scene durations
+- captions
+- viewport
+- resolution
+- FPS
+- zoom levels
+- music volume
+- narration on/off
+- demo item
+- demo quantity
+
+## Accuracy
+
+The existing QA confirms:
+
+- 55 checks passed
+- 0 failed
+- 0 browser console errors
+- live cross-tab synchronization works
+- customer READY notification works
+- Owner metrics update
+- persistence works
+- WhatsApp separation works
+- cancellation approve/deny works
+
+However, this is still a browser/demo system.
+
+Do NOT claim:
+
+- real payment processing
+- production POS integration
+- external kitchen integration
+- real external customer notifications
+
+unless those features are separately verified in the application.
+
+## Final Scene
+
+Finish with a strong Monty’s visual.
+
+Suggested ending:
+
+**MONTY'S BURGER**
+
+**From customer order to restaurant operations — connected.**
+
+Optionally add:
+
+**Designed & Developed by GRUPINV**
+
+if GRUPINV branding is appropriate for this project.
+
+## Final QA
+
+Before finishing, verify the exported video for:
+
+- blank frames
+- broken images
+- clipped captions
+- cursor glitches
+- browser errors
+- incorrect prices
+- exposed private information
+- poor audio sync
+- unreadable UI
+- inconsistent application state
+- excessive dead time
+
+Fix weak scenes and re-render if necessary.
+
+## Deliverables
+
+Do not stop after planning.
+
+Actually produce:
+
+1. `/video-showcase/output/montys-burger-product-showcase.mp4`
+2. storyboard
+3. video plan
+4. reusable recording/editing scripts
+5. editable config
+6. README explaining how to regenerate the video
+
+If practical, also create a **45–60 second short version** using the strongest moments.
+
+At completion report:
+
+- final video path
+- duration
+- resolution
+- FPS
+- file size
+- features shown
+- narration/music used
+- any features skipped
+- any issues discovered
+- post-render QA result
+- exact command to regenerate the video
+
+**Start by inspecting the current Monty’s Burger repository, create the storyboard, and then immediately produce the complete video.**
