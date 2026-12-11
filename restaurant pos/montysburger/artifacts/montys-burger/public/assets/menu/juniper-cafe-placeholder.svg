@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sample Juniper Café item placeholder">
+  <rect width="800" height="600" fill="#fbf8ef"/>
+  <circle cx="400" cy="300" r="174" fill="#e7eee7"/>
+  <path d="M270 270h238v120a78 78 0 0 1-78 78h-82a78 78 0 0 1-78-78V270Z" fill="#315e4e"/>
+  <path d="M508 300h38a52 52 0 0 1 0 104h-38" fill="none" stroke="#315e4e" stroke-width="22"/>
+  <path d="M330 216c-12-28 14-37 4-64m63 64c-12-28 14-37 4-64m63 64c-12-28 14-37 4-64" fill="none" stroke="#d5a747" stroke-linecap="round" stroke-width="10"/>
+  <text x="400" y="520" text-anchor="middle" fill="#315e4e" font-family="Georgia,serif" font-size="30">SAMPLE MENU ART</text>
+</svg>
