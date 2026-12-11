@@ -1,0 +1,265 @@
+{
+  "generatedAt": "2026-09-26T08:16:42.239Z",
+  "itemName": "Chicken Smash Burger",
+  "orderId": "ORD-DEMO-0057-EC9F17",
+  "token": "M057",
+  "captures": [
+    {
+      "id": "01-hero",
+      "note": "Homepage hero",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/?demo=1"
+    },
+    {
+      "id": "02-home-story",
+      "note": "Homepage brand story",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/?demo=1"
+    },
+    {
+      "id": "03-menu",
+      "note": "Menu categories and products",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/menu?demo=1"
+    },
+    {
+      "id": "04-product",
+      "note": "Chicken Smash Burger",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/menu/chicken-smash-burger?demo=1"
+    },
+    {
+      "id": "05-cart",
+      "note": "Quantity 2 and updated totals",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/cart?demo=1"
+    },
+    {
+      "id": "06-checkout",
+      "note": "Pickup checkout",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/checkout?demo=1"
+    },
+    {
+      "id": "07-tracking",
+      "note": "ORD-DEMO-0057-EC9F17 · M057",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/order/ORD-DEMO-0057-EC9F17?demo=1"
+    },
+    {
+      "id": "08-manager-live",
+      "note": "New website order M057",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "09-customer-accepted",
+      "note": "Customer accepted status",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/order/ORD-DEMO-0057-EC9F17?demo=1"
+    },
+    {
+      "id": "10-kitchen-accepted",
+      "note": "Order appears automatically",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/kitchen-demo?demo=1"
+    },
+    {
+      "id": "11-kitchen-preparing",
+      "note": "Preparation started",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/kitchen-demo?demo=1"
+    },
+    {
+      "id": "12-customer-preparing",
+      "note": "Customer sees preparing",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/order/ORD-DEMO-0057-EC9F17?demo=1"
+    },
+    {
+      "id": "13-kitchen-ready-before",
+      "note": "Preparation before the ready action",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/kitchen-demo?demo=1"
+    },
+    {
+      "id": "13-kitchen-ready",
+      "note": "Ready in kitchen",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/kitchen-demo?demo=1"
+    },
+    {
+      "id": "14-customer-ready",
+      "note": "Ready toast and progress",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/order/ORD-DEMO-0057-EC9F17?demo=1"
+    },
+    {
+      "id": "15-manager-completed-before",
+      "note": "Ready order before Manager completion",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "15-manager-completed",
+      "note": "Completed order in Manager history",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "16-kitchen-completed",
+      "note": "Completed order in Kitchen history",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/kitchen-demo?demo=1"
+    },
+    {
+      "id": "17-completed",
+      "note": "Completed customer journey",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/order/ORD-DEMO-0057-EC9F17?demo=1"
+    },
+    {
+      "id": "18-owner-overview",
+      "note": "Updated demo metrics",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/owner-demo?demo=1"
+    },
+    {
+      "id": "19-owner-products",
+      "note": "Product performance",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/owner-demo?demo=1"
+    },
+    {
+      "id": "20-availability-manager-before",
+      "note": "Chicken Smash Burger available before the toggle",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "20-availability-manager",
+      "note": "Chicken Smash Burger unavailable",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "21-availability-customer",
+      "note": "Unavailable customer state",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/menu?demo=1"
+    },
+    {
+      "id": "22-persistence",
+      "note": "Completed order after refresh",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/manager-demo?demo=1"
+    },
+    {
+      "id": "23-final",
+      "note": "Closing brand image",
+      "url": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev/?demo=1"
+    }
+  ],
+  "actions": [
+    {
+      "id": "add-to-cart",
+      "role": "Customer",
+      "startSeconds": 9.341,
+      "clickSeconds": 10.475,
+      "endSeconds": 10.984,
+      "target": {
+        "x": 1305.40625,
+        "y": 732.640625,
+        "width": 127.015625,
+        "height": 44
+      }
+    },
+    {
+      "id": "checkout",
+      "role": "Customer",
+      "startSeconds": 11.893,
+      "clickSeconds": 13.112,
+      "endSeconds": 13.615,
+      "target": {
+        "x": 1168.53125,
+        "y": 573.375,
+        "width": 328.46875,
+        "height": 48
+      }
+    },
+    {
+      "id": "place-order",
+      "role": "Customer",
+      "startSeconds": 14.331,
+      "clickSeconds": 15.506,
+      "endSeconds": 16.008,
+      "target": {
+        "x": 423,
+        "y": 746.09375,
+        "width": 679.53125,
+        "height": 48
+      }
+    },
+    {
+      "id": "accept-order",
+      "role": "Manager",
+      "startSeconds": 17.569,
+      "clickSeconds": 18.74,
+      "endSeconds": 19.244,
+      "target": {
+        "x": 243.59375,
+        "y": 872,
+        "width": 96.34375,
+        "height": 31
+      }
+    },
+    {
+      "id": "start-preparation",
+      "role": "Kitchen",
+      "startSeconds": 21.42,
+      "clickSeconds": 22.614,
+      "endSeconds": 23.121,
+      "target": {
+        "x": 65.390625,
+        "y": 579.25,
+        "width": 551.734375,
+        "height": 42
+      }
+    },
+    {
+      "id": "mark-ready",
+      "role": "Kitchen",
+      "startSeconds": 25.019,
+      "clickSeconds": 26.12,
+      "endSeconds": 26.627,
+      "target": {
+        "x": 684.125,
+        "y": 652.6875,
+        "width": 551.734375,
+        "height": 42
+      }
+    },
+    {
+      "id": "complete-order",
+      "role": "Manager",
+      "startSeconds": 28.887,
+      "clickSeconds": 30.017,
+      "endSeconds": 30.52,
+      "target": {
+        "x": 994.765625,
+        "y": 872,
+        "width": 111.609375,
+        "height": 31
+      }
+    },
+    {
+      "id": "mark-unavailable",
+      "role": "Manager",
+      "startSeconds": 35.603,
+      "clickSeconds": 36.723,
+      "endSeconds": 37.226,
+      "target": {
+        "x": 1586.40625,
+        "y": 355.5,
+        "width": 100,
+        "height": 33
+      }
+    }
+  ],
+  "focusTargets": {
+    "08-manager-live": {
+      "x": 230.59375,
+      "y": 748,
+      "width": 240.390625,
+      "height": 205
+    },
+    "10-kitchen-accepted": {
+      "x": 50.390625,
+      "y": 410.875,
+      "width": 581.734375,
+      "height": 279.375
+    }
+  },
+  "videos": {
+    "Manager": "/home/runner/workspace/video-showcase/captures/recordings/page@1f7fb99495e277db3e2096586261f00a.webm",
+    "Owner": "/home/runner/workspace/video-showcase/captures/recordings/page@275589ac485f9d73421b58eb8f1d0406.webm",
+    "Customer": "/home/runner/workspace/video-showcase/captures/recordings/page@7be434e25a035fe458a2bd2b5206467d.webm",
+    "Kitchen": "/home/runner/workspace/video-showcase/captures/recordings/page@b67f2d0b3d04e27c50bf170589f4a61f.webm"
+  },
+  "consoleErrors": []
+}
