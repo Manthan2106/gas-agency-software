@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monty's Order Pipeline Test Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211d1c;
+      --muted: #675f59;
+      --paper: #fbf8f0;
+      --card: #fffefa;
+      --line: #e5dccd;
+      --maroon: #50172a;
+      --gold: #e6a52b;
+      --green: #17633f;
+      --green-bg: #e7f5ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(980px, calc(100% - 32px)); margin: 40px auto 64px; }
+    .topline { height: 7px; background: var(--gold); border-radius: 8px 8px 0 0; }
+    header, section { background: var(--card); border: 1px solid var(--line); }
+    header { padding: 30px clamp(20px, 5vw, 48px); border-top: 0; }
+    .eyebrow { color: var(--maroon); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -.04em; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+    p { margin: 8px 0; color: var(--muted); }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      border-radius: 999px; padding: 7px 13px; color: var(--green);
+      background: var(--green-bg); font-size: 12px; font-weight: 800;
+    }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #27975f; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; }
+    .metric { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .metric span { display: block; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .metric strong { display: block; margin-top: 4px; color: var(--maroon); font-size: 22px; }
+    section { margin-top: 16px; padding: 24px clamp(18px, 4vw, 34px); border-radius: 10px; }
+    .journey {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 14px 0 4px; font-size: 12px; font-weight: 750;
+    }
+    .journey span { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; background: #fff; }
+    .journey b { color: var(--gold); }
+    .test-list { margin: 0; padding: 0; list-style: none; counter-reset: tests; }
+    .test-list li {
+      display: grid; grid-template-columns: 32px 1fr auto; gap: 10px;
+      align-items: start; padding: 10px 0; border-top: 1px solid #eee8df;
+      counter-increment: tests;
+    }
+    .test-list li::before { content: counter(tests, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 2px; }
+    .pass { color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .07em; }
+    .callout { border-left: 3px solid var(--gold); padding: 10px 13px; background: #fff8e9; color: #584624; }
+    .foot { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 620px) {
+      main { width: min(100% - 20px, 980px); margin-top: 16px; }
+      .summary { grid-template-columns: 1fr; }
+      .test-list li { grid-template-columns: 27px 1fr auto; gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline" aria-hidden="true"></div>
+    <header>
+      <div class="eyebrow">Monty's Burger · QA Report · September 25, 2026</div>
+      <h1>Order Pipeline Test Report</h1>
+      <p>Customer website order creation through Manager acceptance, Kitchen preparation, completion, and Owner reporting.</p>
+      <div class="status">PASS · 20 of 20 pipeline tests</div>
+      <div class="summary" aria-label="Test summary">
+        <div class="metric"><span>Pipeline suite</span><strong>20 / 20</strong></div>
+        <div class="metric"><span>Full regression suite</span><strong>42 / 42</strong></div>
+        <div class="metric"><span>Production build</span><strong>Passed</strong></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>What was verified</h2>
+      <p>Six end-to-end state journeys covered pickup and dine-in orders, different menu items and quantities, optional customer display details, and an order note. Each journey exercised the shared operations state and the same Owner metrics selector used by the dashboard.</p>
+      <div class="journey" aria-label="Order status journey">
+        <span>Customer places order</span><b aria-hidden="true">→</b>
+        <span>PLACED</span><b aria-hidden="true">→</b>
+        <span>Manager accepts</span><b aria-hidden="true">→</b>
+        <span>Kitchen prepares</span><b aria-hidden="true">→</b>
+        <span>READY</span><b aria-hidden="true">→</b>
+        <span>Manager completes</span><b aria-hidden="true">→</b>
+        <span>Owner metrics update</span>
+      </div>
+      <p>The suite also checked trusted menu-price snapshots, duplicate line aggregation, validation and availability rechecks, customer-text exclusion from activity events, synthetic-order separation, cancellation counts, invalid status transitions, and cart-storage normalization.</p>
+    </section>
+
+    <section>
+      <h2>Pipeline test cases</h2>
+      <ol class="test-list">
+        <li><span>Snapshots trusted menu pricing and aggregates duplicate cart lines</span><b class="pass">PASS</b></li>
+        <li><span>Does not let Kitchen skip Manager acceptance</span><b class="pass">PASS</b></li>
+        <li><span>Records a website order event without logging customer free text</span><b class="pass">PASS</b></li>
+        <li><span>Rejects empty, invalid, over-limit, and unavailable cart contents</span><b class="pass">PASS</b></li>
+        <li><span>Single-item pickup reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Multi-item pickup reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Single-item dine-in reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Group dine-in reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Pickup with guest details reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Dine-in with kitchen note reaches completed status and Owner metrics</span><b class="pass">PASS</b></li>
+        <li><span>Does not attach table information to a pickup order</span><b class="pass">PASS</b></li>
+        <li><span>Rejects unsupported order types</span><b class="pass">PASS</b></li>
+        <li><span>Rejects fractional quantities</span><b class="pass">PASS</b></li>
+        <li><span>Rejects zero quantities</span><b class="pass">PASS</b></li>
+        <li><span>Rechecks availability when checkout creates the order</span><b class="pass">PASS</b></li>
+        <li><span>Keeps synthetic demo orders out of Owner website-order metrics</span><b class="pass">PASS</b></li>
+        <li><span>Removes cancelled orders from waiting and completed Owner counts</span><b class="pass">PASS</b></li>
+        <li><span>Rejects skipped Kitchen and Manager transitions without changing the order</span><b class="pass">PASS</b></li>
+        <li><span>Drops malformed and unknown cart rows, combines duplicates, and caps stale quantities</span><b class="pass">PASS</b></li>
+        <li><span>Returns an empty cart for invalid storage shapes</span><b class="pass">PASS</b></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Execution details</h2>
+      <p><strong>Targeted pipeline command:</strong> <code>npx vitest run src/order-pipeline.test.ts --reporter=verbose</code><br>
+      Result: 1 test file passed; 20 tests passed; 0 failed.</p>
+      <p><strong>Full suite:</strong> <code>npm test</code><br>
+      Result: 3 test files passed; 42 tests passed; 0 failed.</p>
+      <p><strong>Build:</strong> <code>npm run build</code><br>
+      TypeScript check and Vite production build passed. Vite emitted a non-blocking warning that a JavaScript chunk exceeds 500 kB after minification.</p>
+    </section>
+
+    <section>
+      <h2>Scope and limits</h2>
+      <div class="callout">These are automated integration tests of the browser-local order model, transition rules, and Owner metrics selector. They do not automate real browser clicks or test a backend, POS, actual payment, kitchen hardware, or customer notifications.</div>
+      <p>No real customer order or payment was created. This remains an illustrative, local-state demo.</p>
+    </section>
+    <p class="foot">Generated from the Vitest and build results for this workspace on September 25, 2026.</p>
+  </main>
+</body>
+</html>

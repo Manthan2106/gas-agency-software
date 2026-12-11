@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-10-07T07:16:41.101Z",
+  "baseUrl": "https://ac5d9922-b2c8-4329-be4a-ef548b39a5f7-00-3chdg3gwabzgq.pike.replit.dev",
+  "browser": "Playwright + system Chromium",
+  "result": "PASS",
+  "orderId": "ORD-DEMO-0057-351BE7",
+  "token": "M057",
+  "itemName": "Chicken Smash Burger",
+  "quantity": 2,
+  "total": 640,
+  "checksPassed": 55,
+  "checksFailed": 0,
+  "consoleErrors": [],
+  "issuesFixed": [
+    "Owner overview now reports completed website demo units, product performance, average order value, prep time, and fulfillment time separately from historical fixture analytics."
+  ],
+  "results": [
+    {
+      "section": "Main Pipeline",
+      "name": "1. Reset demo state",
+      "status": "PASS",
+      "detail": "Manager reset completed"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "2. Open Owner tab and record baseline metrics",
+      "status": "PASS",
+      "detail": "{\"websiteOrders\":0,\"completed\":0,\"completedDemoValue\":0}"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "3. Open customer site and browse a menu.json item",
+      "status": "PASS",
+      "detail": "Chicken Smash Burger"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "4. Read menu price and click Add to cart",
+      "status": "PASS",
+      "detail": "Chicken Smash Burger · 320"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "5. Verify the cart count visibly updates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "6. Open cart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "7. Change quantity and verify subtotal and total",
+      "status": "PASS",
+      "detail": "quantity=2; subtotal=640; total=640"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "8. Proceed to website checkout",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "9. Place a pickup order",
+      "status": "PASS",
+      "detail": "ORD-DEMO-0057-351BE7"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "10. Verify the actual order-tracking UI opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "11. Capture generated order ID and token",
+      "status": "PASS",
+      "detail": "ID=ORD-DEMO-0057-351BE7; token=M057"
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "12. Verify customer status is PLACED / ORDER RECEIVED",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "13. Keep Manager tab open on the order board",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "14. Verify order appears in Manager without manual refresh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "15. Verify token, items, quantity, total, and Website source",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "Kitchen does not show a PLACED order before Manager acceptance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "16. Click ACCEPT ORDER in Manager UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "17. Verify Manager visibly changes order to ACCEPTED",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "18. Verify customer status changes to ACCEPTED automatically",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "19. Open Kitchen display tab",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "20. Verify accepted order appears in Kitchen automatically",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "21. Click START PREPARATION in Kitchen UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "22. Verify Kitchen shows PREPARING",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "23. Verify Manager shows PREPARING automatically",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "24. Verify customer shows being prepared automatically",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "25. Click MARK READY in Kitchen UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "26. Verify Kitchen displays READY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "27. Verify Manager displays the order in READY queue",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Live Cross-Tab Sync",
+      "name": "28. Verify customer tracking changes to ORDER READY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Customer READY Notification",
+      "name": "29. Verify visible in-app READY toast",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "30. Click COMPLETE ORDER in Manager UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "31. Verify Manager, Kitchen, and customer show completion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Main Pipeline",
+      "name": "32. Verify Owner tab stayed open for live updates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "33. Verify completed order count updates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "34. Verify Website Orders increments by one",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "35. Verify completed demo value reflects the menu-price order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "36. Verify completed units sold update for this product",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "37. Verify website product performance contains the completed item",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "38. Verify average demo order value updates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "39. Verify website prep and fulfillment timings update",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "40. Verify Owner activity includes the order lifecycle",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Owner Visible Analytics Update",
+      "name": "41. Verify seeded synthetic orders are not counted as website orders",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Persistence After Refresh",
+      "name": "42. Refresh all four tabs and verify customer tracking persists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Persistence After Refresh",
+      "name": "43. Verify Manager order history persists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Persistence After Refresh",
+      "name": "44. Verify Kitchen history persists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Persistence After Refresh",
+      "name": "45. Verify Owner metrics persist after refresh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional A · Availability",
+      "name": "Load a second item into the customer cart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional A · Availability",
+      "name": "Mark the cart item unavailable from Manager UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional A · Availability",
+      "name": "Unavailable menu item cannot be added",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional A · Availability",
+      "name": "Stale cart item cannot be placed at checkout",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional E · WhatsApp separation",
+      "name": "Complete the separate WhatsApp handoff without creating a website order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Additional C · Cancellation approval",
+      "name": "Request cancellation in Kitchen and approve it in Manager",
+      "status": "PASS",
+      "detail": "M058-B4ADBC1D"
+    },
+    {
+      "section": "Additional D · Cancellation denial",
+      "name": "Request cancellation in Kitchen and deny it in Manager",
+      "status": "PASS",
+      "detail": "M059-24A345C0"
+    },
+    {
+      "section": "Additional F · Demo reset",
+      "name": "Reset restores seeded demo state and clears customer cart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Console Errors",
+      "name": "No browser console, React, or uncaught errors across the four tabs",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "mainFlowReachedCompletion": true
+}
