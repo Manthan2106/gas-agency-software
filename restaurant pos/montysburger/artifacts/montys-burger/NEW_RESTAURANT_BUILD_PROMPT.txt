@@ -1,0 +1,9 @@
+You have been given GRUPINV's reusable Restaurant Platform starter.
+
+Do not rebuild the ordering, manager, kitchen, finance, invoice, inventory, or analytics systems unless a verified requirement calls for an extension. First inspect `README_HANDOFF.md`, `docs/ARCHITECTURE.md`, `docs/DEMO_VS_PRODUCTION.md`, and `ARCHITECTURE_AUDIT.md`. Treat browser-local business workflows as demonstrations, not production services.
+
+Create a new restaurant as a separate deployment. Start from `clients/_restaurant-template/`, add a unique client profile and catalog, validate the feature configuration, and use a dedicated database, Clerk setup, storage, and integration credentials. Do not copy Monty's menu, customer data, business records, credentials, or client-owned media.
+
+Design a new restaurant-specific frontend and import only client-approved assets/content. Keep shared business logic unchanged wherever practical. Do not enable a feature that the app only simulates. Do not enable WhatsApp, payment, POS, or other providers until the actual provider integration is configured and tested.
+
+Before delivery, run the documented typecheck, frontend and server tests, production build, and relevant browser regression tests. Test valid and invalid feature combinations, direct routes, server permissions, and the selected client's profile/catalog. Document limitations and any behavior that remains browser-local.

@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "currency": "INR",
+  "verificationNote": "Synthetic architecture-proof catalogue only. Replace with client-verified names, prices, ingredients, and allergen details before publishing.",
+  "categories": [
+    { "id": "juniper-coffee", "name": "Coffee", "slug": "coffee", "description": "Sample café drinks", "displayOrder": 1, "available": true },
+    { "id": "juniper-brunch", "name": "Brunch", "slug": "brunch", "description": "Sample café plates", "displayOrder": 2, "available": true }
+  ],
+  "items": [
+    {
+      "id": "JUNIPER_ITEM_001",
+      "slug": "cardamom-cloud-latte",
+      "name": "Cardamom Cloud Latte",
+      "category": "juniper-coffee",
+      "description": "Synthetic sample item for the second-client architecture proof.",
+      "price": 220,
+      "currency": "INR",
+      "tags": ["coffee", "sample"],
+      "dietary": ["vegetarian"],
+      "ingredients": [],
+      "allergenInformation": null,
+      "available": true,
+      "featured": true,
+      "bestSeller": false,
+      "verificationStatus": "DEMO_SYNTHETIC",
+      "notes": "Replace with verified café content before publication."
+    },
+    {
+      "id": "JUNIPER_ITEM_002",
+      "slug": "juniper-garden-toast",
+      "name": "Juniper Garden Toast",
+      "category": "juniper-brunch",
+      "description": "Synthetic sample item for the second-client architecture proof.",
+      "price": 285,
+      "currency": "INR",
+      "tags": ["brunch", "sample"],
+      "dietary": ["vegetarian"],
+      "ingredients": [],
+      "allergenInformation": null,
+      "available": true,
+      "featured": false,
+      "bestSeller": false,
+      "verificationStatus": "DEMO_SYNTHETIC",
+      "notes": "Replace with verified café content before publication."
+    }
+  ]
+}

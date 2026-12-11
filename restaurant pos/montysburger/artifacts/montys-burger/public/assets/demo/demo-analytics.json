@@ -1,0 +1,140 @@
+{
+  "label": "DEMO_SYNTHETIC — Illustrative data. Not actual Monty's performance.",
+  "generatedAt": "2026-09-25",
+  "period": "30 days (2026-08-26 to 2026-09-25)",
+  "totals": {
+    "sessions": 847,
+    "menuViews": 612,
+    "productViews": 489,
+    "aiOpens": 283,
+    "aiQueries": 317,
+    "aiRecommendationClicks": 214,
+    "whatsappClicks": 178,
+    "whatsappHandoffs": 134,
+    "orderIntents": 156,
+    "conversionRate": 15.8,
+    "aiAnswerRate": 94.3,
+    "recommendationCTR": 67.5,
+    "aiToWhatsappRate": 47.3
+  },
+  "dailySessions": [
+    { "date": "2026-08-26", "sessions": 31, "menuViews": 22, "aiOpens": 11, "handoffs": 5 },
+    { "date": "2026-08-27", "sessions": 24, "menuViews": 16, "aiOpens": 8, "handoffs": 3 },
+    { "date": "2026-08-28", "sessions": 27, "menuViews": 19, "aiOpens": 10, "handoffs": 4 },
+    { "date": "2026-08-29", "sessions": 64, "menuViews": 48, "aiOpens": 24, "handoffs": 11 },
+    { "date": "2026-08-30", "sessions": 72, "menuViews": 55, "aiOpens": 29, "handoffs": 13 },
+    { "date": "2026-08-31", "sessions": 22, "menuViews": 14, "aiOpens": 7, "handoffs": 3 },
+    { "date": "2026-09-01", "sessions": 25, "menuViews": 17, "aiOpens": 8, "handoffs": 4 },
+    { "date": "2026-09-02", "sessions": 23, "menuViews": 15, "aiOpens": 8, "handoffs": 3 },
+    { "date": "2026-09-03", "sessions": 26, "menuViews": 18, "aiOpens": 9, "handoffs": 4 },
+    { "date": "2026-09-04", "sessions": 29, "menuViews": 20, "aiOpens": 10, "handoffs": 4 },
+    { "date": "2026-09-05", "sessions": 44, "menuViews": 33, "aiOpens": 17, "handoffs": 7 },
+    { "date": "2026-09-06", "sessions": 61, "menuViews": 47, "aiOpens": 24, "handoffs": 10 },
+    { "date": "2026-09-07", "sessions": 55, "menuViews": 41, "aiOpens": 21, "handoffs": 9 },
+    { "date": "2026-09-08", "sessions": 21, "menuViews": 14, "aiOpens": 7, "handoffs": 3 },
+    { "date": "2026-09-09", "sessions": 23, "menuViews": 15, "aiOpens": 8, "handoffs": 4 },
+    { "date": "2026-09-10", "sessions": 24, "menuViews": 17, "aiOpens": 9, "handoffs": 4 },
+    { "date": "2026-09-11", "sessions": 28, "menuViews": 19, "aiOpens": 10, "handoffs": 4 },
+    { "date": "2026-09-12", "sessions": 31, "menuViews": 22, "aiOpens": 12, "handoffs": 5 },
+    { "date": "2026-09-13", "sessions": 47, "menuViews": 36, "aiOpens": 18, "handoffs": 8 },
+    { "date": "2026-09-14", "sessions": 69, "menuViews": 53, "aiOpens": 27, "handoffs": 12 },
+    { "date": "2026-09-15", "sessions": 62, "menuViews": 48, "aiOpens": 24, "handoffs": 10 },
+    { "date": "2026-09-16", "sessions": 22, "menuViews": 14, "aiOpens": 7, "handoffs": 3 },
+    { "date": "2026-09-17", "sessions": 25, "menuViews": 17, "aiOpens": 9, "handoffs": 4 },
+    { "date": "2026-09-18", "sessions": 27, "menuViews": 19, "aiOpens": 10, "handoffs": 4 },
+    { "date": "2026-09-19", "sessions": 30, "menuViews": 21, "aiOpens": 11, "handoffs": 5 },
+    { "date": "2026-09-20", "sessions": 33, "menuViews": 24, "aiOpens": 13, "handoffs": 5 },
+    { "date": "2026-09-21", "sessions": 49, "menuViews": 38, "aiOpens": 19, "handoffs": 8 },
+    { "date": "2026-09-22", "sessions": 71, "menuViews": 55, "aiOpens": 28, "handoffs": 12 },
+    { "date": "2026-09-23", "sessions": 60, "menuViews": 46, "aiOpens": 23, "handoffs": 10 },
+    { "date": "2026-09-24", "sessions": 38, "menuViews": 29, "aiOpens": 15, "handoffs": 6 }
+  ],
+  "productViews": [
+    { "productId": "MENU_ITEM_002", "productName": "Double Smash Burger", "views": 312, "aiRecommendations": 41, "whatsappHandoffs": 62 },
+    { "productId": "MENU_ITEM_001", "productName": "Chicken Smash Burger", "views": 248, "aiRecommendations": 87, "whatsappHandoffs": 48 },
+    { "productId": "MENU_ITEM_003", "productName": "Paneer Burger", "views": 178, "aiRecommendations": 43, "whatsappHandoffs": 24 },
+    { "productId": "MENU_ITEM_006", "productName": "Crinkle Fries Salted Small", "views": 134, "aiRecommendations": 28, "whatsappHandoffs": 0 },
+    { "productId": "MENU_ITEM_007", "productName": "Crinkle Fries Peri Peri Small", "views": 112, "aiRecommendations": 21, "whatsappHandoffs": 0 },
+    { "productId": "MENU_ITEM_004", "productName": "Bang Bang Dip", "views": 67, "aiRecommendations": 34, "whatsappHandoffs": 0 },
+    { "productId": "MENU_ITEM_005", "productName": "Cheesy Dip", "views": 54, "aiRecommendations": 28, "whatsappHandoffs": 0 },
+    { "productId": "MENU_ITEM_008", "productName": "Crinkle Fries Salted Full", "views": 43, "aiRecommendations": 9, "whatsappHandoffs": 0 },
+    { "productId": "MENU_ITEM_009", "productName": "Crinkle Fries Peri Peri Full", "views": 39, "aiRecommendations": 8, "whatsappHandoffs": 0 }
+  ],
+  "aiIntentDistribution": [
+    { "intent": "PRODUCT_RECOMMENDATION", "count": 121, "pct": 38.2 },
+    { "intent": "DIETARY_QUERY", "count": 57, "pct": 18.0 },
+    { "intent": "SPICE_QUERY", "count": 45, "pct": 14.2 },
+    { "intent": "PRICE_QUERY", "count": 35, "pct": 11.0 },
+    { "intent": "PRODUCT_INFO", "count": 31, "pct": 9.8 },
+    { "intent": "UNKNOWN", "count": 19, "pct": 6.0 },
+    { "intent": "LOCATION_QUERY", "count": 9, "pct": 2.8 }
+  ],
+  "unknownQueries": [
+    { "query": "What shakes do you have?", "count": 12, "businessSignal": "Beverage menu gap" },
+    { "query": "Do you have a kids meal?", "count": 7, "businessSignal": "Family audience demand" },
+    { "query": "Do you have dairy-free options?", "count": 6, "businessSignal": "Dietary accessibility demand" },
+    { "query": "Can I get gluten-free bun?", "count": 4, "businessSignal": "Gluten intolerance segment" },
+    { "query": "Do you have paneer tikka burger?", "count": 3, "businessSignal": "Premium veg variant demand" },
+    { "query": "Can I order for tomorrow?", "count": 3, "businessSignal": "Pre-order feature request" },
+    { "query": "Do you deliver to Alkapuri?", "count": 5, "businessSignal": "Delivery zone communication gap" }
+  ],
+  "topPreferenceKeywords": [
+    { "keyword": "spicy", "count": 47 },
+    { "keyword": "chicken", "count": 41 },
+    { "keyword": "cheese", "count": 38 },
+    { "keyword": "under 300", "count": 29 },
+    { "keyword": "vegetarian", "count": 26 },
+    { "keyword": "crispy", "count": 19 },
+    { "keyword": "double", "count": 17 },
+    { "keyword": "fries", "count": 15 },
+    { "keyword": "combo", "count": 14 }
+  ],
+  "priceRangeRequests": [
+    { "range": "Under ₹200", "count": 38, "pct": 12 },
+    { "range": "₹200–₹300", "count": 108, "pct": 34.1 },
+    { "range": "₹300–₹400", "count": 136, "pct": 42.9 },
+    { "range": "₹400+", "count": 35, "pct": 11 }
+  ],
+  "conversionFunnel": [
+    { "stage": "Sessions", "count": 847, "pct": 100 },
+    { "stage": "Menu Views", "count": 612, "pct": 72.3 },
+    { "stage": "Product Views", "count": 489, "pct": 57.7 },
+    { "stage": "CTA or AI Interaction", "count": 283, "pct": 33.4 },
+    { "stage": "WhatsApp Click", "count": 178, "pct": 21.0 },
+    { "stage": "WhatsApp Handoff", "count": 134, "pct": 15.8 }
+  ],
+  "whatsappSourceBreakdown": [
+    { "source": "product_card", "count": 59, "pct": 44 },
+    { "source": "ai_recommendation", "count": 40, "pct": 30 },
+    { "source": "featured_section", "count": 24, "pct": 18 },
+    { "source": "nav_cta", "count": 11, "pct": 8 }
+  ],
+  "sessionSourceBreakdown": [
+    { "source": "direct", "count": 492, "pct": 58, "handoffs": 78, "convRate": 15.9 },
+    { "source": "instagram", "count": 152, "pct": 18, "handoffs": 28, "convRate": 18.4 },
+    { "source": "zomato_referral", "count": 101, "pct": 12, "handoffs": 18, "convRate": 17.8 },
+    { "source": "whatsapp_link", "count": 68, "pct": 8, "handoffs": 7, "convRate": 10.3 },
+    { "source": "other", "count": 34, "pct": 4, "handoffs": 3, "convRate": 8.8 }
+  ],
+  "peakHours": [
+    { "hour": "12:00", "handoffs": 14 },
+    { "hour": "13:00", "handoffs": 21 },
+    { "hour": "14:00", "handoffs": 11 },
+    { "hour": "19:00", "handoffs": 24 },
+    { "hour": "20:00", "handoffs": 28 },
+    { "hour": "21:00", "handoffs": 16 },
+    { "hour": "22:00", "handoffs": 8 }
+  ],
+  "generatedInsights": [
+    "Double Smash Burger receives the highest product-detail engagement (312 views).",
+    "Chicken Smash Burger is the most AI-recommended product with 68% recommendation CTR.",
+    "₹300–₹400 is the most commonly requested budget range (42.9% of price queries).",
+    "Spice level questions appear repeatedly — 47 'spicy' queries in 30 days.",
+    "Visitors interacting with the AI assistant convert to WhatsApp at 47.3% rate.",
+    "Crinkle Fries are frequently requested alongside burgers — strong pairing potential.",
+    "Instagram referral traffic shows 18.4% conversion vs 15.9% for direct — highest quality source.",
+    "Peak ordering hours: 1–2pm (lunch) and 8–9pm (dinner) — staff accordingly.",
+    "19 AI queries went unanswered — shakes (12) are the top unmet demand signal.",
+    "Weekend sessions (Fri–Sun) account for ~55% of total 30-day volume."
+  ]
+}

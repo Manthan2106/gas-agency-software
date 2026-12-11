@@ -1,0 +1,47 @@
+[
+  {
+    "id": "OFFER_001",
+    "name": "Smash Combo",
+    "tagline": "Good Burgers Happier Days",
+    "description": "Any Smash Burger + Crinkle Fries (Small) + Choice of Dip",
+    "items": ["Any Smash Burger", "Crinkle Fries (Small)", "Choice of Dip"],
+    "badgeText": "COMBO",
+    "highlightColor": "#E8A020",
+    "conditions": "Valid for dine-in and takeaway",
+    "imageAsset": "/assets/offers/offer-smash-combo.jpg",
+    "cta": "Order on WhatsApp",
+    "verificationStatus": "DEMO_SYNTHETIC",
+    "isDemo": true,
+    "active": true
+  },
+  {
+    "id": "OFFER_002",
+    "name": "Double Trouble",
+    "tagline": "Same Burgers Bigger Smiles",
+    "description": "Two Smash Burgers + Crinkle Fries (Full) — perfect for two",
+    "items": ["2x Any Smash Burger", "Crinkle Fries Full"],
+    "badgeText": "FOR 2",
+    "highlightColor": "#5C1A2E",
+    "conditions": "Mix and match any two burgers",
+    "imageAsset": "/assets/hero/hero-double-smash.jpg",
+    "cta": "Order on WhatsApp",
+    "verificationStatus": "DEMO_SYNTHETIC",
+    "isDemo": true,
+    "active": true
+  },
+  {
+    "id": "OFFER_003",
+    "name": "Midweek Smash",
+    "tagline": "Fries Hit Different",
+    "description": "Monday to Thursday special — add Crinkle Fries to any burger order",
+    "items": ["Any Smash Burger", "Crinkle Fries (Small) add-on"],
+    "badgeText": "WEEKDAY",
+    "highlightColor": "#2A0E18",
+    "conditions": "Valid Monday–Thursday only. Not valid with other offers.",
+    "imageAsset": "/assets/offers/offer-fries.jpg",
+    "cta": "Order on WhatsApp",
+    "verificationStatus": "DEMO_SYNTHETIC",
+    "isDemo": true,
+    "active": true
+  }
+]

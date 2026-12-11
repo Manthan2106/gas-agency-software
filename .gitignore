@@ -1,0 +1,31 @@
+# Original import, retained locally as a backup
+/montysburger/
+
+# Dependencies and generated files
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.local/
+.config/
+.agents/
+*.tsbuildinfo
+*.log
+**/video-showcase/temp/
+**/recordings/
+
+# Archives and credentials
+*.zip
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+credentials.json
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/

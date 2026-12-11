@@ -1,0 +1,38 @@
+kind = "web"
+previewPath = "/"
+title = "Monty's Burger"
+description = "Monty's Burger restaurant site and operations suite, with live content management and browser-local staff demos."
+version = "1.0.0"
+id = "artifacts/montys-burger"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19357
+
+[services.development]
+run = "pnpm --filter @workspace/montys-burger run dev"
+
+[services.production]
+
+[services.production.build]
+args = [ "pnpm", "--filter", "@workspace/montys-burger", "run", "build" ]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+args = [ "node", "--enable-source-maps", "artifacts/montys-burger/server/index.mjs" ]
+
+[services.production.run.env]
+PORT = "19357"
+NODE_ENV = "production"
+BASE_PATH = "/"
+
+[services.production.health.startup]
+path = "/"
+
+[services.env]
+PORT = "19357"
+BASE_PATH = "/"
