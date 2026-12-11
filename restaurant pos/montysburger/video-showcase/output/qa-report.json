@@ -1,0 +1,214 @@
+{
+  "passed": true,
+  "checkedAt": "2026-09-26T08:23:20.994Z",
+  "browserConsoleErrors": [],
+  "actionCoverage": true,
+  "stable": true,
+  "expectedActions": [
+    "add-to-cart",
+    "checkout",
+    "place-order",
+    "accept-order",
+    "start-preparation",
+    "mark-ready",
+    "complete-order",
+    "mark-unavailable"
+  ],
+  "reports": [
+    {
+      "file": "montys-burger-product-showcase.mp4",
+      "duration": 210,
+      "size": 23180771,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30/1",
+        "pixelFormat": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sampleRate": "44100",
+        "channels": 2
+      },
+      "blackFramesDetected": false,
+      "idleMaxFrameDifferenceY": 0.000953414
+    },
+    {
+      "file": "montys-burger-product-showcase-short.mp4",
+      "duration": 50,
+      "size": 6513240,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30/1",
+        "pixelFormat": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sampleRate": "44100",
+        "channels": 2
+      },
+      "blackFramesDetected": false,
+      "idleMaxFrameDifferenceY": 0.00105131
+    }
+  ],
+  "sceneStability": [
+    {
+      "scene": "01-hero",
+      "view": "wide",
+      "maxDifferenceY": 0.0117395
+    },
+    {
+      "scene": "02-home-story",
+      "view": "wide",
+      "maxDifferenceY": 0.00561632
+    },
+    {
+      "scene": "03-menu",
+      "view": "wide",
+      "maxDifferenceY": 0.00691647
+    },
+    {
+      "scene": "04-product",
+      "view": "wide",
+      "maxDifferenceY": 0.00570795
+    },
+    {
+      "scene": "05-cart",
+      "view": "wide",
+      "maxDifferenceY": 0.00367573
+    },
+    {
+      "scene": "06-checkout",
+      "view": "wide",
+      "maxDifferenceY": 0.00356578
+    },
+    {
+      "scene": "07-tracking",
+      "view": "wide",
+      "maxDifferenceY": 0.00383343
+    },
+    {
+      "scene": "07-tracking",
+      "view": "focused",
+      "maxDifferenceY": 0.000923997
+    },
+    {
+      "scene": "08-manager-live",
+      "view": "wide",
+      "maxDifferenceY": 0.00698254
+    },
+    {
+      "scene": "08-manager-live",
+      "view": "focused",
+      "maxDifferenceY": 0.000794271
+    },
+    {
+      "scene": "09-customer-accepted",
+      "view": "wide",
+      "maxDifferenceY": 0.00567998
+    },
+    {
+      "scene": "09-customer-accepted",
+      "view": "focused",
+      "maxDifferenceY": 0.000632234
+    },
+    {
+      "scene": "10-kitchen-accepted",
+      "view": "wide",
+      "maxDifferenceY": 0.00577884
+    },
+    {
+      "scene": "10-kitchen-accepted",
+      "view": "focused",
+      "maxDifferenceY": 0.00204668
+    },
+    {
+      "scene": "11-kitchen-preparing",
+      "view": "wide",
+      "maxDifferenceY": 0.00844666
+    },
+    {
+      "scene": "12-customer-preparing",
+      "view": "wide",
+      "maxDifferenceY": 0.00234086
+    },
+    {
+      "scene": "12-customer-preparing",
+      "view": "focused",
+      "maxDifferenceY": 0.00117525
+    },
+    {
+      "scene": "13-kitchen-ready",
+      "view": "wide",
+      "maxDifferenceY": 0.00515046
+    },
+    {
+      "scene": "14-customer-ready",
+      "view": "wide",
+      "maxDifferenceY": 0.00585407
+    },
+    {
+      "scene": "14-customer-ready",
+      "view": "focused",
+      "maxDifferenceY": 0.017064
+    },
+    {
+      "scene": "15-manager-completed",
+      "view": "wide",
+      "maxDifferenceY": 0.00655285
+    },
+    {
+      "scene": "16-kitchen-completed",
+      "view": "wide",
+      "maxDifferenceY": 0.00427228
+    },
+    {
+      "scene": "17-completed",
+      "view": "wide",
+      "maxDifferenceY": 0.00471499
+    },
+    {
+      "scene": "18-owner-overview",
+      "view": "wide",
+      "maxDifferenceY": 0.00576726
+    },
+    {
+      "scene": "18-owner-overview",
+      "view": "focused",
+      "maxDifferenceY": 0.000491898
+    },
+    {
+      "scene": "19-owner-products",
+      "view": "wide",
+      "maxDifferenceY": 0.0179514
+    },
+    {
+      "scene": "19-owner-products",
+      "view": "focused",
+      "maxDifferenceY": 0.00351755
+    },
+    {
+      "scene": "20-availability-manager",
+      "view": "wide",
+      "maxDifferenceY": 0.00439188
+    },
+    {
+      "scene": "21-availability-customer",
+      "view": "wide",
+      "maxDifferenceY": 0.00779562
+    },
+    {
+      "scene": "22-persistence",
+      "view": "wide",
+      "maxDifferenceY": 0.00890432
+    },
+    {
+      "scene": "23-final",
+      "view": "wide",
+      "maxDifferenceY": 0.00875772
+    }
+  ]
+}

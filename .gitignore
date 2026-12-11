@@ -1,6 +1,9 @@
 # Original import, retained locally as a backup
 /montysburger/
 
+# Generated showcase video retained locally after upload timeouts
+/restaurant pos/montysburger/video-showcase/output/montys-burger-product-showcase.mp4
+
 # Dependencies and generated files
 node_modules/
 dist/

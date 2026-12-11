@@ -22,3 +22,5 @@ The supplied Manager Desk and Kitchen views are demos; see `PROJECT_CONTEXT.md` 
 ## Import
 
 The original `montysburger/` folder at the repository root is retained locally and ignored by Git. The import excludes its nested Git repository, private agent metadata, local configuration, archives, temporary recordings, and log files. Source files and finished assets are preserved.
+
+The 23 MB generated `video-showcase/output/montys-burger-product-showcase.mp4` is retained locally and excluded from Git after repeated upload timeouts. Other showcase assets are included.

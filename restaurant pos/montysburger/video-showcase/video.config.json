@@ -1,0 +1,51 @@
+{
+  "project": "Monty's Burger Product Showcase",
+  "viewport": { "width": 1920, "height": 1080 },
+  "output": { "width": 1920, "height": 1080, "fps": 30, "codec": "libx264", "crf": 18 },
+  "demo": { "item": "Chicken Smash Burger", "quantity": 2, "customerName": "Alex", "orderNote": "Extra crispy, please" },
+  "audio": { "music": "audio/montys-original-score.mp3", "musicVolume": 0.16, "narration": false },
+  "style": {
+    "captionColor": "#F7E7CE",
+    "accentColor": "#EFBF4B",
+    "backgroundColor": "#2B0B12",
+    "actionFocusStart": 0.32,
+    "actionFocusDuration": 0.54,
+    "actionFocusOutDuration": 0.52,
+    "interactionPreHold": 1
+  },
+  "scenes": [
+    { "id": "01-hero", "duration": 8, "caption": "MONTY'S BURGER", "subcaption": "More than an ordering website." },
+    { "id": "02-home-story", "duration": 8, "caption": "A DIGITAL STOREFRONT BUILT TO MOVE", "subcaption": "Brand, menu and experience — in one place." },
+    { "id": "03-menu", "duration": 9, "caption": "REAL-TIME ORDERING", "subcaption": "Browse the live menu and current pricing." },
+    { "id": "04-product", "duration": 9, "caption": "CHICKEN SMASH BURGER", "subcaption": "Product detail designed to convert.", "interaction": { "id": "add-to-cart", "placement": "end", "zoom": 1.14 } },
+    { "id": "05-cart", "duration": 10, "caption": "A FRICTIONLESS CART", "subcaption": "Quantity, subtotal and total update instantly.", "interaction": { "id": "checkout", "placement": "end", "zoom": 1.14 } },
+    { "id": "06-checkout", "duration": 9, "caption": "PICKUP CHECKOUT", "subcaption": "A quick, clear checkout for pickup.", "interaction": { "id": "place-order", "placement": "end", "zoom": 1.16, "cutBeforeNavigation": true } },
+    { "id": "07-tracking", "duration": 11, "caption": "ORDER RECEIVED", "subcaption": "Order ID, token and progress in one clear view." },
+    { "id": "08-manager-live", "duration": 12, "caption": "LIVE ORDER SYNCHRONIZATION", "subcaption": "The website order appears without a refresh.", "interaction": { "id": "accept-order", "placement": "end", "zoom": 1.15 } },
+    { "id": "09-customer-accepted", "duration": 9, "caption": "CUSTOMER UPDATED INSTANTLY", "subcaption": "Accepted by management. Reflected everywhere." },
+    { "id": "10-kitchen-accepted", "duration": 10, "caption": "CONNECTED KITCHEN WORKFLOW", "subcaption": "Accepted orders move directly to the kitchen display.", "interaction": { "id": "start-preparation", "placement": "end", "zoom": 1.14 } },
+    { "id": "11-kitchen-preparing", "duration": 11, "caption": "ONE UPDATE. EVERY INTERFACE SYNCHRONIZED.", "subcaption": "Preparation status propagates automatically." },
+    { "id": "12-customer-preparing", "duration": 8, "caption": "LIVE CUSTOMER TRACKING", "subcaption": "Updated automatically — no refresh required." },
+    { "id": "13-kitchen-ready", "duration": 10, "caption": "READY FOR PICKUP", "subcaption": "Kitchen marks the order ready.", "interaction": { "id": "mark-ready", "placement": "start", "zoom": 1.13, "preImage": "13-kitchen-ready-before" } },
+    { "id": "14-customer-ready", "duration": 11, "caption": "ORDER READY", "subcaption": "Visible in-app notification and updated progress." },
+    { "id": "15-manager-completed", "duration": 5, "caption": "MANAGER ORDER HISTORY", "subcaption": "The completed order is recorded.", "interaction": { "id": "complete-order", "placement": "start", "zoom": 1.12, "preImage": "15-manager-completed-before" } },
+    { "id": "16-kitchen-completed", "duration": 5, "caption": "KITCHEN ORDER HISTORY", "subcaption": "The workflow remains traceable." },
+    { "id": "17-completed", "duration": 9, "caption": "ORDER COMPLETED", "subcaption": "The customer sees the finished lifecycle." },
+    { "id": "18-owner-overview", "duration": 13, "caption": "LIVE OPERATIONAL ANALYTICS", "subcaption": "Order activity and performance in one view." },
+    { "id": "19-owner-products", "duration": 10, "caption": "PRODUCT PERFORMANCE", "subcaption": "Units, order value and lifecycle activity." },
+    { "id": "20-availability-manager", "duration": 9, "caption": "REAL-TIME MENU CONTROL", "subcaption": "Management controls item availability.", "interaction": { "id": "mark-unavailable", "placement": "start", "zoom": 1.12, "preImage": "20-availability-manager-before" } },
+    { "id": "21-availability-customer", "duration": 8, "caption": "AVAILABILITY REACHES THE CUSTOMER", "subcaption": "Unavailable items cannot be ordered." },
+    { "id": "22-persistence", "duration": 8, "caption": "PERSISTENT ORDER STATE", "subcaption": "History and analytics survive refresh." },
+    { "id": "23-final", "duration": 8, "caption": "MONTY'S BURGER", "subcaption": "From customer order to restaurant operations — connected." }
+  ],
+  "shortCut": [
+    { "id": "01-hero", "duration": 5 },
+    { "id": "03-menu", "duration": 6 },
+    { "id": "07-tracking", "duration": 6 },
+    { "id": "08-manager-live", "from": 5, "duration": 7 },
+    { "id": "10-kitchen-accepted", "from": 4, "duration": 6 },
+    { "id": "14-customer-ready", "duration": 7 },
+    { "id": "18-owner-overview", "duration": 7 },
+    { "id": "23-final", "duration": 6 }
+  ]
+}
